@@ -1,0 +1,681 @@
+/* AULA 3 — ESTRUTURA E FUNÇÃO DE NUCLEOTÍDEOS E ÁCIDOS NUCLEICOS (slides 1–55) */
+BQI.aulas.push({
+id:'a3', n:3, titulo:'Nucleotídeos e ácidos nucleicos', icone:'🧬', cor:'#0ea5e9',
+videos:[
+/* ------------------------------------------------------------------ 3.1 */
+{id:'a3v1', titulo:'Do genótipo ao fenótipo e a natureza química dos genes', slides:'2–7',
+resumo:'Cromossomos são constituídos por DNA. Gene é um segmento de uma molécula de DNA que contém a informação necessária para a síntese de um produto biológico funcional, que pode ser um RNA ou uma proteína; as proteínas têm diferentes funções na célula. Fenótipo é o conjunto de características observáveis de um organismo, e a informação está nos genes. A natureza química dos genes foi descoberta aos poucos. Friedrich Miescher isolou de células de pus de bandagens uma substância que chamou de nucleína: presente no núcleo de células dos rins e do fígado, rica em fósforo (P) e nitrogênio (N), sem enxofre (S), e resistente a enzimas que degradam proteínas (pepsina). Conclusão: não é uma proteína, e sim uma molécula de outra natureza química. Richard Altmann mostrou o caráter ácido da nucleína purificada, e o nome mudou de nucleína para ácidos nucleicos. Albrecht Kossel mostrou a composição: base nitrogenada, fosfato e carboidrato, identificando as bases citosina e guanina. A elucidação completa revelou 5 bases nitrogenadas (A, G, C, T e U), 1 grupo fosfato, 2 tipos de carboidratos (ribose e desoxirribose) e o nucleotídeo como unidade fundamental. Há 2 tipos de ácidos nucleicos: DNA e RNA.',
+mapa:{c:'Genes e ácidos nucleicos', r:[
+ ['Genótipo → fenótipo',['Cromossomos = DNA','Gene: segmento de DNA → produto funcional','Produto: RNA ou proteína','Fenótipo: características observáveis']],
+ ['Miescher (nucleína)',['Pus de bandagens','Rica em P e N, sem S','Resistente à pepsina','Não é proteína']],
+ ['Altmann',['Caráter ácido','Nucleína → ácidos nucleicos']],
+ ['Kossel',['Base nitrogenada, fosfato e carboidrato','Citosina e guanina']],
+ ['Elucidação completa',['5 bases: A, G, C, T, U','Ribose e desoxirribose','Unidade: nucleotídeo','DNA e RNA']]]},
+cenas:[
+ {s:2, pts:['Cromossomos são constituídos por DNA','Gene: segmento de DNA com a informação para um produto biológico funcional'], f:[
+  ['Bem-vindo à aula de nucleotídeos e ácidos nucleicos! Hoje vamos entender a molécula que guarda as instruções da vida.'],
+  ['Pense numa biblioteca enorme. Cada livro é um cromossomo, e as frases dentro dos livros são os genes.'],
+  ['A figura mostra a célula, o núcleo e o cromossomo, com o centrômero e os braços. Desenrolando o cromossomo, chegamos ao DNA.',[1,10,47,88],0],
+  ['O slide afirma: cromossomos são constituídos por DNA.',[69,11,28,18],0],
+  ['E define gene: um segmento de uma molécula de DNA que contém a informação necessária para a síntese de um produto biológico funcional.',[69,44,30,45],1],
+  ['Na parte de baixo da figura, um trecho da dupla-hélice está marcado como gene. As bases citosina, guanina, adenina e timina aparecem como os degraus da escada.',[30,64,36,34],1]]},
+ {s:3, pts:['A sequência de nucleotídeos pode ser um gene','Gera um produto funcional: RNA ou proteína','Proteínas: diferentes funções na célula','Fenótipo: características observáveis; a informação está nos genes'], f:[
+  ['Como o gene vira uma característica do organismo?'],
+  ['O slide responde: a sequência de nucleotídeos pode ser um gene, que gera um produto funcional, um RNA ou uma proteína.',[34,10,65,12],0],
+  ['A figura mostra o caminho do gene até a proteína. No núcleo, o gene é copiado em RNA mensageiro.',[20,27,30,50],1],
+  ['No citoplasma, o ribossomo lê o RNA mensageiro e monta a cadeia de aminoácidos.',[37,50,30,42],1],
+  ['As proteínas têm diferentes funções na célula: enzimas, transporte, estrutura, defesa.',[68,50,31,13],2],
+  ['E o rodapé fecha a ideia: fenótipo é o conjunto de características observáveis de um organismo, e a informação está nos genes.',[2,92,96,6],3]]},
+ {s:4, pts:['Miescher: substância isolada de células de pus de bandagens — nucleína','Presente no núcleo de células dos rins e do fígado','Rica em fósforo (P) e nitrogênio (N), sem enxofre (S)','Resistente à pepsina → não é proteína'], f:[
+  ['Agora a história de como se descobriu a natureza química dos genes.'],
+  ['Friedrich Miescher isolou uma substância de células de pus de bandagens. Como vinha do núcleo, ela foi chamada de nucleína.',[2,58,70,17],0],
+  ['A nucleína estava presente no núcleo de células dos rins e do fígado.',[5,79,86,6],1],
+  ['Eram moléculas ricas em fósforo e nitrogênio, e sem enxofre. Muitas proteínas têm enxofre, nos aminoácidos cisteína e metionina.',[5,85,86,6],2],
+  ['E a nucleína era resistente a enzimas que degradam proteínas, como a pepsina.',[5,91,86,6],3],
+  ['Pense num detetive: sem enxofre, cheia de fósforo e imune à enzima que digere proteínas. Conclusão do slide: não é uma proteína, e sim uma molécula de outra natureza química.',[67,63,30,16],3]]},
+ {s:5, pts:['Altmann: caráter ácido da nucleína purificada','Mudança da nomenclatura: nucleína → ácidos nucleicos'], f:[
+  ['O passo seguinte veio de Richard Altmann.',[40,12,26,44],-1],
+  ['Ele purificou a nucleína e mostrou o seu caráter ácido.',[3,59,47,7],0],
+  ['A figura ao lado explica a origem desse caráter: o grupo fosfato, que libera H mais.',[65,32,33,42],0],
+  ['Por isso houve uma mudança de nomenclatura: nucleína passou a se chamar ácidos nucleicos.',[30,77,50,21],1]]},
+ {s:6, pts:['Kossel: composição da molécula','Base nitrogenada, fosfato e carboidrato','Bases identificadas: citosina e guanina'], f:[
+  ['Albrecht Kossel, que recebeu o prêmio Nobel, investigou a composição da molécula.',[36,10,50,44],-1],
+  ['Ele mostrou três componentes: base nitrogenada, fosfato e carboidrato.',[5,66,52,7],1],
+  ['Veja na figura: o grupo fosfato em amarelo, a pentose em rosa e a base nitrogenada em verde.',[63,55,35,42],1],
+  ['E identificou duas bases nitrogenadas: citosina e guanina.',[5,73,52,8],2]]},
+ {s:7, pts:['5 bases nitrogenadas: A, G, C, T e U','1 grupo fosfato','2 carboidratos: ribose e desoxirribose','Unidade fundamental: nucleotídeo · 2 tipos: DNA e RNA'], f:[
+  ['Depois de muitos estudos, veio a elucidação completa.',[4,26,45,8],-1],
+  ['São cinco bases nitrogenadas: adenina, guanina, citosina, timina e uracila. A, G, C, T e U.',[4,43,60,7],0],
+  ['Um grupo fosfato.',[4,50,40,6],1],
+  ['Dois tipos de carboidratos: ribose e desoxirribose.',[4,57,65,7],2],
+  ['A unidade fundamental é o nucleotídeo. Pense no nucleotídeo como uma conta de colar: o colar inteiro é o ácido nucleico.',[4,65,50,7],3],
+  ['E existem dois tipos de ácidos nucleicos: o DNA e o RNA.',[4,75,45,9],3],
+  ['Resumo: gene é um trecho de DNA que gera RNA ou proteína; a nucleína não era proteína, era ácida, e é formada por base, fosfato e açúcar.']]}
+]},
+/* ------------------------------------------------------------------ 3.2 */
+{id:'a3v2', titulo:'Nucleotídeos: pentoses, bases e ligação N-β-glicosídica', slides:'8–13',
+resumo:'O nucleotídeo tem 3 componentes: 1 base nitrogenada derivada da pirimidina ou da purina, 1 pentose e 1 fosfato. Nucleosídeo = base + pentose (sem fosfato); nucleotídeo = nucleosídeo + fosfato. O açúcar do DNA é a pentose desoxirribose e o do RNA é a pentose ribose: a diferença está no carbono 2\', que tem H na desoxirribose e OH na ribose. A base liga-se ao carbono 1\' da pentose pela ligação N-β-glicosídica: com o N-1 nas pirimidinas e com o N-9 nas purinas. O fosfato fica no carbono 5\'. Purinas: adenina e guanina. Pirimidinas: citosina, timina (DNA) e uracila (RNA). Desoxirribonucleotídeos (DNA): desoxiadenilato (dAMP), desoxiguanilato (dGMP), desoxitimidilato (dTMP), desoxicitidilato (dCMP); nucleosídeos: desoxiadenosina, desoxiguanosina, desoxitimidina, desoxicitidina. Ribonucleotídeos (RNA): adenilato (AMP), guanilato (GMP), uridilato (UMP), citidilato (CMP); nucleosídeos: adenosina, guanosina, uridina, citidina. Os ácidos nucleicos têm carga negativa por causa do grupo fosfato, que libera H⁺; na eletroforese em gel, as amostras de DNA migram para o polo positivo e os fragmentos ficam separados por tamanho (os menores andam mais).',
+mapa:{c:'Nucleotídeos', r:[
+ ['Componentes',['Base nitrogenada (purina ou pirimidina)','Pentose','Fosfato (no C5\')']],
+ ['Nucleosídeo × nucleotídeo',['Nucleosídeo: base + pentose','Nucleotídeo: + fosfato']],
+ ['Pentoses',['DNA: desoxirribose (H em 2\')','RNA: ribose (OH em 2\')']],
+ ['Ligação N-β-glicosídica',['C1\' da pentose','N-1 das pirimidinas','N-9 das purinas']],
+ ['Bases',['Purinas: A, G','Pirimidinas: C, T (DNA), U (RNA)']],
+ ['Carga negativa',['Fosfato libera H⁺','Eletroforese: DNA migra ao polo +']]]},
+cenas:[
+ {s:8, pts:['3 componentes: base nitrogenada, pentose e fosfato','Base derivada da pirimidina ou da purina','Nucleosídeo: base + pentose','Nucleotídeo: nucleosídeo + fosfato'], f:[
+  ['Vamos montar um nucleotídeo peça por peça.'],
+  ['O slide lista três componentes: uma base nitrogenada, derivada da pirimidina ou da purina.',[59,39,38,16],0],
+  ['Uma pentose, um açúcar de cinco carbonos.',[59,58,38,8],0],
+  ['E um fosfato.',[59,70,38,8],0],
+  ['No esquema, a pentose fica no meio, ligada ao fosfato de um lado e à base nitrogenada do outro.',[3,36,53,30],0],
+  ['A base mais a pentose formam o nucleosídeo, sem fosfato.',[15,37,40,30],2],
+  ['Somando o fosfato, temos o nucleotídeo. Um macete: nucleotídeo tem a letra T, de “tem fosfato”.',[3,78,52,10],3]]},
+ {s:9, pts:['DNA: pentose desoxirribose','RNA: pentose ribose','Diferença no carbono 2\': H (desoxirribose) × OH (ribose)'], f:[
+  ['Agora as duas pentoses.'],
+  ['À esquerda, a desoxirribose. Desoxi quer dizer “sem um oxigênio”: no carbono 2 linha, ela tem só um hidrogênio, destacado em vermelho.',[5,24,38,52],0],
+  ['À direita, a ribose. No carbono 2 linha, ela tem uma hidroxila, também em vermelho.',[50,24,40,52],1],
+  ['O slide resume: o açúcar que compõe o DNA é a pentose desoxirribose, e o do RNA é a pentose ribose.',[10,82,85,13],2],
+  ['Essa pequena diferença tem consequências enormes, como você vai ver na estabilidade do RNA.']]},
+ {s:10, pts:['Fosfato no C5\'; base no C1\'','Ligação N-β-glicosídica: C1\' + N-1 (pirimidinas) ou N-9 (purinas)','Purinas: adenina e guanina','Pirimidinas: citosina, timina (DNA) e uracila (RNA)'], f:[
+  ['Como as peças se ligam?'],
+  ['O fosfato liga-se ao carbono 5 linha da pentose.',[2,26,30,18],0],
+  ['A base liga-se ao carbono 1 linha. Essa ligação, circulada em vermelho, é a ligação N-beta-glicosídica.',[38,12,16,40],1],
+  ['Nas pirimidinas, a ligação acontece pelo nitrogênio 1, circulado em verde.',[8,66,14,32],1],
+  ['Nas purinas, pelo nitrogênio 9, também circulado em verde.',[28,66,22,32],1],
+  ['À direita, as bases. As purinas têm dois anéis: adenina e guanina.',[53,18,46,35],2],
+  ['As pirimidinas têm um anel só: citosina, timina, que aparece no DNA, e uracila, que aparece no RNA.',[53,53,46,44],3],
+  ['Macete: “PURo Anel Gêmeo” para purinas, adenina e guanina com dois anéis. E nas pirimidinas, “CUT”: citosina, uracila e timina.']]},
+ {s:11, pts:['Desoxirribonucleotídeos do DNA','dAMP, dGMP, dTMP, dCMP','Nucleosídeos: desoxiadenosina, desoxiguanosina, desoxitimidina, desoxicitidina'], f:[
+  ['Estes são os quatro desoxirribonucleotídeos do DNA.'],
+  ['O primeiro é o desoxiadenilato, ou 5 linha-monofosfato de desoxiadenosina. Símbolos: A, dA ou dAMP. O nucleosídeo correspondente é a desoxiadenosina.',[4,10,23,75],0],
+  ['Repare no círculo do carbono 2 linha: só um hidrogênio, porque é desoxirribose.',[19,52,8,10],0],
+  ['Depois o desoxiguanilato, dGMP, com a desoxiguanosina.',[27,10,22,75],1],
+  ['O desoxitimidilato, dTMP. A timina tem um grupo metil a mais e aparece no DNA.',[50,10,23,75],1],
+  ['E o desoxicitidilato, dCMP, com a desoxicitidina.',[73,10,26,75],2]]},
+ {s:12, pts:['Ribonucleotídeos do RNA','AMP, GMP, UMP, CMP','Nucleosídeos: adenosina, guanosina, uridina, citidina','OH no C2\' (ribose)'], f:[
+  ['E estes são os ribonucleotídeos do RNA.'],
+  ['O adenilato, ou 5 linha-monofosfato de adenosina, AMP. O nucleosídeo é a adenosina.',[4,13,25,62],0],
+  ['Agora o círculo do carbono 2 linha mostra uma hidroxila: é ribose.',[20,53,8,9],3],
+  ['O guanilato, GMP, com a guanosina.',[28,13,23,62],1],
+  ['O uridilato, UMP, com a uridina. No RNA, a uracila ocupa o lugar da timina.',[52,13,23,62],1],
+  ['E o citidilato, CMP, com a citidina.',[75,13,24,62],2]]},
+ {s:13, pts:['Os ácidos nucleicos têm carga negativa','O grupo fosfato libera H⁺','Eletroforese: DNA migra para o polo positivo e separa por tamanho'], f:[
+  ['Por que ácidos nucleicos?',[25,6,55,7],-1],
+  ['Olhe o grupo fosfato: ele libera um H mais. Por isso o slide destaca: os ácidos nucleicos têm carga negativa!',[16,35,22,22],0],
+  ['Os outros componentes são a base nitrogenada e o açúcar.',[25,20,35,72],1],
+  ['À direita, uma aplicação: a eletroforese em gel. As amostras de DNA são colocadas nos poços, no polo negativo.',[71,4,27,30],2],
+  ['Quando a corrente é ligada, os fragmentos de DNA, negativos, migram em direção ao polo positivo.',[71,32,27,22],2],
+  ['Os fragmentos ficam separados por tamanho: os menores atravessam o gel mais rápido, como crianças passando por uma multidão.',[71,55,27,43],2],
+  ['Resumo: nucleotídeo é base, pentose e fosfato; desoxirribose tem H no 2 linha; a base liga-se ao 1 linha pela ligação N-beta-glicosídica; e o fosfato dá carga negativa.']]}
+]},
+/* ------------------------------------------------------------------ 3.3 */
+{id:'a3v3', titulo:'Ácidos nucleicos como material genético: Griffith, Chargaff e Franklin', slides:'14–19',
+resumo:'Várias evidências confirmaram que os ácidos nucleicos são o material genético. Experimento de Frederick Griffith com Streptococcus pneumoniae: cepas virulentas são capsuladas e cepas não virulentas são não capsuladas. (1) Linhagem viva capsulada injetada → o rato morre. (2) Linhagem viva sem cápsula → o rato sobrevive. (3) Linhagem capsulada morta pelo calor → o rato sobrevive. (4) Mistura de linhagem capsulada morta com linhagem sem cápsula viva → o rato morre, e bactérias vivas capsuladas são isoladas dos ratos mortos. Princípio da transformação: algumas bactérias sem cápsula acabaram adquirindo genes para produção das cápsulas. Erwin Chargaff analisou o DNA de vários organismos: a proporção de bases geralmente varia de uma espécie para outra; diferentes tecidos da mesma espécie têm a mesma composição de bases; na mesma espécie, a composição não se altera com idade, estado nutricional ou alteração ambiental; em todos os DNAs, A = T e C = G (A/T = 1 e C/G = 1). Maurice Wilkins e Rosalind Franklin obtiveram a “Fotografia 51”, padrão de difração de raios X de uma amostra de DNA, que mostrou que o DNA é uma molécula helicoidal; havia fortes evidências de que o DNA era o material hereditário e começou a corrida para elucidar a sua estrutura tridimensional.',
+mapa:{c:'DNA é o material genético', r:[
+ ['Griffith',['S. pneumoniae','Capsulada = virulenta','Morta pelo calor + viva sem cápsula → rato morre','Princípio da transformação']],
+ ['Chargaff',['Composição varia entre espécies','Igual entre tecidos da mesma espécie','Não muda com idade, nutrição, ambiente','A = T e C = G']],
+ ['Wilkins e Franklin',['Fotografia 51','Difração de raios X','DNA é helicoidal']]]},
+cenas:[
+ {s:14, pts:['Seriam os ácidos nucleicos o material hereditário?','Confirmação de várias evidências: ácidos nucleicos são o material genético'], f:[
+  ['Agora uma grande pergunta: seriam os ácidos nucleicos o material hereditário?',[20,3,60,11],0],
+  ['Por muito tempo, os cientistas apostaram nas proteínas, porque elas são muito mais variadas, com vinte aminoácidos, contra só quatro bases no DNA.'],
+  ['Mas uma série de experimentos trouxe a confirmação de várias evidências: os ácidos nucleicos são o material genético.',[18,68,64,16],1]]},
+ {s:15, pts:['Streptococcus pneumoniae','Cepas virulentas: capsuladas','Cepas não virulentas: não capsuladas'], f:[
+  ['O primeiro experimento foi o de Frederick Griffith, com a bactéria Streptococcus pneumoniae.',[29,31,42,10],0],
+  ['Ele trabalhou com dois tipos de cepas. As cepas virulentas, que causam doença, são capsuladas: têm uma capa de polissacarídeo que as protege do sistema imune.',[19,53,30,33],1],
+  ['As cepas não virulentas são não capsuladas.',[50,53,30,33],2],
+  ['Pense na cápsula como um casaco de camuflagem: com ele, a bactéria escapa das defesas do rato.']]},
+ {s:16, pts:['1. Capsulada viva → rato morre','2. Sem cápsula viva → rato sobrevive','3. Capsulada morta pelo calor → rato sobrevive','4. Morta capsulada + viva sem cápsula → rato morre; bactérias capsuladas vivas isoladas'], f:[
+  ['Siga os quatro quadros do experimento.'],
+  ['Quadro 1: a linhagem viva capsulada é injetada, e o rato morre.',[14,20,33,35],0],
+  ['Quadro 2: a linhagem viva sem cápsula é injetada, e o rato sobrevive.',[14,55,33,38],1],
+  ['Quadro 3: a linhagem capsulada é morta pela fervura. Injetada, o rato sobrevive. Até aqui, tudo esperado.',[47,20,39,35],2],
+  ['Quadro 4, a surpresa: a mistura da linhagem capsulada morta pelo calor com a linhagem sem cápsula viva mata o rato.',[47,55,39,38],3],
+  ['E dos ratos mortos são isoladas bactérias vivas e capsuladas! Algo da bactéria morta passou para a viva.',[72,55,14,20],3]]},
+ {s:17, pts:['Princípio da transformação','Bactérias sem cápsula adquiriram genes para produção das cápsulas'], f:[
+  ['O que aconteceu? O slide chama de princípio da transformação.',[30,70,32,16],0],
+  ['Algumas bactérias sem cápsula acabaram adquirindo genes para produção das cápsulas.',[56,77,30,16],1],
+  ['É como pegar a receita do casaco de camuflagem no lixo e começar a fabricar o próprio casaco. Essa receita, como se mostrou depois, era o DNA.']]},
+ {s:18, pts:['Chargaff: análise de DNA de vários organismos','Proporção de bases varia de uma espécie para outra','Mesma espécie: mesma composição em diferentes tecidos; não muda com idade, nutrição ou ambiente','Todos os DNAs: A = T e C = G'], f:[
+  ['O segundo experimento foi o de Erwin Chargaff, que fez a análise de DNA de vários organismos.',[34,25,64,7],0],
+  ['Ele viu que a proporção de bases geralmente varia de uma espécie para outra.',[34,36,64,12],1],
+  ['Diferentes tecidos da mesma espécie têm a mesma composição de bases.',[34,52,64,13],2],
+  ['E, na mesma espécie, a composição de bases não se altera com a idade, o estado nutricional ou alterações ambientais.',[34,68,64,13],2],
+  ['A descoberta mais famosa: em todos os DNAs, a quantidade de A é igual à de T, e a de C é igual à de G.',[34,83,64,10],3],
+  ['Por isso A sobre T é igual a 1, e C sobre G é igual a 1. As bases andam em pares!',[2,20,30,68],3]]},
+ {s:19, pts:['Maurice Wilkins e Rosalind Franklin','“Fotografia 51”: difração de raios X de DNA','O DNA é uma molécula helicoidal','Corrida pela estrutura tridimensional'], f:[
+  ['Faltava a estrutura.'],
+  ['Maurice Wilkins e Rosalind Franklin usaram a difração de raios X para estudar fibras de DNA.',[11,19,38,56],0],
+  ['A imagem mais famosa é a Fotografia 51, o padrão de difração de raios X de uma amostra de DNA. O desenho em forma de X indica uma hélice.',[59,10,39,71],1],
+  ['Havia fortes evidências de que o DNA era o material hereditário, e começou uma corrida para elucidar a sua estrutura.',[1,79,52,15],3],
+  ['A conclusão: o DNA é uma molécula helicoidal. Mas qual seria o modelo tridimensional?',[59,80,41,14],2],
+  ['Resumo: Griffith mostrou a transformação; Chargaff mostrou que A é igual a T e C é igual a G; e a Fotografia 51 mostrou a hélice.']]}
+]},
+/* ------------------------------------------------------------------ 3.4 */
+{id:'a3v4', titulo:'Modelo de Watson e Crick e o dogma central', slides:'20–27',
+resumo:'O modelo de James Watson e Francis Crick (construído com os dados de Rosalind Franklin) tem duas fitas helicoidais, hélice à direita, 1 volta helicoidal com 10 pares de bases medindo 34 Å, e distância entre bases de 3,4 Å; há sulco maior e sulco menor, e o diâmetro é de cerca de 20 Å. As bases são moléculas aromáticas: a distribuição de elétrons dá ligações com caráter parcial de ligação dupla, e elas absorvem luz no ultravioleta (pico perto de 260 nm). Propriedade-chave: pareamento específico — A pareia com T por 2 ligações de hidrogênio e G pareia com C por 3; os pares de bases planas formam a ligação entre as cadeias, como os degraus de uma escada em espiral. As duas fitas enrolam-se em torno do eixo da hélice, com as desoxirriboses externas em relação às bases. Propriedade-chave: fitas antiparalelas — as ligações fosfodiéster das duas fitas estão em direções opostas (5\'→3\' e 3\'→5\'). Purinas e pirimidinas são planares e hidrofóbicas no pH da célula, e há interações de van der Waals entre as bases empilhadas. O artigo original observa que o pareamento específico sugere um possível mecanismo de cópia do material genético. Dogma central: funções do DNA são armazenamento, transmissão e expressão da informação genética; o DNA se replica, é transcrito em RNA (mensageiro, transportador, ribossômico) e o RNA é traduzido em proteína; as sínteses ocorrem no sentido 5\'→3\'.',
+mapa:{c:'Dupla-hélice', r:[
+ ['Medidas',['Duas fitas, hélice à direita','10 pb por volta = 34 Å','3,4 Å entre bases','Sulco maior e menor']],
+ ['Bases aromáticas',['Caráter parcial de dupla','Absorvem UV (~260 nm)','Planares e hidrofóbicas','Empilhamento (van der Waals)']],
+ ['Pareamento específico',['A=T: 2 ligações de H','G≡C: 3 ligações de H']],
+ ['Antiparalelas',['Fosfodiéster em direções opostas','5\'→3\' × 3\'→5\'','Desoxirriboses por fora']],
+ ['Dogma central',['Replicação','Transcrição: DNA → RNA','Tradução: RNA → proteína','mRNA, tRNA, rRNA']]]},
+cenas:[
+ {s:20, pts:['Duas fitas helicoidais','Hélice à direita','1 volta helicoidal: 10 pares de bases = 34 Å','Distância entre bases: 3,4 Å'], f:[
+  ['Chegamos ao famoso modelo de James Watson e Francis Crick. O slide lembra que ele foi construído com os dados de Rosalind Franklin.',[1,10,44,48],-1],
+  ['O modelo juntou as peças anteriores: a Fotografia 51, mostrando a hélice, e as regras de Chargaff, A igual a T e C igual a G.',[1,62,40,31],-1],
+  ['São duas fitas helicoidais.',[52,76,30,5],0],
+  ['A hélice gira à direita, como um saca-rolhas comum.',[52,81,30,5],1],
+  ['Uma volta completa da hélice tem 10 pares de bases e mede 34 angstrons.',[52,86,47,5],2],
+  ['E a distância entre uma base e a próxima é de 3,4 angstrons.',[52,91,40,6],3],
+  ['Repare também nos dois sulcos da hélice, o sulco maior e o sulco menor, e no diâmetro de 20 angstrons.',[55,8,41,67],0]]},
+ {s:21, pts:['Bases são moléculas aromáticas','Ligações com caráter parcial de ligação dupla','Absorvem luz no ultravioleta (pico perto de 260 nm)'], f:[
+  ['Uma propriedade das bases: elas são moléculas aromáticas.',[3,14,40,6],0],
+  ['A distribuição de elétrons faz com que as ligações tenham caráter parcial de ligação dupla.',[3,20,60,8],1],
+  ['Por isso elas absorvem luz no ultravioleta.',[3,29,45,6],2],
+  ['O gráfico mostra o espectro de absorção dos nucleotídeos: todos têm forte absorção por volta de 260 nanômetros, marcado pela seta.',[40,36,50,59],2],
+  ['É por isso que, no laboratório, se mede o DNA a 260 nanômetros. É como reconhecer alguém pela cor da roupa.']]},
+ {s:22, pts:['Propriedade-chave: pareamento específico','A=T: 2 ligações de hidrogênio','G≡C: 3 ligações de hidrogênio','Pares de bases planas = degraus da escada'], f:[
+  ['A primeira propriedade-chave: pareamento específico.',[29,86,33,11],0],
+  ['A adenina pareia sempre com a timina, por duas ligações de hidrogênio, desenhadas em azul.',[29,9,30,34],1],
+  ['A guanina pareia sempre com a citosina, por três ligações de hidrogênio. Por isso o par G-C é mais forte.',[29,46,30,38],2],
+  ['A figura da direita resume: pares de bases planas formando a ligação entre as cadeias helicoidais, e cadeias entrelaçadas de açúcar-fosfato formando a hélice dupla.',[66,8,33,77],3],
+  ['Como descreveram os próprios autores: a estrutura se assemelha a uma escada em espiral, com os pares de bases formando os degraus.',[66,52,33,30],3]]},
+ {s:23, pts:['Hélice dupla: as duas fitas se enrolam em torno do eixo','Desoxirriboses externas em relação às bases','Ligação fosfodiéster entre nucleotídeos'], f:[
+  ['Vamos olhar a hélice de outro ângulo.'],
+  ['À esquerda, a hélice com a cavidade menor e a cavidade maior, uma volta de 3,4 nanômetros, ou 34 angstrons.',[0,3,26,95],0],
+  ['O slide diz: hélice dupla onde as duas fitas se enrolam em torno do eixo da hélice.',[74,13,25,18],0],
+  ['E as desoxirriboses ficam externas em relação às bases. O esqueleto açúcar-fosfato fica do lado de fora, em contato com a água, e as bases ficam protegidas no meio.',[74,33,25,13],1],
+  ['No meio, a cadeia mostra a ligação fosfodiéster, que une o carbono 3 linha de um nucleotídeo ao 5 linha do próximo, e a ligação glicosídica com a base.',[29,8,45,88],2]]},
+ {s:24, pts:['Propriedade-chave: fitas antiparalelas','Ligações fosfodiéster em direções opostas nas duas fitas','Uma fita 5\'→3\', a outra 3\'→5\''], f:[
+  ['A segunda propriedade-chave: fitas antiparalelas.',[69,83,29,14],0],
+  ['Uma fita começa com o 5 linha fosfato em cima e termina com o 3 linha OH embaixo.',[1,2,14,96],0],
+  ['A outra corre ao contrário: começa com o 3 linha OH em cima e termina com o 5 linha fosfato embaixo.',[15,2,13,96],0],
+  ['O slide destaca: as ligações fosfodiéster nas duas fitas estão em direções opostas.',[65,53,33,17],1],
+  ['Pense numa estrada de mão dupla: as duas pistas correm lado a lado, mas os carros vão em sentidos opostos.'],
+  ['A desoxirribose ao lado mostra de onde vem a numeração: o carbono 5 linha e o carbono 3 linha, com a seta azul na hidroxila do 3 linha.',[65,7,32,40],2]]},
+ {s:25, pts:['Purinas e pirimidinas são moléculas planares','São hidrofóbicas no pH da célula','Interações de van der Waals entre as bases empilhadas'], f:[
+  ['O que mantém a hélice estável, além das ligações de hidrogênio?'],
+  ['Purinas e pirimidinas são moléculas planares, achatadas como moedas.',[68,4,29,10],0],
+  ['Elas são hidrofóbicas no pH da célula. Por isso ficam no interior da hélice, longe da água.',[68,16,29,15],1],
+  ['E também ocorrem interações de van der Waals entre as bases empilhadas, como uma pilha de moedas bem encaixada.',[68,33,29,20],2],
+  ['A figura repete os pares A-T, com duas ligações de hidrogênio, e G-C, com três.',[2,2,62,94],-1]]},
+ {s:26, pts:['Artigo “Molecular structure of nucleic acids”','O pareamento específico sugere um mecanismo de cópia do material genético'], f:[
+  ['Este é o artigo original de Watson e Crick, “Molecular structure of nucleic acids”, que recebeu o prêmio Nobel.',[6,13,72,51],0],
+  ['A frase destacada é famosa: o pareamento específico que postulamos sugere imediatamente um possível mecanismo de cópia para o material genético.',[6,70,74,20],1],
+  ['Faz sentido: se A sempre pareia com T e G com C, cada fita serve de molde para construir a outra.']]},
+ {s:27, pts:['Funções do DNA: armazenamento, transmissão, expressão','Replicação (DNA → DNA)','Transcrição (DNA → RNA) e tradução (RNA → proteína)','RNAs: mensageiro, transportador, ribossômico'], f:[
+  ['O dogma central da biologia descreve o fluxo da informação genética.',[25,4,50,13],-1],
+  ['As funções do DNA são: armazenamento da informação genética, transmissão e expressão.',[8,18,64,32],0],
+  ['A replicação copia o DNA, representada pela seta circular.',[10,49,20,26],1],
+  ['Na transcrição, o DNA é copiado em RNA, no sentido 5 linha para 3 linha.',[14,70,32,26],2],
+  ['Existem três tipos principais de RNA: o mensageiro, o transportador e o ribossômico.',[45,42,28,21],3],
+  ['Na tradução, o RNA é lido para formar a proteína.',[46,70,30,26],2],
+  ['Resumo: dupla-hélice à direita, 10 pares por volta, 34 angstrons; A-T com duas ligações de hidrogênio, G-C com três; fitas antiparalelas; e o fluxo DNA, RNA, proteína.']]}
+]},
+/* ------------------------------------------------------------------ 3.5 */
+{id:'a3v5', titulo:'Formas A, B e Z e estruturas incomuns: palíndromos', slides:'28–31',
+resumo:'O DNA é flexível e pode ter formas tridimensionais diferentes, que variam em espessura e no número de pares de bases por volta da hélice. Forma A: favorecida em meio apolar, hélice mais larga, com 11 pares de bases por volta. Forma B: a de Watson e Crick, favorecida em meio polar (10 pb por volta). Forma Z: hélice à esquerda, com 12 pares de bases por volta, estrutura mais estreita e alongada; há evidências de pequenas extensões de DNA Z em bactérias e eucariotos. Estruturas incomuns: sequência palindrômica (palíndromo) — regiões de DNA com repetições invertidas, que podem formar grampos ou estruturas cruciformes. Na repetição de imagem especular, a repetição invertida ocorre dentro de cada fita individual de DNA. Estruturas em grampo envolvem uma única fita; estruturas cruciformes envolvem as duas fitas de DNA e servem de sítios de ligação para proteínas ligantes de DNA.',
+mapa:{c:'Formas e estruturas do DNA', r:[
+ ['Forma A',['Meio apolar','Mais larga','11 pb/volta']],
+ ['Forma B',['Watson e Crick','Meio polar','10 pb/volta']],
+ ['Forma Z',['Hélice à esquerda','12 pb/volta','Estreita e alongada','Pequenas extensões em bactérias e eucariotos']],
+ ['Palíndromo',['Repetição invertida','Forma grampo ou cruciforme']],
+ ['Imagem especular',['Repetição dentro de cada fita']],
+ ['Grampo × cruciforme',['Grampo: uma fita','Cruciforme: duas fitas','Sítios para proteínas ligantes de DNA']]]},
+cenas:[
+ {s:28, pts:['Diferem em espessura e nº de pares de bases por volta','Forma A: meio apolar, mais larga, 11 pb/volta','Forma B: Watson e Crick, meio polar','Forma Z: hélice à esquerda, 12 pb/volta, estreita e alongada'], f:[
+  ['O DNA não é uma estrutura rígida. Ele tem flexibilidade e pode assumir formas tridimensionais diferentes.',[10,3,80,5],-1],
+  ['As formas diferem na espessura e no número de pares de bases por volta da hélice.',[46,9,52,13],0],
+  ['A forma A é favorecida em meio apolar. É uma hélice mais larga, com 11 pares de bases por volta.',[46,22,52,15],1],
+  ['A forma B é a de Watson e Crick, favorecida em meio polar, como o interior aquoso da célula. A seta azul a destaca na figura.',[46,43,52,14],2],
+  ['A forma Z é uma hélice à esquerda, com 12 pares de bases por volta. É mais estreita e alongada, com aspecto em zigue-zague.',[46,59,52,18],3],
+  ['E há evidências da existência de pequenas extensões de DNA Z em bactérias e eucariotos.',[46,77,52,17],3],
+  ['Compare as três na vista lateral e na vista do eixo: a A é a mais larga, e a Z é a mais fina.',[1,9,42,89],0]]},
+ {s:29, pts:['Palíndromo: regiões de DNA com repetições invertidas','Podem formar grampos ou estruturas cruciformes','Repetição de imagem especular: repetição invertida dentro de cada fita'], f:[
+  ['Agora as estruturas incomuns de DNA.',[25,3,50,8],-1],
+  ['Um palíndromo é uma palavra que se lê igual de trás para frente, como “arara” ou “osso”.'],
+  ['No DNA, a sequência palindrômica é uma região com repetições invertidas. Repare: lendo a fita de cima da esquerda para a direita, temos T T A G C A C. Lendo a fita de baixo da direita para a esquerda, também.',[15,29,53,24],0],
+  ['Essas regiões podem formar grampos ou estruturas cruciformes.',[75,29,25,30],1],
+  ['Já na repetição de imagem especular, a repetição invertida ocorre dentro de cada fita individual de DNA.',[15,75,53,22],2],
+  ['Veja: a fita de cima diz T T A G C A C, e depois C A C G A T T, como um espelho no meio da mesma fita.',[66,81,34,12],2]]},
+ {s:30, pts:['Estruturas em grampo envolvem uma única fita','O palíndromo dobra e pareia consigo mesmo'], f:[
+  ['Como o palíndromo forma um grampo?',[13,2,60,6],-1],
+  ['A sequência destacada, T G C G A T, e a sua repetição invertida, A T C G C A, podem parear entre si na mesma fita.',[28,8,70,16],0],
+  ['A fita dobra sobre si mesma, como um grampo de cabelo, e forma uma haste pareada e uma alça na ponta.',[52,38,30,55],1],
+  ['O slide destaca: as estruturas em grampo envolvem uma única fita.',[4,31,44,12],0]]},
+ {s:31, pts:['Estruturas cruciformes envolvem as duas fitas de DNA','Sítios de ligação para proteínas ligantes de DNA'], f:[
+  ['Se as duas fitas fizerem a mesma coisa ao mesmo tempo, temos uma estrutura cruciforme, em forma de cruz.',[8,36,30,62],0],
+  ['O slide destaca: as estruturas cruciformes envolvem as duas fitas de DNA.',[1,11,52,7],0],
+  ['Essas estruturas servem de sítios de ligação para proteínas ligantes de DNA.',[42,86,43,6],1],
+  ['Resumo: forma A, apolar e com 11 pares por volta; B, a de Watson e Crick; Z, à esquerda, com 12 pares por volta; palíndromos formam grampos, com uma fita, ou cruciformes, com duas.']]}
+]},
+/* ------------------------------------------------------------------ 3.6 */
+{id:'a3v6', titulo:'RNA: tipos, mRNA, vacinas e estruturas secundárias', slides:'32–40',
+resumo:'Os RNAs se dividem em classes com funções diferentes. Codificador: o mRNA (mensageiro) contém a sequência para a síntese das proteínas. Não codificadores: rRNA (ribossômico), que forma, junto com as proteínas, os ribossomos, local da síntese proteica (70S em procariotos e 80S em eucariotos); tRNA (transportador), que transporta os aminoácidos ao local da síntese das proteínas; e outros, como snoRNA, snRNA, miRNA, siRNA e lncRNA, ligados ao processamento e à regulação. Na transcrição, a fita de DNA é copiada em RNA; na tradução, o transcrito é lido em códons e forma o polipeptídeo (ex.: AUG GAU CUC → Met-Ile-Ser no esquema). O RNAm carrega a informação genética do DNA para os ribossomos. O RNAm bacteriano pode ser monocistrônico (um gene) ou policistrônico (vários genes), com regiões não codificantes. As vacinas de mRNA levam à célula um mRNA da proteína spike, que é traduzido pelos ribossomos; a proteína spike estimula anticorpos e outras células imunes, e o mRNA é degradado. O RNA fita simples tende a assumir conformação helicoidal direita dominada pelo empilhamento das bases. A autocomplementaridade gera estruturas secundárias mais complexas: grampo, protuberância, alça interna e dupla-hélice em forma de grampo. O tRNA tem braço aceptor com o sítio de ligação do aminoácido (extremidade 3\'), alça T, alça D, alça variável e alça do anticódon. O emparelhamento códon–anticódon é antiparalelo: o anticódon 3\'-UAC-5\' do tRNA pareia com o códon 5\'-AUG-3\' do mRNA, que codifica a metionina.',
+mapa:{c:'RNA', r:[
+ ['Classes',['mRNA: codificador','rRNA: ribossomos','tRNA: transporta aminoácidos','Outros: snRNA, miRNA, siRNA…']],
+ ['mRNA',['DNA → ribossomos','Mono ou policistrônico (bactérias)','Vacinas de mRNA: proteína spike']],
+ ['Estrutura',['Fita simples','Hélice direita por empilhamento','Autocomplementaridade: grampo, alça, protuberância']],
+ ['tRNA',['Braço aceptor (3\', aminoácido)','Alças T, D e variável','Alça do anticódon']],
+ ['Códon × anticódon',['Antiparalelo','5\'-AUG-3\' × 3\'-UAC-5\'','Met']]]},
+cenas:[
+ {s:32, pts:['mRNA (codificador): sequência para a síntese das proteínas','rRNA: forma os ribossomos com as proteínas (70S / 80S)','tRNA: transporta os aminoácidos ao local da síntese','Outros RNAs: processamento e regulação (snRNA, miRNA, siRNA…)'], f:[
+  ['Agora o ácido ribonucleico, o RNA. Esta tabela mostra as classes de RNA.',[37,3,62,10],-1],
+  ['A seta verde marca o RNA codificador: o mRNA, ou mensageiro, que contém a sequência para a síntese das proteínas.',[33,12,66,6],0],
+  ['A seta vermelha marca o rRNA, ribossômico, não codificador. Junto com proteínas, ele forma os ribossomos, o local da síntese das proteínas: 70S em procariotos e 80S em eucariotos.',[33,18,66,9],1],
+  ['A seta azul marca o tRNA, transportador, que leva os aminoácidos até o local da síntese das proteínas.',[33,26,66,7],2],
+  ['Abaixo aparecem outros RNAs, ligados ao processamento e à regulação: snoRNA, snRNA, miRNA, siRNA e lncRNA, entre outros.',[33,33,66,60],3]]},
+ {s:33, pts:['Transcrição: DNA → RNA (transcrito)','Tradução: RNA → polipeptídeo','A sequência é lida em códons'], f:[
+  ['Este desenho resume o caminho da informação.'],
+  ['Na transcrição, a dupla-hélice se abre, e uma das fitas serve de molde para montar o RNA, trocando a timina pela uracila.',[5,10,93,50],0],
+  ['O resultado é o transcrito, o RNA.',[37,62,45,8],0],
+  ['Na tradução, o RNA é lido de três em três letras, os códons. Cada códon corresponde a um aminoácido, e o resultado é o polipeptídeo.',[5,70,93,20],1]]},
+ {s:34, pts:['O RNAm carrega a informação genética do DNA para os ribossomos','RNAm bacteriano: monocistrônico ou policistrônico','Regiões não codificantes'], f:[
+  ['O slide destaca: o RNA mensageiro carrega a informação genética do DNA para os ribossomos.',[10,2,80,8],0],
+  ['Na figura, o DNA no núcleo é transcrito em pré-RNAm, que é processado e sai pelos poros nucleares como RNAm funcional.',[45,11,53,35],0],
+  ['No citoplasma, o ribossomo lê o RNAm, os tRNA trazem os aminoácidos, e a proteína é montada.',[45,45,53,53],0],
+  ['À esquerda, o RNAm bacteriano. Ele pode ser monocistrônico, com um só gene.',[0,55,43,13],1],
+  ['Ou policistrônico, com vários genes na mesma molécula. Entre os genes ficam as regiões não codificantes, em cinza.',[0,68,43,14],2]]},
+ {s:35, pts:['Vacina de mRNA leva à célula o mRNA da proteína spike','Ribossomos traduzem a proteína spike','Spike estimula anticorpos e células imunes','O mRNA é degradado'], f:[
+  ['Uma aplicação famosa: as vacinas de mRNA.',[0,0,25,8],-1],
+  ['A vacina entra na célula carregando o mRNA da proteína spike.',[18,26,30,30],0],
+  ['No citoplasma, o ribossomo traduz esse mRNA e forma a cadeia de aminoácidos da proteína spike.',[37,40,30,30],1],
+  ['A proteína spike chega à superfície e estimula os anticorpos e outras células do sistema imune.',[62,32,36,40],2],
+  ['E o mRNA é degradado depois. Ele não entra no núcleo nem se mistura com o DNA da célula.',[50,72,30,16],3]]},
+ {s:36, pts:['Linha do tempo das vacinas de mRNA','Lipossomos e nanopartículas lipídicas para entrega','Aprovação das vacinas de mRNA contra a COVID-19'], f:[
+  ['Esta linha do tempo mostra que as vacinas de mRNA vêm de décadas de pesquisa.',[25,3,73,95],0],
+  ['Um passo importante foi o uso de lipossomos e de nanopartículas lipídicas para entregar o mRNA dentro das células. Lembra dos lipídeos da aula anterior?',[25,3,73,60],1],
+  ['Outro foi a modificação dos nucleosídeos, que reduziu a reação imune contra o próprio mRNA. No fim, vieram as vacinas contra a COVID-19 e o prêmio Nobel.',[25,58,73,40],2]]},
+ {s:37, pts:['RNA fita simples','Tende a assumir conformação helicoidal direita','Dominada pelo empilhamento das bases'], f:[
+  ['Como é a estrutura de um RNA de fita simples?',[25,3,70,8],-1],
+  ['O slide responde: ele tende a assumir conformação helicoidal direita, dominada pelo empilhamento das bases.',[41,27,51,16],0],
+  ['Os modelos mostram essa hélice de uma fita só, com as bases empilhadas como moedas.',[6,10,36,88],1]]},
+ {s:38, pts:['Autocomplementaridade: estruturas mais complexas','Grampo, protuberância, alça interna','Dupla-hélice em forma de grampo'], f:[
+  ['Como o RNA tem uma fita só, ele pode dobrar e parear consigo mesmo. É a autocomplementaridade, que gera estruturas mais complexas.',[53,45,44,13],0],
+  ['Veja a fita simples à esquerda, a protuberância, a alça interna e o grampo, no alto.',[0,8,52,47],1],
+  ['Embaixo, a dupla-hélice em forma de grampo, em três dimensões.',[4,56,45,40],2]]},
+ {s:39, pts:['tRNA: braço aceptor com sítio de ligação do aminoácido (3\')','Alça T, alça D e alça variável','Alça do anticódon com o anticódon'], f:[
+  ['O exemplo clássico de estrutura secundária é o tRNA, o RNA transportador.',[30,8,45,8],-1],
+  ['Ele parece um trevo de folhas. No alto fica o braço aceptor, com o sítio de ligação do aminoácido na extremidade 3 linha.',[10,24,22,24],0],
+  ['Dos lados ficam a alça T e a alça D. Também há uma alça variável.',[1,45,48,26],1],
+  ['Embaixo fica a alça do anticódon, com as três bases do anticódon, que vão parear com o códon do mRNA.',[12,70,26,26],2],
+  ['À direita, o mesmo tRNA em três dimensões, com a forma de L, usando as mesmas cores.',[55,20,43,74],0]]},
+ {s:40, pts:['O emparelhamento códon–anticódon é antiparalelo','Códon 5\'-AUG-3\' no mRNA','Anticódon 3\'-UAC-5\' no tRNA (metionina)'], f:[
+  ['Como o tRNA reconhece o códon certo?'],
+  ['O slide destaca: o emparelhamento códon e anticódon é antiparalelo.',[1,14,47,7],0],
+  ['No mRNA, o códon é 5 linha A U G 3 linha.',[6,73,46,10],1],
+  ['No tRNA, o anticódon é 3 linha U A C 5 linha. A pareia com U, U com A, e G com C, mas em sentidos opostos, como as fitas do DNA.',[8,64,24,9],2],
+  ['Esse tRNA carrega o aminoácido metionina, Met, na outra ponta.',[17,31,10,11],2],
+  ['À direita, o tRNA no plano, com o local onde o aminoácido se liga em cima e o anticódon embaixo.',[62,4,36,92],2],
+  ['Resumo: mRNA codifica, rRNA forma o ribossomo, tRNA transporta; o RNA dobra sobre si mesmo; e o códon pareia com o anticódon de forma antiparalela.']]}
+]},
+/* ------------------------------------------------------------------ 3.7 */
+{id:'a3v7', titulo:'Desnaturação, renaturação e temperatura de fusão (tm)', slides:'41–45',
+resumo:'O DNA como depósito genético depende da estabilidade da molécula. Desnaturação é a separação da dupla fita: rompimento das ligações de hidrogênio, causado por calor, valores extremos de pH e, in vivo, por proteínas. Renaturação ou anelamento é a reassociação das fitas, por decréscimo da temperatura ou alteração do pH. A desnaturação reversível e o anelamento do DNA ocorrem de forma não destrutiva nos processos de replicação do DNA e na transcrição. Cada espécie de DNA tem uma temperatura de desnaturação característica, o ponto de fusão (tm), que depende da composição de bases: quanto maior a porcentagem de G + C, maior a tm, porque G≡C faz 3 ligações de hidrogênio e A=T faz 2. Na transcrição, as regiões ricas em A e T, como o TATAAT (região −10 em procariotos) e o TATA box (−30 em eucariotos), facilitam a abertura das fitas, já que adenina e timina fazem duas ligações de hidrogênio; a região −35 (TTGACA) é o local de reconhecimento pela RNA polimerase. O DNA parcialmente desnaturado mostra que as regiões que se abrem primeiro são regiões de início dos processos de replicação e transcrição.',
+mapa:{c:'Desnaturação do DNA', r:[
+ ['Desnaturação',['Separa a dupla fita','Rompe ligações de H','Calor, pH extremo, proteínas in vivo']],
+ ['Renaturação (anelamento)',['Queda de temperatura','Ajuste de pH']],
+ ['Reversível',['Não destrutiva','Replicação e transcrição']],
+ ['tm',['Característica de cada DNA','Mais G+C → maior tm','G≡C: 3 ligações de H; A=T: 2']],
+ ['Promotor',['−35: reconhecimento (TTGACA)','−10: TATAAT, abertura','Eucariotos: TATA box (−30)']]]},
+cenas:[
+ {s:41, pts:['O DNA como depósito genético depende da estabilidade','Desnaturação: separação da dupla fita (rompimento das ligações de H)','Causada por calor, pH extremo e proteínas in vivo','Renaturação/anelamento: queda de temperatura ou alteração de pH'], f:[
+  ['Agora a estabilidade da dupla-hélice.'],
+  ['O slide começa assim: o DNA, como depósito genético, depende da estabilidade da molécula.',[3,15,93,6],0],
+  ['A desnaturação é a separação da dupla fita.',[5,37,40,13],1],
+  ['Ocorre o rompimento das ligações de hidrogênio entre as bases. As ligações covalentes de cada fita continuam intactas.',[5,51,40,6],1],
+  ['É causada por calor ou por valores extremos de pH, e, dentro da célula, por proteínas.',[5,59,40,13],2],
+  ['A figura mostra uma forquilha de replicação, onde enzimas como a helicase abrem a dupla fita.',[49,31,50,43],2],
+  ['A renaturação, ou anelamento, é o caminho inverso: as fitas voltam a parear quando a temperatura cai ou o pH volta ao normal.',[5,82,75,13],3],
+  ['Pense num zíper: abrir o zíper é desnaturar, e fechar o zíper é renaturar.']]},
+ {s:42, pts:['Desnaturação reversível e anelamento','DNA parcialmente desnaturado → cadeias separadas','Ocorre de forma não destrutiva na replicação e na transcrição'], f:[
+  ['A figura mostra a desnaturação passo a passo.'],
+  ['Começamos com o DNA de hélice dupla.',[5,8,38,14],0],
+  ['Com o aquecimento, ele fica parcialmente desnaturado, com regiões abertas.',[5,25,38,25],1],
+  ['Depois, as cadeias se separam completamente e ficam como espirais aleatórias.',[5,72,38,27],1],
+  ['As setas duplas mostram que o processo é reversível: pela associação das cadeias por pareamento de bases, a dupla-hélice volta a se formar.',[10,58,30,16],1],
+  ['O slide destaca: isso ocorre de forma não destrutiva nos processos de replicação de DNA e na transcrição.',[54,45,42,17],2]]},
+ {s:43, pts:['Cada DNA tem uma temperatura de desnaturação característica: tm','tm depende da composição de bases','Mais G + C → maior tm'], f:[
+  ['Cada espécie de DNA tem uma temperatura de desnaturação característica, o ponto de fusão, chamado tm.',[2,10,96,9],0],
+  ['E a tm depende da composição de bases.',[2,19,60,6],1],
+  ['O gráfico da esquerda mostra a relação: no eixo vertical, a porcentagem de G mais C; no horizontal, a tm. Quanto mais G e C, maior a tm.',[1,28,40,70],2],
+  ['Por quê? Porque o par G-C faz três ligações de hidrogênio, e o par A-T faz só duas. Um zíper com mais dentes custa mais para abrir.'],
+  ['À direita, as curvas de desnaturação de dois DNAs. A tm é a temperatura em que metade do DNA está desnaturado. A curva vermelha, com tm mais alta, corresponde ao DNA mais rico em G e C.',[54,28,45,70],2]]},
+ {s:44, pts:['Adenina e timina fazem duas ligações de hidrogênio','Região −35 (TTGACA): reconhecimento pela RNA polimerase','Região −10 (TATAAT): abertura das fitas','Eucariotos: TATA box em −30'], f:[
+  ['Isso tem uma consequência prática na transcrição do DNA em RNA.',[18,3,64,6],-1],
+  ['A RNA polimerase precisa abrir a dupla-hélice para copiar uma das fitas.',[3,15,58,43],-1],
+  ['O slide destaca: adenina e timina fazem duas ligações de hidrogênio.',[62,42,36,10],0],
+  ['Nos procariotos, a região menos 35, com a sequência TTGACA, é onde ocorre o reconhecimento pela RNA polimerase.',[59,61,16,27],1],
+  ['E a região menos 10, TATAAT, rica em A e T, é onde ocorre a abertura das fitas. Com só duas ligações de hidrogênio por par, ela abre com mais facilidade.',[73,52,16,36],2],
+  ['Nos eucariotos, o equivalente é o TATA box, na posição menos 30.',[75,91,21,6],3]]},
+ {s:45, pts:['DNA parcialmente desnaturado (microscopia)','Regiões de início dos processos de replicação e transcrição'], f:[
+  ['Esta microscopia mostra um DNA parcialmente desnaturado.',[2,10,48,8],-1],
+  ['As setas apontam bolhas, regiões onde as fitas já se separaram.',[2,20,57,70],0],
+  ['Essas regiões, que se abrem primeiro, são regiões de início dos processos de replicação e transcrição.',[62,42,32,18],1],
+  ['Resumo: desnaturar é romper as ligações de hidrogênio; o processo é reversível; a tm cresce com o teor de G mais C; e regiões ricas em A e T abrem primeiro.']]}
+]},
+/* ------------------------------------------------------------------ 3.8 */
+{id:'a3v8', titulo:'Transformações não enzimáticas: desaminação, depurinação e UV', slides:'46–49',
+resumo:'Mutação é uma alteração na estrutura do DNA que produz mudanças permanentes na informação genética codificada. Transformações não enzimáticas: (1) Desaminação — perda do grupo amino: citosina → uracila; 5-metilcitosina → timina; adenina → hipoxantina. A desaminação da citosina para uracila no DNA ocorre em 1 a cada 10⁷ resíduos de citidina em 24 h, o que corresponde a 100 eventos por dia em células de mamíferos; o produto é reconhecido como material estranho no DNA e é reparado. Em adenina e guanina, a taxa é 1/100 da taxa da citosina. Sem reparo, haveria redução nos pares G≡C e aumento de pares A=U (se o DNA tivesse U). (2) Depurinação — hidrólise da ligação N-β-glicosídica, liberando a purina e deixando um resíduo apurínico; 1 em cada 10⁵ purinas (10.000 por célula) é perdida no DNA de mamíferos a cada 24 h; em pirimidinas o processo é mais lento e no RNA é menos significativo. (3) Reações promovidas pela luz UV — condensação de dois grupos etileno de pirimidinas adjacentes, formando o dímero de timina (ciclobutano) e o fotoproduto 6-4; estima-se que 10% dos danos no DNA sejam causados por radiação UV e radiação ionizante.',
+mapa:{c:'Danos não enzimáticos', r:[
+ ['Mutação',['Alteração permanente na informação genética']],
+ ['Desaminação',['C → U · 5-metil-C → T · A → hipoxantina','1/10⁷ citidinas em 24 h (~100/dia)','U reconhecido → reparo','A e G: 1/100 da taxa']],
+ ['Depurinação',['Hidrólise da ligação N-β-glicosídica','1/10⁵ purinas (10.000/célula/dia)','Pirimidinas: mais lento','RNA: menos significativa']],
+ ['Luz UV',['Condensação de dois grupos etileno','Dímero de timina (ciclobutano)','Fotoproduto 6-4','~10% dos danos (UV + ionizante)']]]},
+cenas:[
+ {s:46, pts:['Mutação: alteração permanente na informação genética','Desaminação: citosina → uracila; 5-metilcitosina → timina; adenina → hipoxantina','C → U: 1 a cada 10⁷ citidinas em 24 h (~100 eventos/dia)','O produto é reconhecido como estranho → reparo; A e G: 1/100 da taxa'], f:[
+  ['O DNA também sofre danos espontâneos, sem nenhuma enzima envolvida.'],
+  ['Primeiro, a definição: mutação é uma alteração na estrutura do DNA que produz mudanças permanentes na informação genética codificada.',[45,11,52,19],0],
+  ['A primeira reação é a desaminação, a perda do grupo amino.',[49,33,38,6],1],
+  ['A citosina perde o grupo amino, circulado, e vira uracila.',[5,10,33,27],1],
+  ['A 5-metilcitosina vira timina.',[3,40,35,28],1],
+  ['E a adenina vira hipoxantina.',[5,72,33,26],1],
+  ['A desaminação da citosina para uracila no DNA acontece em 1 a cada 10 elevado a 7 resíduos de citidina em 24 horas.',[40,40,59,13],2],
+  ['Isso corresponde a 100 eventos por dia em células de mamíferos.',[40,54,59,10],2],
+  ['O produto, a uracila, é reconhecido como material estranho no DNA e é reparado. É por isso que o DNA usa timina, e não uracila: assim a célula percebe o erro.',[40,65,59,14],3],
+  ['Em adenina e guanina, a desaminação ocorre a 1 centésimo dessa taxa.',[40,86,59,9],3]]},
+ {s:47, pts:['Desaminação da citosina → uracila','Reconhecimento do produto da desaminação','Sem reparo: menos pares G≡C e mais pares A=U'], f:[
+  ['Vamos ampliar a desaminação da citosina.',[35,10,40,7],-1],
+  ['A citosina, com o grupo amino em destaque, vira uracila, com um oxigênio no lugar.',[3,27,43,48],0],
+  ['O produto da desaminação é reconhecido.',[46,37,52,14],1],
+  ['Se não houvesse reparo, haveria redução nos pares de bases G-C e aumento de pares A-U, se o DNA tivesse U. Isso porque a uracila pareia com adenina, e não com guanina.',[46,53,52,22],2]]},
+ {s:48, pts:['Depurinação: hidrólise da ligação N-β-glicosídica','1 em cada 10⁵ purinas (10.000 por célula) perdida a cada 24 h','Pirimidinas: mais lento · RNA: menos significativa'], f:[
+  ['A segunda reação é a depurinação.',[52,15,40,8],-1],
+  ['Começamos com um resíduo de guanosina no DNA.',[7,10,40,45],0],
+  ['A água rompe a ligação N-beta-glicosídica, a que une a base ao carbono 1 linha.',[52,36,40,8],0],
+  ['A guanina se solta, e fica um resíduo apurínico, um açúcar sem base.',[0,62,48,36],0],
+  ['Em mamíferos, 1 em cada 10 elevado a 5 purinas é perdida a cada 24 horas, cerca de 10 mil por célula.',[50,49,46,17],1],
+  ['Nas pirimidinas, o processo é mais lento. E no RNA, a depurinação é menos significativa.',[50,73,46,20],2]]},
+ {s:49, pts:['Luz UV: condensação de dois grupos etileno','Dímero de timina (ciclobutano) e fotoproduto 6-4','~10% dos danos no DNA: radiação UV e ionizante'], f:[
+  ['A terceira causa de danos é a luz ultravioleta.',[2,13,45,6],-1],
+  ['A luz UV promove a condensação de dois grupos etileno de pirimidinas vizinhas na mesma fita.',[2,24,26,12],0],
+  ['Duas timinas adjacentes ficam grudadas por um anel de ciclobutano, formando o dímero de timina, circulado em vermelho.',[33,60,20,39],1],
+  ['Ou forma-se o fotoproduto 6-4, também circulado.',[57,60,18,39],1],
+  ['Na hélice, isso cria uma dobra, como um degrau torto na escada.',[76,45,23,52],1],
+  ['Estima-se que 10% dos danos no DNA sejam causados por radiação UV e radiação ionizante. Por isso o protetor solar protege também o seu DNA.',[2,59,26,30],2],
+  ['Resumo: desaminação troca C por U; depurinação quebra a ligação N-beta-glicosídica; e a luz UV forma dímeros de timina.']]}
+]},
+/* ------------------------------------------------------------------ 3.9 */
+{id:'a3v9', titulo:'Outras funções dos nucleotídeos: ATP, coenzimas e AMPc', slides:'50–55',
+resumo:'Os nucleotídeos são constituintes do DNA e do RNA, têm função energética, são componentes de coenzimas e atuam como mensageiros celulares (função reguladora). Energia química: no ATP, a hidrólise da ligação éster libera cerca de 14 kJ/mol e a da ligação anidrido (entre fosfatos) cerca de 30 kJ/mol. Nas biossínteses, a “hidrólise” de ATP impulsiona reações metabólicas desfavoráveis (ΔG°\' > 0). O ATP não é o único, mas é amplamente utilizado; outros são UTP, GTP e CTP. Componentes de coenzimas: NAD⁺ (nicotinamida adenina dinucleotídeo), que participa de reações de oxidação-redução; FAD (flavina adenina dinucleotídeo, com riboflavina), em reações de oxidação-redução, transferindo elétrons; NADH e FADH₂ são transportadores de elétrons reduzidos que alimentam a cadeia respiratória; coenzima A (β-mercaptoetilamina + ácido pantotênico + 3\'-fosfoadenosina difosfato), que participa de reações de transferência de grupos acila (ex.: acetil-CoA no ciclo do ácido cítrico). AMP cíclico (AMPc): segundo mensageiro com função reguladora, exceto em células do reino vegetal; formado a partir de ATP pela adenilato ciclase (liberando pirofosfato); no baixo nível de glicose no sangue, o glucagon ativa a adenilil-ciclase, o AMPc ativa a PKA e ocorre a mobilização de gordura no adipócito.',
+mapa:{c:'Funções dos nucleotídeos', r:[
+ ['Funções',['Constituintes do DNA e RNA','Energética','Coenzimas','Mensageiro (regulação)']],
+ ['ATP',['Éster: ~14 kJ/mol','Anidrido: ~30 kJ/mol','Impulsiona reações com ΔG°\' > 0','Também UTP, GTP, CTP']],
+ ['Coenzimas',['NAD⁺: oxirredução','FAD: oxirredução (elétrons)','CoA: grupos acila']],
+ ['AMPc',['Segundo mensageiro','Exceto em plantas','ATP → AMPc (adenilato ciclase)','Glucagon → AMPc → PKA']]]},
+cenas:[
+ {s:50, pts:['Constituintes do DNA e RNA','Função energética','Coenzimas','Mensageiro celular: função reguladora'], f:[
+  ['Os nucleotídeos não servem só para montar DNA e RNA. Vamos ver as outras funções.'],
+  ['São constituintes do DNA e do RNA.',[59,34,38,7],0],
+  ['Têm função energética, como o ATP.',[59,45,38,7],1],
+  ['São componentes de coenzimas.',[59,56,38,7],2],
+  ['E atuam como mensageiros celulares, com função reguladora.',[59,66,38,20],3]]},
+ {s:51, pts:['Hidrólise da ligação éster: ≅ 14 kJ/mol','Hidrólise da ligação anidrido: ≅ 30 kJ/mol','ATP impulsiona reações desfavoráveis (ΔG°\' > 0)','Outros: UTP, GTP e CTP'], f:[
+  ['A primeira função extra é a energia química nas células.',[2,13,40,7],-1],
+  ['O ATP tem três fosfatos. O primeiro está ligado à ribose por uma ligação éster. Entre os fosfatos estão as ligações anidrido.',[5,25,46,40],0],
+  ['A hidrólise da ligação éster libera cerca de 14 quilojoules por mol.',[50,17,49,8],0],
+  ['A hidrólise da ligação anidrido libera cerca de 30 quilojoules por mol, mais que o dobro.',[50,27,49,12],1],
+  ['Pense no ATP como uma mola comprimida: soltar os fosfatos libera energia.'],
+  ['Nas biossínteses, a hidrólise de ATP impulsiona reações metabólicas desfavoráveis, aquelas com delta G zero linha maior que zero.',[3,67,95,15],2],
+  ['O ATP não é o único, mas é o mais utilizado. Também existem UTP, GTP e CTP.',[3,86,92,8],3]]},
+ {s:52, pts:['Componentes de coenzimas: NAD⁺, coenzima A, FAD','NAD⁺: reações de oxidação-redução','NADH e FADH₂: transportadores de elétrons reduzidos'], f:[
+  ['Os nucleotídeos também fazem parte de coenzimas, como NAD mais, coenzima A e FAD.',[2,13,40,13],0],
+  ['O NAD mais, nicotinamida adenina dinucleotídeo, participa de reações de oxidação e redução.',[20,28,47,8],1],
+  ['Repare que são dois nucleotídeos unidos pelos fosfatos: um com a nicotinamida e outro com a adenina, em rosa.',[30,38,36,58],1],
+  ['À direita, o ciclo do ácido cítrico gera NADH e FADH2, os transportadores de elétrons reduzidos, que levam os elétrons para a cadeia respiratória e ajudam a formar ATP.',[67,13,31,85],2]]},
+ {s:53, pts:['FAD (flavina adenina dinucleotídeo)','Reações de oxidação-redução','Participa na transferência de elétrons'], f:[
+  ['Outra coenzima é o FAD, flavina adenina dinucleotídeo.',[45,12,43,83],-1],
+  ['A parte de cima é a riboflavina, que vem da vitamina B2.',[45,12,30,40],0],
+  ['A parte de baixo, em rosa, é de novo uma adenosina.',[52,62,20,34],0],
+  ['O FAD participa de reações de oxidação e redução, na transferência de elétrons.',[3,25,40,25],1]]},
+ {s:54, pts:['Coenzima A: transferência de grupos acila','β-mercaptoetilamina + ácido pantotênico + 3\'-fosfoadenosina difosfato','Acetil-CoA entra no ciclo do ácido cítrico'], f:[
+  ['A coenzima A participa de reações de transferência de grupos acila.',[2,15,80,7],0],
+  ['Ela tem três partes: a beta-mercaptoetilamina, com o grupo SH; o ácido pantotênico, uma vitamina; e a 3 linha-fosfoadenosina difosfato, em rosa.',[2,23,61,42],1],
+  ['O grupo SH carrega o grupo acila. Quando carrega um acetil, forma o acetil-CoA.',[56,42,24,26],2],
+  ['O acetil-CoA entra no ciclo do ácido cítrico, unindo-se ao oxaloacetato para formar citrato.',[55,62,43,36],2]]},
+ {s:55, pts:['AMP cíclico (AMPc): segundo mensageiro com função reguladora','Exceto em células do reino vegetal','ATP → AMPc + PPi (adenilato ciclase)','Glucagon → adenilil-ciclase → AMPc → PKA'], f:[
+  ['Por fim, o AMP cíclico, ou AMPc.',[1,20,40,8],-1],
+  ['Ele é um segundo mensageiro, com função reguladora, exceto em células do reino vegetal.',[1,26,40,21],0],
+  ['O AMPc é formado a partir do ATP pela enzima adenilato ciclase, que libera pirofosfato. O fosfato fica ligado ao carbono 3 linha e ao 5 linha, formando um anel.',[1,55,40,35],2],
+  ['Um exemplo: com baixo nível de glicose no sangue, o hormônio glucagon se liga ao receptor e ativa a adenilil-ciclase.',[30,8,50,12],3],
+  ['O AMPc ativa a PKA, a proteína quinase A, que desencadeia a quebra dos triacilgliceróis no adipócito. Os ácidos graxos vão para o sangue e servem de energia para os músculos.',[40,14,59,84],3],
+  ['O glucagon é o primeiro mensageiro, que chega de fora. O AMPc é o segundo mensageiro, que espalha o recado dentro da célula, como um telefone sem fio.'],
+  ['Resumo: nucleotídeos montam DNA e RNA, carregam energia no ATP, fazem parte de NAD, FAD e coenzima A, e o AMPc atua como segundo mensageiro.']]}
+]},
+/* ------------------------------------------------------------------ 3.R */
+{id:'a3vR', titulo:'Resumão: Nucleotídeos e ácidos nucleicos', slides:'2–55', resumao:true,
+resumo:'Revisão da Aula 3: gene → RNA ou proteína → fenótipo; nucleína (Miescher), caráter ácido (Altmann), composição (Kossel); nucleotídeo = base + pentose + fosfato; desoxirribose (H em 2\') × ribose (OH em 2\'); ligação N-β-glicosídica (C1\' com N-1 de pirimidinas ou N-9 de purinas); purinas A e G, pirimidinas C, T e U; carga negativa pelo fosfato; Griffith (transformação), Chargaff (A = T, C = G), Fotografia 51; dupla-hélice à direita, 10 pb/volta, 34 Å, 3,4 Å, pareamento específico (A=T 2 H, G≡C 3 H), fitas antiparalelas; dogma central; formas A, B e Z; palíndromos (grampo e cruciforme); RNA (mRNA, rRNA, tRNA), estruturas secundárias, códon–anticódon antiparalelo; desnaturação, renaturação e tm (G+C); desaminação, depurinação e dímeros de timina; ATP, coenzimas (NAD⁺, FAD, CoA) e AMPc.',
+mapa:{c:'Resumão: Ácidos nucleicos', r:[
+ ['Nucleotídeo',['Base + pentose + fosfato','Desoxirribose × ribose','N-β-glicosídica']],
+ ['Material genético',['Griffith','Chargaff: A=T, C=G','Fotografia 51']],
+ ['Dupla-hélice',['Direita, 10 pb, 34 Å','A=T (2 H), G≡C (3 H)','Antiparalelas','Formas A, B, Z']],
+ ['RNA',['mRNA, rRNA, tRNA','Grampos e alças','Códon × anticódon']],
+ ['Estabilidade',['tm sobe com G+C','Desaminação, depurinação, UV']],
+ ['Outras funções',['ATP','NAD⁺, FAD, CoA','AMPc']]]},
+cenas:[
+ {s:7, pts:['5 bases, fosfato, 2 pentoses'], f:[
+  ['Bem-vindo ao resumão de nucleotídeos e ácidos nucleicos!'],
+  ['Os ácidos nucleicos têm cinco bases, A, G, C, T e U, um fosfato e duas pentoses, ribose e desoxirribose. A unidade é o nucleotídeo.',[3,40,70,45]]]},
+ {s:8, pts:['Nucleosídeo × nucleotídeo'], f:[
+  ['Nucleosídeo é base mais pentose. Nucleotídeo é nucleosídeo mais fosfato.',[3,30,95,60]]]},
+ {s:9, pts:['Desoxirribose × ribose'], f:[
+  ['A desoxirribose do DNA tem H no carbono 2 linha; a ribose do RNA tem OH.',[3,22,90,55]]]},
+ {s:10, pts:['N-β-glicosídica · purinas × pirimidinas'], f:[
+  ['A base liga-se ao carbono 1 linha pela ligação N-beta-glicosídica: N-1 nas pirimidinas, N-9 nas purinas. Purinas: A e G. Pirimidinas: C, T e U.',[2,10,97,88]]]},
+ {s:16, pts:['Griffith: transformação'], f:[
+  ['Griffith: bactérias capsuladas mortas pelo calor transformaram as vivas sem cápsula, e o rato morreu. É o princípio da transformação.',[14,18,73,77]]]},
+ {s:18, pts:['Chargaff: A = T e C = G'], f:[
+  ['Chargaff: a composição varia entre espécies, mas em todo DNA, A é igual a T, e C é igual a G.',[1,20,97,75]]]},
+ {s:20, pts:['10 pb/volta, 34 Å, 3,4 Å'], f:[
+  ['Watson e Crick, com os dados de Franklin: duas fitas, hélice à direita, 10 pares de bases por volta, 34 angstrons, e 3,4 angstrons entre bases.',[50,6,49,92]]]},
+ {s:22, pts:['A=T (2 H) · G≡C (3 H)'], f:[
+  ['Pareamento específico: A com T por duas ligações de hidrogênio; G com C por três.',[25,6,40,90]]]},
+ {s:24, pts:['Fitas antiparalelas'], f:[
+  ['As fitas são antiparalelas: uma vai de 5 linha para 3 linha e a outra de 3 linha para 5 linha.',[0,0,100,100]]]},
+ {s:28, pts:['Formas A, B e Z'], f:[
+  ['Forma A, apolar, 11 pares por volta; B, Watson e Crick, meio polar; Z, hélice à esquerda, 12 pares por volta.',[0,5,100,90]]]},
+ {s:40, pts:['Códon × anticódon antiparalelo'], f:[
+  ['No RNA: mRNA codifica, rRNA forma ribossomos e tRNA transporta aminoácidos. O códon 5 linha AUG 3 linha pareia com o anticódon 3 linha UAC 5 linha.',[0,10,100,88]]]},
+ {s:43, pts:['tm sobe com G + C'], f:[
+  ['Desnaturação rompe as ligações de hidrogênio. A tm aumenta com a porcentagem de G mais C.',[0,8,100,90]]]},
+ {s:46, pts:['Desaminação · depurinação · UV'], f:[
+  ['Danos: desaminação, como citosina virando uracila; depurinação, quebra da ligação N-beta-glicosídica; e luz UV, formando dímeros de timina.',[0,8,100,90]]]},
+ {s:51, pts:['ATP, coenzimas e AMPc'], f:[
+  ['Outras funções: o ATP libera cerca de 30 quilojoules por mol na ligação anidrido; NAD, FAD e coenzima A são coenzimas; e o AMPc é segundo mensageiro.',[0,12,100,85]],
+  ['Fim do resumão! Agora, quiz e identificação de estruturas.']]}
+]}
+],
+/* =================================================================== QUESTÕES */
+questoes:[
+/* a3v1 */
+{id:'a3q1',t:'vf',v:'a3v1',s:2,fix:1,q:'Gene é um segmento de uma molécula de DNA que contém a informação necessária para a síntese de um produto biológico funcional.',r:true,e:'Definição do slide 2. O produto pode ser RNA ou proteína.'},
+{id:'a3q2',t:'mc',v:'a3v1',s:3,fix:1,q:'O produto funcional gerado por um gene pode ser:',a:['RNA ou proteína','Apenas lipídeos','Apenas carboidratos','Somente DNA'],r:0,e:'Slide 3: a sequência de nucleotídeos pode ser um gene → gera RNA ou proteína.'},
+{id:'a3q3',t:'mc',v:'a3v1',s:3,q:'Fenótipo é:',a:['O conjunto de características observáveis de um organismo','A sequência de bases de um gene','O conjunto de cromossomos','Um tipo de RNA'],r:0,e:'Slide 3: a informação está nos genes.'},
+{id:'a3q4',t:'mc',v:'a3v1',s:4,fix:1,q:'Qual característica levou Miescher a concluir que a nucleína NÃO era uma proteína?',a:['Rica em P e N, sem enxofre e resistente à pepsina','Rica em enxofre e degradada pela pepsina','Solúvel em lipídeos','Presente só no citoplasma'],r:0,e:'Presente no núcleo, rica em P e N, ausência de S, resistente a enzimas que degradam proteínas.'},
+{id:'a3q5',t:'vf',v:'a3v1',s:5,q:'Altmann mostrou o caráter ácido da nucleína purificada, e o nome mudou para ácidos nucleicos.',r:true,e:'Slide 5.'},
+{id:'a3q6',t:'mc',v:'a3v1',s:6,q:'Kossel mostrou que a molécula é composta por:',a:['Base nitrogenada, fosfato e carboidrato','Aminoácidos e fosfato','Glicerol e ácidos graxos','Apenas bases nitrogenadas'],r:0,e:'E identificou citosina e guanina.'},
+{id:'a3q7',t:'mc',v:'a3v1',s:7,fix:1,q:'A unidade fundamental dos ácidos nucleicos é:',a:['O nucleotídeo','O aminoácido','O monossacarídeo','O ácido graxo'],r:0,e:'Slide 7.'},
+{id:'a3q8',t:'vf',v:'a3v1',s:7,q:'A elucidação completa mostrou 4 bases nitrogenadas e um único tipo de carboidrato.',r:false,e:'São <b>5 bases</b> (A, G, C, T, U) e <b>2 carboidratos</b> (ribose e desoxirribose).'},
+/* a3v2 */
+{id:'a3q9',t:'mc',v:'a3v2',s:8,fix:1,q:'Um nucleosídeo é formado por:',a:['Base nitrogenada + pentose','Base + pentose + fosfato','Pentose + fosfato','Base + fosfato'],r:0,e:'Nucleotídeo = nucleosídeo + fosfato.'},
+{id:'a3q10',t:'mc',v:'a3v2',s:9,fix:1,q:'A diferença entre desoxirribose e ribose está no carbono:',a:['2\' (H na desoxirribose, OH na ribose)','1\'','3\'','5\''],r:0,e:'Slide 9.'},
+{id:'a3q11',t:'mc',v:'a3v2',s:10,fix:1,q:'A ligação entre a base e a pentose é chamada:',a:['Ligação N-β-glicosídica','Ligação fosfodiéster','Ligação peptídica','Ligação éster'],r:0,e:'Une o C1\' da pentose ao N-1 (pirimidinas) ou N-9 (purinas).'},
+{id:'a3q12',t:'mc',v:'a3v2',s:10,fix:1,q:'Nas purinas, a ligação N-β-glicosídica ocorre pelo:',a:['N-9','N-1','N-3','N-7'],r:0,e:'Pirimidinas: N-1; purinas: N-9.'},
+{id:'a3q13',t:'mc',v:'a3v2',s:10,fix:1,q:'São purinas:',a:['Adenina e guanina','Citosina e timina','Timina e uracila','Citosina e uracila'],r:0,e:'Purinas: dois anéis. Pirimidinas: C, T (DNA), U (RNA).'},
+{id:'a3q14',t:'vf',v:'a3v2',s:10,q:'A uracila é uma pirimidina presente no RNA, e a timina é uma pirimidina presente no DNA.',r:true,e:'Slide 10.'},
+{id:'a3q15',t:'mc',v:'a3v2',s:11,q:'O nucleosídeo correspondente ao dTMP é a:',a:['Desoxitimidina','Timina','Uridina','Desoxicitidina'],r:0,e:'dTMP = desoxitimidilato (5\'-monofosfato de desoxitimidina).'},
+{id:'a3q16',t:'mc',v:'a3v2',s:12,q:'O ribonucleotídeo da uracila é o:',a:['Uridilato (UMP)','Timidilato (dTMP)','Citidilato (CMP)','Adenilato (AMP)'],r:0,e:'Nucleosídeo: uridina.'},
+{id:'a3q17',t:'mc',v:'a3v2',s:13,fix:1,q:'Os ácidos nucleicos têm carga negativa por causa:',a:['Do grupo fosfato, que libera H⁺','Das bases nitrogenadas','Da pentose','Das ligações de hidrogênio'],r:0,e:'Slide 13.'},
+{id:'a3q18',t:'vf',v:'a3v2',s:13,q:'Na eletroforese em gel, os fragmentos de DNA migram para o polo positivo e ficam separados por tamanho.',r:true,e:'DNA é negativo; os menores migram mais.'},
+{id:'a3q19',t:'ab',v:'a3v2',s:8,q:'Diferencie nucleosídeo de nucleotídeo e dê um exemplo de cada um para a adenina no RNA.',g:'<b>Nucleosídeo</b> = base nitrogenada + pentose (ex.: <b>adenosina</b>). <b>Nucleotídeo</b> = nucleosídeo + fosfato no C5\' (ex.: <b>adenilato, AMP</b>, 5\'-monofosfato de adenosina).'},
+/* a3v3 */
+{id:'a3q20',t:'mc',v:'a3v3',s:15,fix:1,q:'No experimento de Griffith, as cepas virulentas de Streptococcus pneumoniae são:',a:['Capsuladas','Não capsuladas','Mortas pelo calor','Sem DNA'],r:0,e:'Cepas não virulentas são não capsuladas.'},
+{id:'a3q21',t:'mc',v:'a3v3',s:16,fix:1,q:'Qual injeção matou o rato e permitiu isolar bactérias capsuladas vivas?',a:['Mistura de capsuladas mortas pelo calor com não capsuladas vivas','Somente capsuladas mortas pelo calor','Somente não capsuladas vivas','Nenhuma das injeções'],r:0,e:'Quadro 4: princípio da transformação.'},
+{id:'a3q22',t:'vf',v:'a3v3',s:17,fix:1,q:'O princípio da transformação significa que bactérias sem cápsula adquiriram genes para produção das cápsulas.',r:true,e:'Slide 17.'},
+{id:'a3q23',t:'mc',v:'a3v3',s:18,fix:1,q:'Segundo Chargaff, em todos os DNAs:',a:['A = T e C = G','A = G e C = T','A = C e G = T','A + T = 100%'],r:0,e:'A/T = 1 e C/G = 1.'},
+{id:'a3q24',t:'vf',v:'a3v3',s:18,q:'Diferentes tecidos da mesma espécie têm composições de bases diferentes no DNA.',r:false,e:'Diferentes tecidos da mesma espécie têm a <b>mesma</b> composição; ela varia entre espécies.'},
+{id:'a3q25',t:'calc',v:'a3v3',s:18,q:'Um DNA dupla-fita tem 30% de adenina. Quais são as porcentagens de T, G e C?',passos:['Chargaff: A = T → T = <b>30%</b>.','A + T = 60% → G + C = 100 − 60 = 40%.','G = C → G = <b>20%</b> e C = <b>20%</b>.']},
+{id:'a3q26',t:'calc',v:'a3v3',s:18,q:'Um DNA dupla-fita tem 22% de citosina. Qual é a porcentagem de adenina?',num:28,passos:['C = G → G = 22%; G + C = 44%.','A + T = 100 − 44 = 56%.','A = T → A = <b>28%</b>.']},
+{id:'a3q27',t:'mc',v:'a3v3',s:19,q:'A “Fotografia 51”, de Rosalind Franklin e Maurice Wilkins, mostrou que:',a:['O DNA é uma molécula helicoidal','O DNA é uma proteína','O RNA tem dupla fita','As bases são alifáticas'],r:0,e:'Padrão de difração de raios X de uma amostra de DNA.'},
+{id:'a3q28',t:'mc',v:'a3v3',s:18,q:'Segundo Chargaff, a composição de bases do DNA de uma espécie:',a:['Não se altera com idade, estado nutricional ou ambiente','Muda com a alimentação','Muda com a idade','É igual em todas as espécies'],r:0,e:'Varia entre espécies, mas não dentro da espécie por esses fatores.'},
+/* a3v4 */
+{id:'a3q29',t:'mc',v:'a3v4',s:20,fix:1,q:'No modelo de Watson e Crick, uma volta helicoidal tem:',a:['10 pares de bases e 34 Å','12 pares de bases e 20 Å','11 pares de bases e 3,4 Å','4 pares de bases e 34 Å'],r:0,e:'Distância entre bases: 3,4 Å; hélice à direita.'},
+{id:'a3q30',t:'calc',v:'a3v4',s:20,q:'Quantas voltas helicoidais e qual o comprimento (em Å) de um trecho de DNA B com 150 pares de bases?',passos:['Cada par de bases ocupa 3,4 Å → 150 × 3,4 = <b>510 Å</b>.','Cada volta tem 10 pb → 150 / 10 = <b>15 voltas</b>.','Conferência: 15 × 34 Å = 510 Å.']},
+{id:'a3q31',t:'vf',v:'a3v4',s:20,fix:1,q:'A dupla-hélice do modelo de Watson e Crick é uma hélice à direita.',r:true,e:'A forma Z é que é à esquerda.'},
+{id:'a3q32',t:'mc',v:'a3v4',s:21,q:'As bases nitrogenadas absorvem luz no ultravioleta porque:',a:['São moléculas aromáticas, com ligações de caráter parcial de dupla','Têm enxofre','São carregadas positivamente','São lipídeos'],r:0,e:'Pico de absorção perto de 260 nm.'},
+{id:'a3q33',t:'mc',v:'a3v4',s:22,fix:1,q:'Quantas ligações de hidrogênio há nos pares A=T e G≡C, respectivamente?',a:['2 e 3','3 e 2','2 e 2','1 e 3'],r:0,e:'Pareamento específico.'},
+{id:'a3q34',t:'vf',v:'a3v4',s:24,fix:1,q:'As fitas do DNA são antiparalelas: as ligações fosfodiéster das duas fitas estão em direções opostas.',r:true,e:'Slide 24.'},
+{id:'a3q35',t:'mc',v:'a3v4',s:23,q:'Na dupla-hélice, as desoxirriboses ficam:',a:['Externas em relação às bases','No eixo central da hélice','Pareadas por ligações de H','Livres no citoplasma'],r:0,e:'O esqueleto açúcar-fosfato fica do lado de fora; as bases, no interior.'},
+{id:'a3q36',t:'mc',v:'a3v4',s:25,q:'Além das ligações de hidrogênio, a dupla-hélice é estabilizada por:',a:['Interações de van der Waals entre as bases empilhadas (bases planares e hidrofóbicas)','Ligações peptídicas','Pontes dissulfeto','Ligações glicosídicas entre as fitas'],r:0,e:'Slide 25.'},
+{id:'a3q37',t:'mc',v:'a3v4',s:27,fix:1,q:'No dogma central, a síntese de RNA a partir de DNA e a síntese de proteína a partir de RNA são, respectivamente:',a:['Transcrição e tradução','Tradução e transcrição','Replicação e transcrição','Replicação e tradução'],r:0,e:'Funções do DNA: armazenamento, transmissão e expressão.'},
+{id:'a3q38',t:'calc',v:'a3v4',s:24,q:'Escreva a fita complementar de 5\'-ATGCCGTA-3\', indicando as extremidades.',passos:['Pareamento: A–T, T–A, G–C, C–G.','Complementar lida no mesmo alinhamento: 3\'-TACGGCAT-5\'.','Escrita no sentido 5\'→3\' (antiparalela): <b>5\'-TACGGCAT-3\'</b>.']},
+{id:'a3q39',t:'ab',v:'a3v4',s:22,q:'Explique as duas propriedades-chave do modelo de Watson e Crick e por que elas sugerem um mecanismo de cópia.',g:'<b>Pareamento específico</b>: A pareia com T (2 ligações de H) e G com C (3 ligações de H). <b>Fitas antiparalelas</b>: uma fita corre 5\'→3\' e a outra 3\'→5\' (fosfodiéster em direções opostas). Como cada base só tem um parceiro, cada fita funciona como molde para a outra — o “possível mecanismo de cópia” citado no artigo.'},
+/* a3v5 */
+{id:'a3q40',t:'mc',v:'a3v5',s:28,fix:1,q:'A forma Z do DNA é:',a:['Hélice à esquerda, 12 pb por volta, mais estreita e alongada','Hélice à direita mais larga com 11 pb por volta','A forma de Watson e Crick','Uma fita simples'],r:0,e:'Forma A: apolar, larga, 11 pb; forma B: Watson e Crick, polar.'},
+{id:'a3q41',t:'mc',v:'a3v5',s:28,fix:1,q:'A forma A do DNA é favorecida em:',a:['Meio apolar','Meio polar','pH extremo','Presença de UV'],r:0,e:'Hélice mais larga, com 11 pb por volta.'},
+{id:'a3q42',t:'vf',v:'a3v5',s:28,q:'A forma B, descrita por Watson e Crick, é favorecida em meio polar.',r:true,e:'Slide 28.'},
+{id:'a3q43',t:'mc',v:'a3v5',s:29,fix:1,q:'Um palíndromo no DNA é:',a:['Uma região com repetições invertidas, que pode formar grampos ou cruciformes','Uma região rica em uracila','Um trecho de DNA Z','Uma mutação por UV'],r:0,e:'Slide 29.'},
+{id:'a3q44',t:'mc',v:'a3v5',s:30,q:'Estruturas em grampo envolvem __, e estruturas cruciformes envolvem __.',a:['uma única fita; as duas fitas','as duas fitas; uma única fita','RNA; proteínas','DNA Z; DNA A'],r:0,e:'Cruciformes: sítios de ligação para proteínas ligantes de DNA.'},
+{id:'a3q45',t:'vf',v:'a3v5',s:29,q:'Na repetição de imagem especular, a repetição invertida ocorre dentro de cada fita individual de DNA.',r:true,e:'Slide 29.'},
+/* a3v6 */
+{id:'a3q46',t:'mc',v:'a3v6',s:32,fix:1,q:'Qual RNA transporta os aminoácidos até o local da síntese de proteínas?',a:['tRNA','mRNA','rRNA','snRNA'],r:0,e:'mRNA: codifica; rRNA: forma o ribossomo.'},
+{id:'a3q47',t:'mc',v:'a3v6',s:32,q:'O RNA que, junto com proteínas, forma os ribossomos é o:',a:['rRNA','mRNA','tRNA','miRNA'],r:0,e:'Ribossomo 70S (procariotos) e 80S (eucariotos).'},
+{id:'a3q48',t:'vf',v:'a3v6',s:34,fix:1,q:'O RNAm carrega a informação genética do DNA para os ribossomos.',r:true,e:'Slide 34.'},
+{id:'a3q49',t:'mc',v:'a3v6',s:34,q:'Um RNAm bacteriano com vários genes na mesma molécula é chamado:',a:['Policistrônico','Monocistrônico','Palindrômico','Cruciforme'],r:0,e:'Entre os genes ficam regiões não codificantes.'},
+{id:'a3q50',t:'mc',v:'a3v6',s:35,q:'Na vacina de mRNA, o mRNA:',a:['É traduzido pelos ribossomos em proteína spike e depois é degradado','Integra-se ao DNA do núcleo','Vira anticorpo diretamente','É um tRNA'],r:0,e:'A proteína spike estimula anticorpos e células imunes.'},
+{id:'a3q51',t:'vf',v:'a3v6',s:37,q:'O RNA de fita simples tende a assumir conformação helicoidal direita dominada pelo empilhamento das bases.',r:true,e:'Slide 37.'},
+{id:'a3q52',t:'mc',v:'a3v6',s:38,q:'As estruturas secundárias do RNA (grampo, alça interna, protuberância) resultam de:',a:['Autocomplementaridade','Ligações peptídicas','Desaminação','Depurinação'],r:0,e:'O RNA dobra e pareia consigo mesmo.'},
+{id:'a3q53',t:'mc',v:'a3v6',s:39,q:'No tRNA, o aminoácido liga-se:',a:['Ao braço aceptor, na extremidade 3\'','À alça do anticódon','À alça D','À extremidade 5\''],r:0,e:'Slide 39: amino acid attachment site no acceptor stem.'},
+{id:'a3q54',t:'calc',v:'a3v6',s:40,q:'O códon do mRNA é 5\'-AUG-3\'. Qual é o anticódon do tRNA, escrito de 3\' para 5\' e de 5\' para 3\'?',passos:['Pareamento no RNA: A–U, U–A, G–C, e o emparelhamento é antiparalelo.','Alinhado ao códon: <b>3\'-UAC-5\'</b>.','Escrito no sentido 5\'→3\': <b>5\'-CAU-3\'</b>. Esse tRNA carrega metionina.']},
+{id:'a3q55',t:'vf',v:'a3v6',s:40,fix:1,q:'O emparelhamento entre códon e anticódon é paralelo.',r:false,e:'O emparelhamento é <b>antiparalelo</b>.'},
+/* a3v7 */
+{id:'a3q56',t:'mc',v:'a3v7',s:41,fix:1,q:'Na desnaturação do DNA ocorre:',a:['Rompimento das ligações de hidrogênio e separação da dupla fita','Quebra das ligações fosfodiéster','Perda das bases','Formação de dímeros de timina'],r:0,e:'Causada por calor, pH extremo e proteínas in vivo.'},
+{id:'a3q57',t:'vf',v:'a3v7',s:41,q:'A renaturação (anelamento) ocorre com decréscimo da temperatura ou alteração de pH.',r:true,e:'Slide 41.'},
+{id:'a3q58',t:'mc',v:'a3v7',s:43,fix:1,q:'Qual DNA tem a MAIOR temperatura de fusão (tm)?',a:['O com maior porcentagem de G + C','O com maior porcentagem de A + T','O com mais uracila','Todos têm a mesma tm'],r:0,e:'G≡C faz 3 ligações de H; A=T faz 2.'},
+{id:'a3q59',t:'calc',v:'a3v7',s:43,q:'DNA X tem 60% de A + T; DNA Y tem 40% de A + T. Qual tem maior tm? Justifique.',passos:['DNA X: G + C = 100 − 60 = 40%.','DNA Y: G + C = 100 − 40 = 60%.','Mais G + C → mais pares com 3 ligações de H → <b>DNA Y tem maior tm</b>.']},
+{id:'a3q60',t:'mc',v:'a3v7',s:44,q:'Por que a região −10 (TATAAT) facilita a abertura das fitas na transcrição?',a:['Adenina e timina fazem só duas ligações de hidrogênio','Tem muita guanina','É uma estrutura cruciforme','Não tem fosfato'],r:0,e:'A região −35 (TTGACA) é o local de reconhecimento pela RNA polimerase.'},
+{id:'a3q61',t:'vf',v:'a3v7',s:42,q:'A desnaturação reversível do DNA ocorre de forma não destrutiva na replicação e na transcrição.',r:true,e:'Slide 42.'},
+{id:'a3q62',t:'ab',v:'a3v7',s:43,q:'Explique o que é a tm do DNA e por que ela depende da composição de bases.',g:'A <b>tm (ponto de fusão)</b> é a temperatura de desnaturação característica de cada DNA, aquela em que metade das moléculas está desnaturada. Ela depende da composição de bases porque o par <b>G≡C faz 3 ligações de hidrogênio</b> e o <b>A=T faz 2</b>: quanto maior a porcentagem de G + C, mais energia é necessária para separar as fitas e maior a tm.'},
+/* a3v8 */
+{id:'a3q63',t:'mc',v:'a3v8',s:46,fix:1,q:'A desaminação da citosina produz:',a:['Uracila','Timina','Hipoxantina','Guanina'],r:0,e:'5-metilcitosina → timina; adenina → hipoxantina.'},
+{id:'a3q64',t:'mc',v:'a3v8',s:46,q:'A desaminação da adenina produz:',a:['Hipoxantina','Uracila','Timina','Citosina'],r:0,e:'Slide 46.'},
+{id:'a3q65',t:'vf',v:'a3v8',s:46,fix:1,q:'A uracila formada por desaminação da citosina no DNA é reconhecida como material estranho e reparada.',r:true,e:'Ocorre ~100 vezes por dia em células de mamíferos.'},
+{id:'a3q66',t:'mc',v:'a3v8',s:48,fix:1,q:'A depurinação é:',a:['A hidrólise da ligação N-β-glicosídica, liberando a purina','A perda do grupo amino','A condensação de dois grupos etileno','A quebra das ligações de hidrogênio'],r:0,e:'Deixa um resíduo apurínico.'},
+{id:'a3q67',t:'mc',v:'a3v8',s:49,fix:1,q:'A luz UV causa no DNA:',a:['Dímeros de timina (ciclobutano) e fotoprodutos 6-4','Desaminação da adenina','Depurinação em massa','Formação de DNA Z'],r:0,e:'Condensação de dois grupos etileno de pirimidinas adjacentes.'},
+{id:'a3q68',t:'vf',v:'a3v8',s:48,q:'A depurinação é mais significativa no RNA do que no DNA.',r:false,e:'No RNA ela é <b>menos significativa</b>; em pirimidinas o processo é mais lento.'},
+{id:'a3q69',t:'mc',v:'a3v8',s:46,q:'Mutação é:',a:['Alteração na estrutura do DNA que produz mudança permanente na informação genética','Qualquer quebra de ligação de H','A transcrição de um gene','A tradução de um códon'],r:0,e:'Slide 46.'},
+/* a3v9 */
+{id:'a3q70',t:'mc',v:'a3v9',s:51,fix:1,q:'A hidrólise de qual ligação do ATP libera mais energia?',a:['Anidrido (~30 kJ/mol)','Éster (~14 kJ/mol)','Glicosídica','Fosfodiéster'],r:0,e:'Slide 51.'},
+{id:'a3q71',t:'vf',v:'a3v9',s:51,q:'Nas biossínteses, a hidrólise de ATP impulsiona reações metabólicas desfavoráveis (ΔG°\' > 0).',r:true,e:'Outros nucleotídeos usados: UTP, GTP e CTP.'},
+{id:'a3q72',t:'mc',v:'a3v9',s:52,fix:1,q:'NAD⁺ e FAD participam principalmente de reações de:',a:['Oxidação-redução','Transferência de grupos acila','Fosforilação','Hidrólise de ésteres'],r:0,e:'A coenzima A participa da transferência de grupos acila.'},
+{id:'a3q73',t:'mc',v:'a3v9',s:54,fix:1,q:'A coenzima A participa de reações de:',a:['Transferência de grupos acila','Oxidação-redução apenas','Transporte de O₂','Pareamento de bases'],r:0,e:'Ex.: acetil-CoA no ciclo do ácido cítrico.'},
+{id:'a3q74',t:'mc',v:'a3v9',s:55,fix:1,q:'O AMP cíclico atua como:',a:['Segundo mensageiro com função reguladora','Coenzima de oxirredução','Componente do DNA','Pigmento visual'],r:0,e:'Exceto em células do reino vegetal.'},
+{id:'a3q75',t:'mc',v:'a3v9',s:55,q:'A enzima que forma AMPc a partir de ATP é a:',a:['Adenilato (adenilil) ciclase','PKA','RNA polimerase','Lipase'],r:0,e:'Libera pirofosfato (PPi).'},
+{id:'a3q76',t:'ab',v:'a3v9',s:50,q:'Cite as quatro funções dos nucleotídeos apresentadas no slide 50, com um exemplo de cada.',g:'1) <b>Constituintes do DNA e do RNA</b> (dAMP, AMP…). 2) <b>Função energética</b> (ATP; também UTP, GTP, CTP). 3) <b>Componentes de coenzimas</b> (NAD⁺, FAD, coenzima A). 4) <b>Mensageiro celular, função reguladora</b> (AMPc, segundo mensageiro).'}
+],
+/* =================================================================== IDENTIFICAÇÃO */
+ids:[
+{id:'a3i1',t:'match',s:8,view:[2,26,56,64],masks:[[3,29,13,8],[25,35,22,9],[14,66,15,10],[29,62,27,12],[19,78,22,10]],pts:[{x:9,y:46,r:'Fosfato'},{x:21,y:56,r:'Pentose'},{x:42,y:54,r:'Base nitrogenada'},{x:35,y:41,r:'Nucleosídeo'},{x:29,y:86,r:'Nucleotídeo'}],e:'Nucleosídeo = base + pentose; nucleotídeo = nucleosídeo + fosfato.'},
+{id:'a3i2',s:9,view:[2,20,96,60],masks:[[17,69,26,8],[62,69,17,8],[8,80,88,16]],box:[5,24,38,46],r:'Desoxirribose',alts:['Ribose','Glicose','Frutose'],ac:['desoxirribose','2 desoxirribose'],e:'Carbono 2\' com H (sem OH): pentose do DNA.'},
+{id:'a3i3',s:9,view:[2,20,96,60],masks:[[17,69,26,8],[62,69,17,8],[8,80,88,16]],box:[50,24,40,46],r:'Ribose',alts:['Desoxirribose','Glicose','Galactose'],ac:['ribose'],e:'Carbono 2\' com OH: pentose do RNA.'},
+{id:'a3i4',s:10,q:'Qual ligação está circulada em vermelho?',view:[0,8,52,56],masks:[[43,8,12,30]],mk:[41,40],r:'Ligação N-β-glicosídica',alts:['Ligação fosfodiéster','Ligação éster de fosfato','Ligação de hidrogênio'],ac:['n beta glicosidica','ligacao n glicosidica','glicosidica'],e:'Une o C1\' da pentose ao nitrogênio da base.'},
+{id:'a3i5',t:'match',s:10,view:[52,16,48,82],masks:[[57,43,12,6],[77,43,11,6],[55,85,10,6],[70,85,10,8],[84,85,10,8],[60,48,20,4],[63,92,18,4]],pts:[{x:63,y:32,r:'Adenina'},{x:82,y:32,r:'Guanina'},{x:60,y:73,r:'Citosina'},{x:74,y:73,r:'Timina (DNA)'},{x:89,y:73,r:'Uracila (RNA)'}],e:'Purinas (2 anéis): A e G. Pirimidinas (1 anel): C, T, U.'},
+{id:'a3i6',s:10,q:'O anel indicado é a estrutura básica de qual grupo de bases?',view:[2,62,50,38],masks:[[7,93,15,7],[34,93,14,7]],box:[8,66,14,28],r:'Pirimidina',alts:['Purina','Pentose','Fosfato'],ac:['pirimidina'],e:'Um anel de seis átomos; liga-se à pentose pelo N-1.'},
+{id:'a3i7',s:10,q:'O anel duplo indicado é a estrutura básica de qual grupo de bases?',view:[2,62,50,38],masks:[[7,93,15,7],[34,93,14,7]],box:[29,66,22,28],r:'Purina',alts:['Pirimidina','Pentose','Uracila'],ac:['purina'],e:'Dois anéis fundidos; liga-se à pentose pelo N-9.'},
+{id:'a3i8',s:11,q:'Qual desoxirribonucleotídeo está indicado?',view:[2,8,98,80],masks:[[13,62,15,12],[26,62,23,12],[50,62,23,12],[73,62,26,12],[13,74,86,12]],box:[50,10,23,52],r:'Desoxitimidilato (dTMP)',alts:['Desoxicitidilato (dCMP)','Uridilato (UMP)','Desoxiguanilato (dGMP)'],ac:['dtmp','desoxitimidilato'],e:'Timina (com grupo metil) + desoxirribose + fosfato.'},
+{id:'a3i9',s:11,q:'Qual desoxirribonucleotídeo está indicado?',view:[2,8,98,80],masks:[[13,62,15,12],[26,62,23,12],[50,62,23,12],[73,62,26,12],[13,74,86,12]],box:[27,10,22,52],r:'Desoxiguanilato (dGMP)',alts:['Desoxiadenilato (dAMP)','Guanilato (GMP)','Desoxicitidilato (dCMP)'],ac:['dgmp','desoxiguanilato'],e:'Guanina + desoxirribose + fosfato.'},
+{id:'a3i10',s:12,q:'Qual ribonucleotídeo está indicado?',view:[2,10,98,66],masks:[[15,57,15,20],[33,57,18,20],[52,57,22,20],[75,57,24,20]],box:[52,12,23,45],r:'Uridilato (UMP)',alts:['Desoxitimidilato (dTMP)','Citidilato (CMP)','Adenilato (AMP)'],ac:['ump','uridilato'],e:'Uracila + ribose (OH em 2\') + fosfato.'},
+{id:'a3i11',s:12,q:'Qual ribonucleotídeo está indicado?',view:[2,10,98,66],masks:[[15,57,15,20],[33,57,18,20],[52,57,22,20],[75,57,24,20]],box:[4,12,26,45],r:'Adenilato (AMP)',alts:['Desoxiadenilato (dAMP)','Guanilato (GMP)','Citidilato (CMP)'],ac:['amp','adenilato'],e:'Adenina + ribose + fosfato: 5\'-monofosfato de adenosina.'},
+{id:'a3i12',s:12,q:'O grupo circulado no carbono 2\' (OH) identifica qual pentose?',view:[2,10,30,58],masks:[[15,61,15,13]],mk:[23,57],r:'Ribose (RNA)',alts:['Desoxirribose (DNA)','Glicose','Frutose'],ac:['ribose'],e:'Ribose: OH em 2\'. Desoxirribose: H em 2\'.'},
+{id:'a3i13',t:'match',s:13,view:[14,14,48,82],masks:[[26,56,12,4],[48,52,13,4],[35,87,9,5],[1,10,24,85]],pts:[{x:31,y:45,r:'Grupo fosfato'},{x:46,y:37,r:'Base nitrogenada'},{x:37,y:76,r:'Açúcar (pentose)'}],e:'O fosfato libera H⁺: os ácidos nucleicos têm carga negativa.'},
+{id:'a3i14',t:'match',s:16,view:[12,18,76,78],masks:[[36,28,12,6],[72,28,15,6],[35,65,13,6],[78,70,8,9],[70,56,16,13]],pts:[{x:30,y:37,r:'Capsulada viva: rato morre'},{x:30,y:74,r:'Sem cápsula viva: rato sobrevive'},{x:66,y:37,r:'Capsulada morta pelo calor: rato sobrevive'},{x:66,y:74,r:'Mistura: rato morre (transformação)'}],e:'Algo da bactéria morta (o DNA) transformou as sem cápsula em capsuladas.'},
+{id:'a3i15',s:19,q:'Que imagem é esta, obtida por difração de raios X de uma amostra de DNA?',view:[56,8,44,74],masks:[[59,66,39,16]],box:[59,10,39,55],r:'Fotografia 51',alts:['Micrografia de DNA desnaturado','Eletroforese em gel','Estrutura do tRNA'],ac:['fotografia 51','foto 51'],e:'Rosalind Franklin e Maurice Wilkins: mostrou que o DNA é helicoidal.'},
+{id:'a3i16',t:'match',s:20,view:[52,6,46,70],masks:[[56,26,6,6],[56,36,6,6],[67,32,6,5],[67,50,6,6]],pts:[{x:59,y:30,r:'Sulco maior'},{x:59,y:40,r:'Sulco menor'},{x:70,y:35,r:'3,4 Å (entre bases)'},{x:70,y:53,r:'34 Å (1 volta, 10 pb)'}],e:'Hélice à direita; 10 pb por volta; 3,4 Å entre bases.'},
+{id:'a3i17',t:'match',s:22,view:[24,6,40,82],masks:[[24,27,7,5],[54,17,8,5],[23,62,8,5],[54,53,9,5]],pts:[{x:27,y:30,r:'Adenina'},{x:58,y:20,r:'Timina'},{x:26,y:65,r:'Guanina'},{x:58,y:56,r:'Citosina'}],e:'A=T: 2 ligações de H. G≡C: 3 ligações de H.'},
+{id:'a3i18',s:22,q:'Quantas ligações de hidrogênio existem no par indicado?',view:[24,44,40,42],masks:[[23,62,8,5],[54,53,9,5]],box:[29,46,30,38],r:'3 (par G≡C)',alts:['2 (par A=T)','1','4'],ac:['3','tres'],e:'Guanina–citosina: três ligações de hidrogênio.'},
+{id:'a3i19',t:'match',s:24,view:[0,0,64,100],masks:[[4,8,7,5],[19,4,8,5],[3,92,8,5],[20,90,8,5]],pts:[{x:7,y:10,r:'Extremidade 5\' (fosfato)'},{x:23,y:6,r:'Extremidade 3\' (OH)'},{x:7,y:94,r:'Extremidade 3\' (OH)'},{x:24,y:92,r:'Extremidade 5\' (fosfato)'}],e:'Fitas antiparalelas: cada fita tem 5\' numa ponta e 3\' na outra, em sentidos opostos.'},
+{id:'a3i20',t:'match',s:27,view:[5,15,70,85],masks:[[23,86,20,9],[48,86,17,9],[10,50,20,8],[42,40,32,24]],pts:[{x:20,y:82,r:'DNA'},{x:43,y:82,r:'RNA'},{x:20,y:66,r:'Replicação'},{x:32,y:80,r:'Transcrição'},{x:57,y:80,r:'Tradução'}],e:'Dogma central: replicação (DNA→DNA), transcrição (DNA→RNA), tradução (RNA→proteína).'},
+{id:'a3i21',t:'match',s:28,view:[0,8,44,90],masks:[[3,10,9,6],[18,10,9,6],[32,9,9,6],[8,64,17,5]],pts:[{x:9,y:40,r:'DNA A (mais larga, 11 pb/volta)'},{x:23,y:40,r:'DNA B (Watson e Crick)'},{x:37,y:40,r:'DNA Z (à esquerda, 12 pb/volta)'}],e:'A: apolar, larga; B: meio polar; Z: hélice à esquerda, estreita e alongada.'},
+{id:'a3i22',s:30,q:'Que estrutura é esta, formada por uma sequência palindrômica em uma única fita?',view:[26,6,74,94],masks:[[56,92,14,7],[4,30,44,13]],box:[52,38,30,55],r:'Grampo',alts:['Cruciforme','Dupla-hélice Z','Alça D do tRNA'],ac:['grampo','hairpin'],e:'Estruturas em grampo envolvem uma única fita.'},
+{id:'a3i23',s:31,q:'Que estrutura é esta, formada por palíndromo nas duas fitas?',view:[0,8,60,92],masks:[[14,93,14,7],[1,10,52,8]],box:[8,36,30,62],r:'Cruciforme',alts:['Grampo','Forma A','tRNA'],ac:['cruciforme','estrutura cruciforme'],e:'Envolve as duas fitas; sítio de ligação para proteínas ligantes de DNA.'},
+{id:'a3i24',t:'match',s:34,view:[0,48,44,36],masks:[[1,63,16,5],[1,78,15,5],[11,41,20,6]],pts:[{x:20,y:64,r:'Monocistrônico (1 gene)'},{x:20,y:80,r:'Policistrônico (vários genes)'}],e:'RNAm bacteriano: um ou vários genes separados por regiões não codificantes.'},
+{id:'a3i25',t:'match',s:35,view:[0,20,100,80],masks:[[21,51,19,5],[36,62,13,5],[64,62,13,5],[73,32,22,9]],pts:[{x:28,y:47,r:'mRNA da proteína spike'},{x:42,y:60,r:'Ribossomo'},{x:70,y:58,r:'Proteína spike'},{x:85,y:48,r:'Anticorpos e células imunes'}],e:'O mRNA é traduzido em spike, que estimula a resposta imune; depois é degradado.'},
+{id:'a3i26',t:'match',s:39,view:[0,18,50,80],masks:[[11,25,12,9],[15,38,9,8],[2,51,7,6],[40,54,8,6],[13,62,8,8],[28,66,9,9],[13,78,8,9],[20,90,10,5]],pts:[{x:17,y:30,r:'Sítio de ligação do aminoácido (3\')'},{x:6,y:56,r:'Alça T'},{x:38,y:58,r:'Alça D'},{x:21,y:92,r:'Anticódon'}],e:'tRNA: braço aceptor (aminoácido na 3\'), alças T, D, variável e do anticódon.'},
+{id:'a3i27',t:'match',s:40,view:[4,26,48,70],masks:[[28,55,15,8],[21,86,11,8],[33,34,14,7],[32,44,10,7]],pts:[{x:20,y:68,r:'Anticódon 3\'-UAC-5\''},{x:20,y:78,r:'Códon 5\'-AUG-3\''},{x:22,y:37,r:'Aminoácido (Met)'}],e:'Emparelhamento antiparalelo: AUG (Met) × UAC.'},
+{id:'a3i28',t:'match',s:42,view:[4,6,40,94],masks:[[7,15,11,5],[6,43,11,7],[14,93,17,7],[11,22,10,5],[25,22,10,5]],pts:[{x:22,y:12,r:'DNA de hélice dupla'},{x:24,y:40,r:'DNA parcialmente desnaturado'},{x:22,y:85,r:'Cadeias separadas (espirais aleatórias)'}],e:'Desnaturação reversível: ocorre de forma não destrutiva na replicação e na transcrição.'},
+{id:'a3i29',s:43,q:'O gráfico mostra a relação entre a tm e qual característica do DNA?',view:[0,26,42,74],masks:[[0,30,4,60]],box:[6,30,32,60],r:'Porcentagem de G + C',alts:['Porcentagem de A + T','Tamanho do DNA','Quantidade de uracila'],ac:['g c','gc','guanina e citosina','porcentagem de gc'],e:'Quanto maior G + C (3 ligações de H), maior a tm.'},
+{id:'a3i30',t:'match',s:44,view:[38,56,62,44],masks:[[53,78,17,11],[71,78,16,8],[75,91,21,6]],pts:[{x:64,y:68,r:'Região −35: reconhecimento pela RNA polimerase'},{x:79,y:68,r:'Região −10 (TATAAT): abertura das fitas'}],e:'Regiões ricas em A e T (2 ligações de H) abrem mais facilmente.'},
+{id:'a3i31',t:'match',s:46,view:[0,8,40,90],masks:[[7,31,9,5],[22,31,9,5],[3,62,12,5],[25,62,8,5],[6,92,8,5],[21,92,12,5]],pts:[{x:11,y:22,r:'Citosina'},{x:26,y:22,r:'Uracila'},{x:9,y:52,r:'5-Metilcitosina'},{x:28,y:52,r:'Timina'},{x:10,y:82,r:'Adenina'},{x:27,y:82,r:'Hipoxantina'}],e:'Desaminação: C → U; 5-metil-C → T; A → hipoxantina.'},
+{id:'a3i32',s:48,q:'A estrutura indicada, que restou após a perda da guanina, é chamado de:',view:[0,8,50,92],masks:[[25,93,16,6],[51,12,44,10]],box:[27,66,22,27],r:'Resíduo apurínico',alts:['Resíduo de guanosina','Dímero de timina','Nucleosídeo'],ac:['residuo apurinico','apurinico','sitio ap'],e:'Depurinação: hidrólise da ligação N-β-glicosídica.'},
+{id:'a3i33',s:49,q:'Qual lesão do DNA, causada por luz UV, está circulada?',view:[28,18,72,82],masks:[[33,94,20,6],[56,94,16,6]],box:[38,63,14,34],r:'Dímero de timina (ciclobutano)',alts:['Fotoproduto 6-4','Resíduo apurínico','Uracila no DNA'],ac:['dimero de timina','dimero de pirimidina','ciclobutano'],e:'Condensação de dois grupos etileno de timinas adjacentes.'},
+{id:'a3i34',t:'match',s:51,view:[2,20,52,48],masks:[[7,49,12,5],[17,53,13,5],[25,27,7,5],[42,37,10,6]],pts:[{x:22,y:40,r:'Ligações anidrido (~30 kJ/mol)'},{x:30,y:42,r:'Ligação éster (~14 kJ/mol)'},{x:48,y:47,r:'Adenina'}],e:'A hidrólise do anidrido libera mais energia que a do éster.'},
+{id:'a3i35',s:52,q:'Qual coenzima está representada?',view:[28,36,40,62],masks:[[36,63,30,5]],box:[29,38,37,58],r:'NAD⁺',alts:['FAD','Coenzima A','ATP'],ac:['nad','nad+','nicotinamida adenina dinucleotideo'],e:'Nicotinamida adenina dinucleotídeo: oxidação-redução.'},
+{id:'a3i36',s:53,q:'Qual coenzima está representada?',view:[42,10,50,88],masks:[[59,55,29,6],[64,29,10,5]],box:[45,12,30,82],r:'FAD',alts:['NAD⁺','Coenzima A','AMPc'],ac:['fad','flavina adenina dinucleotideo'],e:'Flavina adenina dinucleotídeo (riboflavina): transferência de elétrons.'},
+{id:'a3i37',s:54,q:'Qual coenzima está representada?',view:[0,22,64,44],masks:[[22,58,15,5],[1,41,17,6],[19,41,17,6],[38,58,25,7]],box:[2,24,61,34],r:'Coenzima A',alts:['NAD⁺','FAD','ATP'],ac:['coenzima a','coa'],e:'β-mercaptoetilamina + ácido pantotênico + 3\'-P-ADP: transferência de grupos acila.'},
+{id:'a3i38',s:55,q:'Qual molécula, formada a partir de ATP, está indicada?',view:[0,52,42,40],masks:[[22,85,20,6]],box:[25,57,16,28],r:'AMP cíclico (AMPc)',alts:['ATP','ADP','GTP'],ac:['ampc','amp ciclico','camp'],e:'Segundo mensageiro formado pela adenilato ciclase.'}
+],
+/* =================================================================== FLASHCARDS */
+flash:[
+{id:'a3f1',v:'a3v1',f:'Gene',b:'Segmento de DNA com a informação para a síntese de um produto biológico funcional (RNA ou proteína).'},
+{id:'a3f2',v:'a3v1',f:'Fenótipo',b:'Conjunto de características observáveis de um organismo; a informação está nos genes.'},
+{id:'a3f3',v:'a3v1',f:'Nucleína (Miescher)',b:'Do núcleo, rica em P e N, sem S, resistente à pepsina → não é proteína.'},
+{id:'a3f4',v:'a3v1',f:'Altmann',b:'Caráter ácido da nucleína purificada → nome “ácidos nucleicos”.'},
+{id:'a3f5',v:'a3v1',f:'Kossel',b:'Composição: base nitrogenada, fosfato e carboidrato; bases citosina e guanina.'},
+{id:'a3f6',v:'a3v2',f:'Componentes do nucleotídeo',b:'Base nitrogenada (purina ou pirimidina) + pentose + fosfato.'},
+{id:'a3f7',v:'a3v2',f:'Nucleosídeo × nucleotídeo',b:'Nucleosídeo = base + pentose. Nucleotídeo = nucleosídeo + fosfato.'},
+{id:'a3f8',v:'a3v2',f:'Desoxirribose × ribose',b:'Diferença no C2\': H (desoxirribose, DNA) × OH (ribose, RNA).'},
+{id:'a3f9',v:'a3v2',f:'Ligação N-β-glicosídica',b:'C1\' da pentose + N-1 (pirimidinas) ou N-9 (purinas).'},
+{id:'a3f10',v:'a3v2',f:'Purinas × pirimidinas',b:'Purinas (2 anéis): A, G. Pirimidinas (1 anel): C, T (DNA), U (RNA).'},
+{id:'a3f11',v:'a3v2',f:'Nucleotídeos do DNA',b:'dAMP, dGMP, dTMP, dCMP (desoxiadenilato, desoxiguanilato, desoxitimidilato, desoxicitidilato).'},
+{id:'a3f12',v:'a3v2',f:'Nucleotídeos do RNA',b:'AMP, GMP, UMP, CMP (adenilato, guanilato, uridilato, citidilato).'},
+{id:'a3f13',v:'a3v2',f:'Por que “ácidos” nucleicos?',b:'O fosfato libera H⁺ → carga negativa (DNA migra ao polo + na eletroforese).'},
+{id:'a3f14',v:'a3v3',f:'Griffith',b:'Capsulada morta + não capsulada viva → rato morre → princípio da transformação.'},
+{id:'a3f15',v:'a3v3',f:'Regras de Chargaff',b:'A = T e C = G; composição varia entre espécies, mas não entre tecidos nem com idade/nutrição/ambiente.'},
+{id:'a3f16',v:'a3v3',f:'Fotografia 51',b:'Difração de raios X (Franklin e Wilkins): DNA é helicoidal.'},
+{id:'a3f17',v:'a3v4',f:'Medidas da dupla-hélice (forma B)',b:'Hélice à direita; 10 pb por volta = 34 Å; 3,4 Å entre bases; sulco maior e menor.'},
+{id:'a3f18',v:'a3v4',f:'Pareamento específico',b:'A=T (2 ligações de H); G≡C (3 ligações de H).'},
+{id:'a3f19',v:'a3v4',f:'Fitas antiparalelas',b:'Ligações fosfodiéster em direções opostas: 5\'→3\' × 3\'→5\'.'},
+{id:'a3f20',v:'a3v4',f:'Estabilidade da hélice',b:'Ligações de H + empilhamento das bases (planares, hidrofóbicas, van der Waals); desoxirriboses por fora.'},
+{id:'a3f21',v:'a3v4',f:'Bases absorvem UV',b:'São aromáticas (caráter parcial de dupla); pico perto de 260 nm.'},
+{id:'a3f22',v:'a3v4',f:'Dogma central',b:'Replicação (DNA→DNA), transcrição (DNA→RNA), tradução (RNA→proteína).'},
+{id:'a3f23',v:'a3v5',f:'Formas A, B e Z',b:'A: apolar, larga, 11 pb. B: Watson e Crick, polar. Z: esquerda, 12 pb, estreita.'},
+{id:'a3f24',v:'a3v5',f:'Palíndromo',b:'Repetição invertida → grampo (uma fita) ou cruciforme (duas fitas).'},
+{id:'a3f25',v:'a3v5',f:'Repetição de imagem especular',b:'Repetição invertida dentro de cada fita individual.'},
+{id:'a3f26',v:'a3v6',f:'mRNA, rRNA, tRNA',b:'mRNA: codifica proteínas. rRNA: forma ribossomos. tRNA: transporta aminoácidos.'},
+{id:'a3f27',v:'a3v6',f:'Mono × policistrônico',b:'RNAm bacteriano com 1 gene × com vários genes.'},
+{id:'a3f28',v:'a3v6',f:'Vacina de mRNA',b:'mRNA da spike → ribossomo → proteína spike → anticorpos; mRNA degradado.'},
+{id:'a3f29',v:'a3v6',f:'Estrutura do RNA fita simples',b:'Hélice direita por empilhamento; autocomplementaridade → grampos, alças, protuberâncias.'},
+{id:'a3f30',v:'a3v6',f:'tRNA',b:'Braço aceptor (aminoácido na 3\'), alças T, D, variável e do anticódon.'},
+{id:'a3f31',v:'a3v6',f:'Códon × anticódon',b:'Antiparalelo: 5\'-AUG-3\' (mRNA) × 3\'-UAC-5\' (tRNA, Met).'},
+{id:'a3f32',v:'a3v7',f:'Desnaturação',b:'Separação da dupla fita por rompimento das ligações de H; calor, pH extremo, proteínas in vivo.'},
+{id:'a3f33',v:'a3v7',f:'Renaturação / anelamento',b:'Fitas voltam a parear com queda de temperatura ou alteração de pH.'},
+{id:'a3f34',v:'a3v7',f:'tm',b:'Temperatura de desnaturação característica; aumenta com a % de G + C.'},
+{id:'a3f35',v:'a3v7',f:'Promotor (procariotos)',b:'−35 (TTGACA): reconhecimento pela RNA polimerase; −10 (TATAAT): abertura. Eucariotos: TATA box (−30).'},
+{id:'a3f36',v:'a3v8',f:'Mutação',b:'Alteração na estrutura do DNA que produz mudança permanente na informação genética.'},
+{id:'a3f37',v:'a3v8',f:'Desaminação',b:'C → U; 5-metil-C → T; A → hipoxantina. C→U: 1/10⁷ citidinas em 24 h (~100/dia); reparo.'},
+{id:'a3f38',v:'a3v8',f:'Depurinação',b:'Hidrólise da ligação N-β-glicosídica; 1/10⁵ purinas/dia (10.000/célula); resíduo apurínico.'},
+{id:'a3f39',v:'a3v8',f:'Danos por UV',b:'Dímero de timina (ciclobutano) e fotoproduto 6-4; ~10% dos danos (UV + ionizante).'},
+{id:'a3f40',v:'a3v9',f:'Energia do ATP',b:'Éster ~14 kJ/mol; anidrido ~30 kJ/mol; impulsiona reações com ΔG°\' > 0.'},
+{id:'a3f41',v:'a3v9',f:'Coenzimas com nucleotídeos',b:'NAD⁺ e FAD (oxidação-redução); coenzima A (grupos acila).'},
+{id:'a3f42',v:'a3v9',f:'AMPc',b:'Segundo mensageiro (exceto plantas); ATP → AMPc pela adenilato ciclase; ativa PKA.'}
+],
+/* =================================================================== PEGA-RATÃO */
+pega:[
+{t:'Nucleosídeo NÃO tem fosfato',d:'Adenosina é nucleosídeo; AMP (adenilato) é nucleotídeo.'},
+{t:'Desoxirribose: falta o O no carbono 2\'',d:'Não confunda com o 3\' (que tem OH nas duas pentoses e forma a fosfodiéster).'},
+{t:'Purina liga pelo N-9; pirimidina pelo N-1',d:'A ligação N-β-glicosídica é sempre com o C1\' da pentose.'},
+{t:'A=T tem 2 ligações de H; G≡C tem 3',d:'Por isso DNA rico em G+C tem tm maior e regiões TATA abrem mais fácil.'},
+{t:'Chargaff vale para DNA dupla-fita',d:'A = T e C = G, mas A + T não precisa ser igual a G + C.'},
+{t:'Forma Z é à ESQUERDA',d:'A e B são à direita. Z: 12 pb/volta; A: 11 pb/volta, meio apolar.'},
+{t:'Grampo × cruciforme',d:'Grampo: uma fita. Cruciforme: duas fitas.'},
+{t:'Códon × anticódon são antiparalelos',d:'5\'-AUG-3\' pareia com 3\'-UAC-5\' (escrito 5\'→3\': CAU).'},
+{t:'Desnaturação não quebra a fosfodiéster',d:'Só rompe as ligações de hidrogênio entre as fitas; é reversível.'},
+{t:'Desaminação × depurinação',d:'Desaminação: perde o grupo amino (C→U). Depurinação: perde a base inteira (ligação N-β-glicosídica).'},
+{t:'Anidrido > éster',d:'Hidrólise do anidrido do ATP: ~30 kJ/mol; do éster: ~14 kJ/mol.'},
+{t:'AMPc não atua em plantas',d:'Segundo mensageiro com função reguladora, exceto em células do reino vegetal.'}
+],
+chave:['Gene → RNA ou proteína → fenótipo.','Nucleotídeo = base + pentose + fosfato; nucleosídeo = sem fosfato.','Desoxirribose (H em 2\') no DNA; ribose (OH em 2\') no RNA.','N-β-glicosídica: C1\' + N-1 (pirimidina) ou N-9 (purina). Purinas: A, G; pirimidinas: C, T, U.','Fosfato → carga negativa.','Griffith: transformação; Chargaff: A = T, C = G; Fotografia 51: hélice.','Dupla-hélice à direita, 10 pb/volta, 34 Å, 3,4 Å; A=T (2 H), G≡C (3 H); antiparalelas.','Formas A (11 pb, apolar), B (Watson e Crick), Z (esquerda, 12 pb); palíndromos: grampo e cruciforme.','mRNA, rRNA, tRNA; códon × anticódon antiparalelo.','tm sobe com G + C; desaminação, depurinação e dímeros de timina por UV.','ATP (anidrido ~30 kJ/mol), NAD⁺, FAD, CoA, AMPc (segundo mensageiro).'],
+resumo:'<h3>1. Do gene ao fenótipo</h3><ul><li>Cromossomos = DNA. <b>Gene</b>: segmento de DNA com a informação para um produto funcional (RNA ou proteína). Fenótipo: características observáveis.</li><li>Miescher (nucleína: núcleo, rica em P e N, sem S, resistente à pepsina → não é proteína); Altmann (caráter ácido → ácidos nucleicos); Kossel (base, fosfato e carboidrato; C e G).</li><li>5 bases (A, G, C, T, U), fosfato, ribose e desoxirribose; unidade: nucleotídeo; DNA e RNA.</li></ul><h3>2. Nucleotídeos</h3><ul><li>Base + pentose + fosfato (C5\'). Nucleosídeo = base + pentose.</li><li>Desoxirribose (H em 2\', DNA) × ribose (OH em 2\', RNA).</li><li><b>N-β-glicosídica</b>: C1\' + N-1 (pirimidinas) ou N-9 (purinas). Purinas: A, G. Pirimidinas: C, T (DNA), U (RNA).</li><li>DNA: dAMP, dGMP, dTMP, dCMP. RNA: AMP, GMP, UMP, CMP. Fosfato → carga negativa (eletroforese).</li></ul><h3>3. Material genético</h3><ul><li><b>Griffith</b>: capsulada (virulenta) morta + não capsulada viva → rato morre → transformação.</li><li><b>Chargaff</b>: composição varia entre espécies, igual entre tecidos, não muda com idade/nutrição/ambiente; <b>A = T e C = G</b>.</li><li>Wilkins e Franklin: Fotografia 51 → DNA helicoidal.</li></ul><h3>4. Dupla-hélice</h3><ul><li>Watson e Crick: duas fitas, hélice à direita, <b>10 pb/volta = 34 Å</b>, 3,4 Å entre bases.</li><li>Bases aromáticas: absorvem UV (~260 nm); planares, hidrofóbicas; empilhamento (van der Waals).</li><li><b>Pareamento específico</b>: A=T (2 H), G≡C (3 H). <b>Antiparalelas</b>: fosfodiéster em direções opostas. Desoxirriboses externas.</li><li>Dogma central: replicação, transcrição, tradução; mRNA, tRNA, rRNA.</li><li>Formas: A (apolar, larga, 11 pb), B (Watson e Crick, polar), Z (esquerda, 12 pb, estreita). Palíndromos: grampo (1 fita) e cruciforme (2 fitas, sítios de proteínas).</li></ul><h3>5. RNA</h3><ul><li>mRNA (codifica), rRNA (ribossomos 70S/80S), tRNA (transporta aminoácidos), outros (regulação).</li><li>RNAm: do DNA aos ribossomos; mono ou policistrônico; vacinas de mRNA (spike).</li><li>Fita simples: hélice direita por empilhamento; autocomplementaridade → grampos, alças. tRNA: braço aceptor (3\'), alças T, D, variável, anticódon. Códon × anticódon <b>antiparalelo</b>.</li></ul><h3>6. Desnaturação e danos</h3><ul><li>Desnaturação: rompe ligações de H (calor, pH, proteínas); renaturação: queda de T ou ajuste de pH; reversível na replicação e transcrição.</li><li><b>tm</b> característica, aumenta com G + C. −35 (reconhecimento), −10 TATAAT (abertura); TATA box (−30).</li><li>Mutação: mudança permanente. Desaminação (C→U, 5-metil-C→T, A→hipoxantina; ~100/dia; reparo). Depurinação (N-β-glicosídica; 10.000/célula/dia). UV: dímero de timina e fotoproduto 6-4 (~10% dos danos).</li></ul><h3>7. Outras funções</h3><ul><li>ATP: éster ~14 kJ/mol, anidrido ~30 kJ/mol; impulsiona reações com ΔG°\' > 0; também UTP, GTP, CTP.</li><li>Coenzimas: NAD⁺ e FAD (oxirredução), coenzima A (grupos acila).</li><li><b>AMPc</b>: segundo mensageiro (exceto plantas); glucagon → adenilil-ciclase → AMPc → PKA.</li></ul>'
+});

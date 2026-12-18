@@ -1,0 +1,82 @@
+BQI 103 – Bioquímica I (UFV) · Site de estudo (P1, P2 e P3)
+=========================================================
+
+ABRIR NO COMPUTADOR (sem internet)
+1. Extraia o .zip: botão direito no arquivo > "Extrair tudo...".
+   NÃO abra o index.html de dentro do zip: fica só uma página em branco.
+2. Entre na pasta bqi103-p1 que foi criada e abra o index.html
+   (Chrome, Edge ou Firefox). As pastas data, js, img e audio precisam
+   ficar ao lado do index.html.
+3. As videoaulas tocam os áudios gravados (pasta audio). Se algum áudio
+   faltar, o site usa a voz do navegador.
+
+NO CELULAR
+- Android e iPhone não abrem sites de pasta (abrem só o index.html, sem
+  as pastas, e a página fica em branco). No celular use o link do site:
+  https://claude.ai/artifact/U9s6SJvpBn3bJWi2tBiRok  (com os áudios)
+  ou o arquivo único BQI103-site.html (voz do navegador).
+
+PUBLICAR E TER UM LINK
+- Netlify (mais fácil): entre em app.netlify.com/drop e arraste a pasta
+  bqi103-p1 inteira. O link aparece na hora.
+- GitHub Pages: crie um repositório, envie index.html, js/, data/ e img/,
+  depois vá em Settings > Pages > Branch main / (root) > Save.
+
+PROGRESSO
+- Fica salvo no navegador, separado por disciplina.
+- Para trocar de aparelho: Ajustes > Exportar progresso, e no outro
+  aparelho Ajustes > Importar progresso.
+
+ESTRUTURA
+- index.html ......... página do site
+- js/app.js .......... funcionamento (player, quiz, flashcards, etc.)
+- data/aula1-4.js .... conteúdo das aulas da P1 (vídeos, questões, imagens)
+- data/aula6-9.js .... conteúdo das aulas da P2
+- data/aula10-12.js .. conteúdo das aulas da P3
+- data/relacoes.js ... vídeos/questões de relação da P2 e a seção
+                       "Relações entre vias"
+- data/gd1.js ........ resolução do GD1
+- data/gd2.js ........ resolução do GD2
+- data/gd3.js ........ resolução do GD3
+- data/conexoes.js ... Conexões: mapa do semestre, vídeos-ponte, aulões
+                       e Questões de Conexão
+- data/moleculas.js .. Central das Moléculas (fichas, dossiês, quiz)
+- data/vida_real.js .. Na Vida Real (EFI & Jejum): casos, simulador,
+                       linha do tempo, tradutor de nomes
+- data/peptideos.js .. Ligação peptídica: vídeos, oficina e questões
+- data/criador.js .... Sobre o Criador (foto, nome e biografia)
+- data/extras.js ..... cronograma e formulário rápido
+- img/ ............... slides das aulas e dos GDs
+
+CONTEÚDO
+- P1: 4 aulas (38 videoaulas), GD1.
+- P2: 4 aulas (37 videoaulas, com vídeos 🔗 de relações), GD2.
+- P3: 3 aulas (31 videoaulas, com vídeos 🔗 de relações), GD3.
+- 🔗 Relações entre vias: mapa das ligações, vídeos de relação, cartões
+  "qual a relação entre...?" (com modo teste) e encruzilhadas metabólicas.
+  No Quiz, o modo "Relações entre vias" treina só essas questões.
+- Use o seletor no topo para estudar só a P1, a P2, a P3 ou todas.
+- Questões V/F, múltipla escolha, abertas e de cálculo; identificação por
+  imagem; flashcards; simulado com tempo; revisão de erros; véspera;
+  pega-ratão; resumos de uma página; mapas mentais; busca; formulário.
+- Os slides de Fotossíntese (P3) não foram enviados.
+
+NOVIDADES (ATUALIZAÇÃO — PARTE 2)
+- 🎬 Videoaulas em playlists compactas: toque numa playlist para abrir
+  as aulas; cada uma mostra quantas aulas tem e a barra de progresso.
+- 🔗 Conexões: mapa do semestre (toque nas setas), "Vem de / Leva para"
+  em cada aula, 7 vídeos-ponte, 4 aulões e Questões de Conexão.
+- 🧪 Moléculas: 64 fichas (o que é, onde se forma, onde é consumida,
+  trânsito, regulação, pega-ratão, slides), busca sem acento, filtros,
+  comparador lado a lado, 10 dossiês em vídeo, quiz e flashcards.
+- 🏃 Vida Real (EFI & Jejum): 🟢 tópicos que estão no slide e 🟡 contexto
+  extra (fora do slide, não cai na prova), linha do tempo, esquemas
+  animados, 12 casos, simulador "E se…?", tradutor de nomes de enzimas,
+  8 vídeos e questões de aplicação.
+- ⛓️ Peptídeo: 3 vídeos, Oficina "Monte o Peptídeo" (2 a 4 aminoácidos,
+  a água sai na tela) e modo "Ache o erro".
+- Simulado: escolha o filtro Tudo, Conexão, Vida Real, Moléculas ou
+  Ligação peptídica.
+- Pontos marcados com "confirmar com o professor ou com o slide" são
+  dúvidas: confira antes de usar na prova.
+- 👤 Sobre o Criador: no rodapé de todas as páginas e em Ajustes.
