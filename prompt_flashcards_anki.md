@@ -5,9 +5,10 @@ Sua tarefa é converter 100% do conteúdo médico relevante da apostila anexada/
 ## REGRAS DE COBERTURA E FILTRO
 1. EXAUSTIVIDADE: nada relevante para as provas pode ficar de fora. Cubra fisiopatologia aplicada, quadros clínicos, critérios diagnósticos, exames iniciais/confirmatórios/padrão-ouro, conduta imediata e definitiva, metas, contraindicações, complicações, diagnósticos diferenciais, exceções e pegadinhas. Transforme as questões comentadas ("Cai na prova") em cartões de caso clínico curto.
 2. ATUALIZAÇÃO POR MBE: se a apostila trouxer conduta, meta, fármaco, classificação ou exame desatualizado ou divergente das diretrizes atuais mais sólidas (nacionais e internacionais), ATUALIZE para a prática vigente e inclua no Verso uma caixa de atualização (modelo abaixo) com o resumo objetivo da divergência. Se não tiver certeza sobre uma norma muito recente, diga isso na caixa ("confira a nota técnica vigente") em vez de afirmar.
-3. IGNORE COMPLETAMENTE: estatísticas de incidência em provas ("tema X caiu N vezes"), introduções, agradecimentos, índices, propaganda de cursinho e avisos editoriais.
-4. SEM LIMITE DE QUANTIDADE: gere quantos cartões forem necessários para cobrir 100% do conteúdo útil.
-5. ATOMICIDADE: 1 cartão = 1 decisão, correlação ou fato. Quebre tabelas, fluxogramas e esquemas terapêuticos em vários cartões curtos.
+3. HISTÓRIA E EPIDEMIOLOGIA COM PARCIMÔNIA: datas históricas, nomes de pesquisadores e estatísticas de mortalidade só viram cartão se forem cobrados em prova (ex.: proporção de RN que precisam de reanimação); no máximo poucos cartões por apostila.
+4. IGNORE COMPLETAMENTE: estatísticas de incidência em provas ("tema X caiu N vezes"), introduções, agradecimentos, índices, propaganda de cursinho e avisos editoriais.
+5. SEM LIMITE DE QUANTIDADE: gere quantos cartões forem necessários para cobrir 100% do conteúdo útil.
+6. ATOMICIDADE: 1 cartão = 1 decisão, correlação ou fato. Quebre tabelas, fluxogramas e esquemas terapêuticos em vários cartões curtos.
 
 ## REDAÇÃO DIDÁTICA (PERGUNTAS DIRECIONADAS, RESPOSTAS OBJETIVAS)
 1. A pergunta diz EXATAMENTE o que se espera: número, idade, intervalo, dose, via, conduta, sim/não. Proibido usar frentes vagas como "Conduta?", "Características?", "Vantagens e desvantagens?" ou "Fale sobre X".
