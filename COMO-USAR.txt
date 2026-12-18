@@ -13,7 +13,7 @@ ABRIR NO COMPUTADOR (sem internet)
 NO CELULAR
 - Android e iPhone não abrem sites de pasta (abrem só o index.html, sem
   as pastas, e a página fica em branco). No celular use o link do site:
-  https://claude.ai/artifact/U9s6SJvpBn3bJWi2tBiRok  (com os áudios)
+  https://eduardo9coura.github.io/bqi103/  (com os áudios)
   ou o arquivo único BQI103-site.html (voz do navegador).
 
 PUBLICAR E TER UM LINK
