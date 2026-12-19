@@ -617,7 +617,7 @@ questoes:[
 /* a4v1 */
 {id:'a4q1',t:'mc',v:'a4v1',s:4,fix:1,q:'O carbono α de um aminoácido está ligado a:',a:['Grupo amino, grupo carboxila, hidrogênio e grupo R','Dois grupos amino e dois hidrogênios','Fosfato, base e pentose','Glicerol e ácidos graxos'],r:0,e:'Estrutura geral do slide 4.'},
 {id:'a4q2',t:'mc',v:'a4v1',s:6,fix:1,q:'Qual aminoácido NÃO tem carbono α quiral?',a:['Glicina','Alanina','Leucina','Lisina'],r:0,e:'O grupo R da glicina é um H: o Cα tem dois ligantes iguais.'},
-{id:'a4q3',t:'vf',v:'a4v1',s:8,fix:1,q:'Os aminoácidos proteicos são L-aminoácidos, mas nem todos são levorrotatórios.',r:true,e:'Ex.: arginina +12,5°; prolina −86,2°; leucina −10,4°.'},
+{id:'a4q3',t:'vf',v:'a4v1',s:8,fix:1,q:'Os aminoácidos proteicos são D-aminoácidos, mas nem todos são levorrotatórios.',r:false,e:'Falso: os aminoácidos proteicos são L-aminoácidos — e nem todos são levorrotatórios (ex.: arginina +12,5°).'},
 {id:'a4q4',t:'mc',v:'a4v1',s:5,q:'Na lisina, o grupo amino da ponta da cadeia lateral está no carbono:',a:['ε','α','β','γ'],r:0,e:'C2 = α; R: β, γ, δ, ε → grupo ε-amino.'},
 {id:'a4q5',t:'mc',v:'a4v1',s:7,q:'A classificação D e L dos aminoácidos é feita comparando sua configuração com a do:',a:['Gliceraldeído','Glicerol','Glicose','Colesterol'],r:0,e:'Convenção de Fischer.'},
 {id:'a4q6',t:'vf',v:'a4v1',s:8,q:'A designação L indica que o aminoácido gira a luz polarizada para a esquerda.',r:false,e:'L refere-se à <b>configuração absoluta</b>; a arginina (L) é dextrorrotatória (+12,5°).'},
@@ -629,7 +629,7 @@ questoes:[
 {id:'a4q11',t:'mc',v:'a4v2',s:14,fix:1,q:'Os aminoácidos aromáticos são:',a:['Fenilalanina, tirosina e triptofano','Histidina, lisina e arginina','Glicina, alanina e prolina','Serina, cisteína e treonina'],r:0,e:'Relativamente apolares; absorvem luz UV.'},
 {id:'a4q12',t:'mc',v:'a4v2',s:15,q:'Entre os aromáticos, qual absorve MAIS luz ultravioleta (perto de 280 nm)?',a:['Triptofano','Fenilalanina','Tirosina','Todos igualmente'],r:0,e:'Trp > Tyr ≫ Phe (gráfico do slide 15).'},
 {id:'a4q13',t:'mc',v:'a4v2',s:16,fix:1,q:'Qual aminoácido polar pode sofrer oxidação e formar ligações dissulfeto?',a:['Cisteína','Serina','Asparagina','Treonina'],r:0,e:'Duas cisteínas → cistina (aminoácido dimérico).'},
-{id:'a4q14',t:'vf',v:'a4v2',s:17,fix:1,q:'Ligações dissulfeto são covalentes e podem unir partes de uma mesma cadeia ou duas cadeias diferentes.',r:true,e:'Slide 17.'},
+{id:'a4q14',t:'vf',v:'a4v2',s:17,fix:1,q:'Ligações dissulfeto são ligações de hidrogênio e podem unir partes de uma mesma cadeia ou duas cadeias diferentes.',r:false,e:'Falso: ligações dissulfeto são covalentes (slide 17); podem unir partes da mesma cadeia ou cadeias diferentes.'},
 {id:'a4q15',t:'mc',v:'a4v2',s:16,q:'Asparagina e glutamina têm no grupo R um grupo:',a:['Amida','Tiol','Guanidínio','Imidazol'],r:0,e:'Serina e treonina: OH; cisteína: SH.'},
 {id:'a4q16',t:'mc',v:'a4v2',s:19,q:'Na ondulação permanente, a sequência de etapas é:',a:['Reduzir (quebrar S–S), enrolar, oxidar (formar novas S–S)','Oxidar, enrolar, reduzir','Hidrolisar ligações peptídicas','Desnaturar com calor e congelar'],r:0,e:'Slide 19.'},
 {id:'a4q17',t:'vf',v:'a4v2',s:16,q:'Os aminoácidos polares não carregados são mais hidrofílicos que os apolares e formam ligações de hidrogênio com a água.',r:true,e:'Slide 16.'},
@@ -646,7 +646,7 @@ questoes:[
 {id:'a4q27',t:'mc',v:'a4v3',s:28,q:'As modificações transitórias de aminoácidos (como a fosforilação de serina, treonina e tirosina) estão relacionadas a:',a:['Aumento ou redução da atividade das proteínas','Síntese de DNA','Formação de ligações peptídicas','Absorção de UV'],r:0,e:'Slide 28.'},
 {id:'a4q28',t:'mc',v:'a4v3',s:29,fix:1,q:'Qual destes é um aminoácido ESSENCIAL?',a:['Lisina','Alanina','Glicina','Serina'],r:0,e:'Essenciais: Val, Leu, Ile, Phe, Thr, Met, Trp, Lys e His.'},
 {id:'a4q29',t:'mc',v:'a4v3',s:30,q:'Por que arroz e feijão se complementam?',a:['Arroz é pobre em lisina e o feijão é rico; feijão é pobre em metionina e o arroz é rico','Ambos são ricos em todos os essenciais','Ambos são pobres em lisina','Feijão não tem aminoácidos'],r:0,e:'Tabela do slide 30.'},
-{id:'a4q30',t:'vf',v:'a4v3',s:24,q:'No colágeno, a glicina corresponde a aproximadamente 1/3 dos resíduos.',r:true,e:'Prolina + 4-hidroxiprolina: 15–30%.'},
+{id:'a4q30',t:'vf',v:'a4v3',s:24,q:'No colágeno, a glicina corresponde a aproximadamente 2/3 dos resíduos.',r:false,e:'Falso: a glicina é cerca de 1/3 dos resíduos do colágeno; prolina + 4-hidroxiprolina somam 15–30%.'},
 /* a4v4 */
 {id:'a4q31',t:'mc',v:'a4v4',s:31,fix:1,q:'Em água, em pH neutro, um aminoácido sem R ionizável está predominantemente na forma:',a:['Zwitteriônica (íon dipolar)','Não iônica','Totalmente protonada (+1)','Totalmente desprotonada (−1)'],r:0,e:'NH₃⁺ e COO⁻ ao mesmo tempo.'},
 {id:'a4q32',t:'vf',v:'a4v4',s:31,q:'Um zwitterion pode atuar tanto como ácido (doador de prótons) quanto como base (aceptor de prótons).',r:true,e:'Slide 31.'},
@@ -656,7 +656,7 @@ questoes:[
 {id:'a4q36',t:'calc',v:'a4v4',s:34,q:'Qual o pH de uma solução de ácido acético (pKa = 4,76) com [CH₃COO⁻]/[CH₃COOH] = 10?',num:5.76,passos:['pH = pKa + log([A⁻]/[HA]).','pH = 4,76 + log 10 = 4,76 + 1.','pH = <b>5,76</b> (limite superior da região de tamponamento).']},
 {id:'a4q37',t:'calc',v:'a4v4',s:34,q:'Qual o pH de uma solução de ácido acético (pKa = 4,76) com [CH₃COO⁻]/[CH₃COOH] = 0,1?',num:3.76,passos:['pH = 4,76 + log 0,1.','log 0,1 = −1.','pH = <b>3,76</b> (limite inferior da região de tamponamento).']},
 {id:'a4q38',t:'mc',v:'a4v4',s:35,q:'Na curva de titulação do ácido acético, a região de tamponamento fica entre:',a:['pH 3,76 e 5,76','pH 1 e 2','pH 7 e 9','pH 10 e 12'],r:0,e:'pKa ± 1 (pKa = 4,76).'},
-{id:'a4q39',t:'vf',v:'a4v4',s:35,q:'Na curva de titulação, a inflexão horizontal corresponde ao pK do grupo, no ponto de 50% de titulação.',r:true,e:'Slide 35.'},
+{id:'a4q39',t:'vf',v:'a4v4',s:35,q:'Na curva de titulação, a inflexão horizontal corresponde ao pK do grupo, no ponto de 10% de titulação.',r:false,e:'Falso: a inflexão horizontal fica no ponto de 50% de titulação, onde pH = pK (slide 35).'},
 {id:'a4q40',t:'calc',v:'a4v4',s:34,q:'Um grupo ionizável tem pKa = 6,0 e o pH do meio é 7,0. Qual a razão [A⁻]/[HA]?',num:10,passos:['pH = pKa + log([A⁻]/[HA]) → 7,0 = 6,0 + log(razão).','log(razão) = 1.','[A⁻]/[HA] = 10¹ = <b>10</b> (predomina a forma desprotonada).']},
 /* a4v5 */
 {id:'a4q41',t:'mc',v:'a4v5',s:38,fix:1,q:'O ponto isoelétrico (pI) é:',a:['O pH em que a carga líquida é zero','O pH em que o aminoácido está totalmente protonado','O pKa do grupo R','O pH do citosol'],r:0,e:'Slide 38.'},
@@ -669,7 +669,7 @@ questoes:[
 {id:'a4q48',t:'vf',v:'a4v5',s:37,q:'A titulação de um aminoácido envolve a remoção gradual de prótons.',r:true,e:'Slide 37.'},
 /* a4v6 */
 {id:'a4q49',t:'mc',v:'a4v6',s:41,fix:1,q:'Na formação de uma ligação peptídica:',a:['A carboxila de um aminoácido reage com o amino de outro, liberando H₂O','Dois grupos amino se unem','Um fosfato liga dois aminoácidos','Dois grupos R se unem por ligação dissulfeto'],r:0,e:'Condensação; o inverso é a hidrólise.'},
-{id:'a4q50',t:'vf',v:'a4v6',s:43,fix:1,q:'Os átomos associados à ligação peptídica estão no mesmo plano, e o O carbonílico e o H da amida estão em trans.',r:true,e:'Slide 43.'},
+{id:'a4q50',t:'vf',v:'a4v6',s:43,fix:1,q:'Os átomos associados à ligação peptídica estão no mesmo plano, e o O carbonílico e o H da amida estão em cis.',r:false,e:'Falso: o O carbonílico e o H da amida estão em trans (slide 43).'},
 {id:'a4q51',t:'mc',v:'a4v6',s:47,fix:1,q:'A ligação peptídica é rígida porque:',a:['Tem caráter parcial de ligação dupla, por ressonância','É uma ligação iônica','É uma ligação de hidrogênio','Tem enxofre'],r:0,e:'Pauling e Corey: C–N mais curta que em aminas simples.'},
 {id:'a4q52',t:'mc',v:'a4v6',s:43,q:'Os ângulos de torção φ (phi) e ψ (psi) descrevem rotações em torno:',a:['Das ligações simples do carbono α','Da ligação peptídica C–N','Das pontes dissulfeto','Das ligações de hidrogênio'],r:0,e:'φ: N–Cα; ψ: Cα–C.'},
 {id:'a4q53',t:'mc',v:'a4v6',s:44,fix:1,q:'Como se escreve, com uma letra, o peptídeo seril-glicil-tirosil-alanil-leucina?',a:['SGYAL','SGTAL','LAYGS','SGWAL'],r:0,e:'Ser–Gly–Tyr–Ala–Leu, do N-terminal ao C-terminal.'},
@@ -690,7 +690,7 @@ questoes:[
 {id:'a4q66',t:'mc',v:'a4v8',s:60,fix:1,q:'Qual aminoácido tem a MAIOR tendência de formar α-hélice?',a:['Alanina','Prolina','Glicina','Asparagina'],r:0,e:'ΔΔG° = 0 (referência).'},
 {id:'a4q67',t:'mc',v:'a4v8',s:61,fix:1,q:'Prolina e glicina têm a menor tendência de formar α-hélice porque:',a:['A glicina é muito flexível e o NH₂⁺ cíclico da prolina gera torção','Ambas são carregadas','Ambas são aromáticas','Ambas têm enxofre'],r:0,e:'Slide 61.'},
 {id:'a4q68',t:'mc',v:'a4v8',s:59,q:'Os ângulos ideais da α-hélice são:',a:['φ = −57° e ψ = −47°','φ = −139° e ψ = +135°','φ = +80° e ψ = 0°','φ = −51° e ψ = +153°'],r:0,e:'−139/+135: β antiparalela; −51/+153: tripla hélice do colágeno.'},
-{id:'a4q69',t:'vf',v:'a4v8',s:58,q:'A α-hélice das proteínas tem giro para a direita.',r:true,e:'Slide 58.'},
+{id:'a4q69',t:'vf',v:'a4v8',s:58,q:'A α-hélice das proteínas tem giro para a esquerda.',r:false,e:'Falso: a α-hélice das proteínas tem giro para a direita (slide 58).'},
 {id:'a4q70',t:'mc',v:'a4v8',s:63,fix:1,q:'Na folha β:',a:['A cadeia é estendida em zigue-zague, com ligações de H entre segmentos adjacentes e R em direções opostas','A cadeia forma uma hélice com R para dentro','Não há ligações de hidrogênio','Só existe a forma paralela'],r:0,e:'A antiparalela é a mais frequente.'},
 {id:'a4q71',t:'calc',v:'a4v8',s:57,q:'Uma α-hélice tem 36 resíduos. Quantas voltas e qual o comprimento aproximado (5,4 Å e 3,6 resíduos por volta)?',passos:['Voltas = 36 / 3,6 = <b>10 voltas</b>.','Comprimento = 10 × 5,4 Å = <b>54 Å</b>.','Equivale a 1,5 Å por resíduo.']},
 {id:'a4q72',t:'mc',v:'a4v8',s:56,q:'A estrutura secundária regular ocorre quando:',a:['Os ângulos φ e ψ permanecem os mesmos ao longo do segmento','A sequência tem só glicina','Há várias subunidades','Há grupo prostético'],r:0,e:'Slide 56.'},

@@ -8,7 +8,6 @@
 var B=window.BQI;B.modulos=B.modulos||[];
 function R(ref,o){o=o||{};o.r=ref;return o;}
 function T(t,k){return [t,null,k==null?-1:k];}
-var CONF='confirmar com o professor ou com o slide';
 
 /* ------------------------------------------------------------------ */
 /* Tópicos 🟢 (no slide) e 🟡 (extra)                                  */
@@ -45,7 +44,7 @@ extras:[
  {ico:'🌅',t:'Treino em jejum',txt:'Com glicogênio hepático mais baixo e glucagon mais alto, aumenta a mobilização de TAG (a11 s7 está no slide). Se isso melhora resultados é discussão fora da matéria — não é conteúdo de prova.'},
  {ico:'🥑',t:'Dietas low-carb',txt:'Pouco carboidrato → menos insulina, mais glucagon → mais β-oxidação e, se muito restrita, corpos cetônicos (a11 s22 fala de dietas de baixa caloria). Efeitos na saúde/desempenho: fora do slide.'},
  {ico:'🍌',t:'Reposição pós-treino',txt:'Comer carboidrato depois do treino eleva a insulina → GLUT4 na membrana (a7 s52, no slide) e reposição do glicogênio. Quantidades e horários: fora da matéria.'},
- {ico:'🔒',t:'Glicogênio muscular fica "preso" no músculo?',txt:'O slide a7 s44 mostra a glicose-6-fosfatase liberando glicose no <b>fígado</b>. Dizer que o músculo não tem glicose-6-fosfatase e por isso usa o próprio glicogênio só para si é a explicação clássica, mas <b>'+CONF+'</b> antes de escrever isso na prova.',conf:true}
+ {ico:'🔒',t:'Glicogênio muscular fica "preso" no músculo?',txt:'O slide a7 s44 mostra a glicose-6-fosfatase liberando glicose no <b>fígado</b>. Dizer que o músculo não tem glicose-6-fosfatase e por isso usa o próprio glicogênio só para si é a explicação clássica; nos slides de BQI 103, o que está mostrado é a enzima no fígado (a7 s44) — na prova, responda a partir do slide.'}
 ],
 
 /* ------------------------------------------------------------------ */
@@ -65,7 +64,7 @@ linha:[
  {id:'longo',ico:'🌙',t:'Jejum prolongado',cor:'#dc2626',horm:'Glucagon alto; insulina baixa',
   fig:'Gliconeogênese a partir de <b>aminoácidos</b>, lactato e glicerol; OAA desviado → acetil-CoA vira <b>corpos cetônicos</b>; ↑ enzimas do ciclo da ureia.',
   mus:'Proteína muscular degradada → aminoácidos (alanina) para o fígado; usa AG e corpos cetônicos.',
-  adi:'Lipólise contínua.',cer:'Glicose da gliconeogênese; corpos cetônicos ('+CONF+').',comb:'AG, corpos cetônicos, aminoácidos',
+  adi:'Lipólise contínua.',cer:'Glicose da gliconeogênese; corpos cetônicos (exportados pelo fígado).',comb:'AG, corpos cetônicos, aminoácidos',
   sl:[['a12',26],['a10',2],['a10',24],['a11',22],['a10',14]],v:'vrv5'},
  {id:'tiro',ico:'🏋️',t:'Tiro curto / musculação',cor:'#7c3aed',horm:'(🟡 adrenalina: fora do slide)',
   fig:'Recebe lactato e refaz glicose (ciclo de Cori).',
@@ -148,7 +147,7 @@ casos:[
   vias:['Cadeia','Ciclo de Krebs','Fermentação'],sl:[['a9',15],['a8',26],['a8',28],['a7',55]],v:['vrv8'],pega:'Nenhuma etapa do ciclo usa O₂, mas o ciclo depende do O₂ para ter NAD⁺.'},
  {id:'c12',ico:'🔒',t:'Glicogênio do fígado × do músculo',sit:'Por que o fígado mantém a glicemia e o músculo não?',perg:'Compare os dois estoques.',
   resp:'Ambos degradam glicogênio pela <b>glicogênio-fosforilase</b> → glicose-1-P → glicose-6-P. No <b>fígado</b>, a glicose-6-fosfatase remove o fosfato e a glicose vai para o sangue (a7 s44). O músculo usa a glicose-6-P na própria glicólise.',
-  vias:['Glicogênio','Glicose-6-fosfatase'],sl:[['a7',40],['a7',42],['a7',44]],v:['vrv3'],pega:'"Músculo não tem glicose-6-fosfatase": explicação clássica, mas '+CONF+'.',conf:true}
+  vias:['Glicogênio','Glicose-6-fosfatase'],sl:[['a7',40],['a7',42],['a7',44]],v:['vrv3'],pega:'No slide (a7 s44), a glicose-6-fosfatase aparece no fígado; o músculo usa a glicose-6-P na própria glicólise.'}
 ],
 
 /* ------------------------------------------------------------------ */
@@ -170,7 +169,7 @@ sim:[
   res:'Poupar glicose para o cérebro (120 g/dia) e usar gordura e proteína.'},
  {id:'cadeia',ico:'⛔',t:'Bloqueio da cadeia',intro:'Algo impede os elétrons de chegarem ao O₂.',
   ef:{'Cadeia + ATP-sintase':['⏸','Sem fluxo de elétrons não há bombeamento de H⁺ nem ATP pela ATP-sintase (a9 s18).'],'PDH + ciclo de Krebs':['↓','NADH não é reoxidado e inibe as desidrogenases (a8 s28).'],'β-oxidação':['↓','Sem NAD⁺/FAD reoxidados.'],'Fermentação lática':['↑','Única forma de regenerar NAD⁺ para a glicólise.'],'Glicólise':['↑','Fonte restante de ATP (2 por glicose).']},
-  res:'Mesmo efeito da falta de O₂. (Inibidores específicos da cadeia não estão nos slides — '+CONF+'.)'},
+  res:'Mesmo efeito da falta de O₂. (Inibidores específicos da cadeia não estão nos slides.)'},
  {id:'ins',ico:'🍽️',t:'Insulina alta',intro:'Logo após uma refeição.',
   ef:{'Glicólise':['↑','GLUT4 na membrana (a7 s52); PFK-2 ativa → F2,6BP ↑ (a12 s23).'],'Gliconeogênese':['↓','PEP-carboxicinase ↓ (a12 s25); insulina inibe a gliconeogênese (a12 s26).'],'Síntese de AG':['↑','ACC ativa → malonil-CoA (a11 s38).'],'β-oxidação':['↓','Malonil-CoA inibe a CAT I (a11 s38).'],'Corpos cetônicos':['↓','Sem desvio do OAA nem excesso de acetil-CoA.']},
   res:'Guardar: glicogênio e TAG.'},
@@ -189,7 +188,7 @@ tradutor:[
  {suf:'-desidrogenase',sig:'Oxida o substrato retirando hidrogênios/elétrons para NAD⁺, NADP⁺ ou FAD.',ex:['Lactato-desidrogenase','Isocitrato-desidrogenase','Succinato-desidrogenase (complexo II)','Glicose-6-fosfato-desidrogenase (G6PD)'],pega:'Desidrogenase gera NADH/FADH₂ (ou NADPH na G6PD).'},
  {suf:'-isomerase',sig:'Converte o substrato em um <b>isômero</b> (mesma fórmula, outro arranjo).',ex:['Fosfo-hexose-isomerase (G6P → F6P)','Triose-fosfato-isomerase (DHAP → G3P)'],pega:'Isomerase não adiciona nem retira nada.'},
  {suf:'-mutase',sig:'Muda a <b>posição</b> de um grupo dentro da mesma molécula.',ex:['Fosfoglicomutase (glicose-1-P → glicose-6-P)','Fosfoglicerato-mutase (3-PG → 2-PG)'],pega:'Mutase é um tipo de isomerase que "muda o fosfato de lugar".'},
- {suf:'-sintase × -sintetase',sig:'<b>Sintase</b>: condensação sem gasto direto de NTP. <b>Sintetase</b>: síntese acoplada à quebra de ATP/NTP (regra geral de nomenclatura — '+CONF+').',ex:['Citrato-sintase (acetil-CoA + OAA)','Ácido graxo sintase','Carbamoil-fosfato-sintetase I (gasta 2 ATP)','Acil-CoA-sintetase (ATP → AMP + PPᵢ)'],pega:'Succinil-CoA-sintetase recebe o nome pela reação inversa: no ciclo ela FORMA GTP/ATP.'},
+ {suf:'-sintase × -sintetase',sig:'<b>Sintase</b>: condensação sem gasto direto de NTP. <b>Sintetase</b>: síntese acoplada à quebra de ATP/NTP (regra geral de nomenclatura).',ex:['Citrato-sintase (acetil-CoA + OAA)','Ácido graxo sintase','Carbamoil-fosfato-sintetase I (gasta 2 ATP)','Acil-CoA-sintetase (ATP → AMP + PPᵢ)'],pega:'Succinil-CoA-sintetase recebe o nome pela reação inversa: no ciclo ela FORMA GTP/ATP.'},
  {suf:'-liase',sig:'Quebra (ou forma) ligações sem hidrólise e sem oxirredução.',ex:['Aldolase (F1,6BP → DHAP + G3P)','Citrato-liase (citrato → acetil-CoA + OAA no citosol)','HMG-CoA-liase (→ acetoacetato)','Argininossuccinato-liase'],pega:'Liase quebra sem usar água — não confundir com hidrolase.'},
  {suf:'-carboxilase',sig:'Adiciona CO₂ (bicarbonato); muitas usam <b>biotina</b>.',ex:['Piruvato-carboxilase (piruvato → OAA)','Acetil-CoA-carboxilase (→ malonil-CoA)'],pega:'Carboxilase (põe CO₂) × descarboxilase (tira CO₂, ex.: piruvato-descarboxilase na fermentação alcoólica).'},
  {suf:'-aminotransferase (transaminase)',sig:'Transfere o grupo <b>α-amino</b> de um aminoácido para um α-cetoácido; coenzima <b>PLP</b>.',ex:['AST/TGO (aspartato ⇄ oxaloacetato)','ALT/TGP (alanina ⇄ piruvato)'],pega:'O aceptor mais comum é o α-cetoglutarato, que vira glutamato.'},
@@ -254,7 +253,7 @@ R('a12v1#0',{add:[T('Por isso a gliconeogênese é tarefa do fígado: ele abaste
 
 V.push({id:'vrv3',provas:[2,3],titulo:'🍝 Vida real 3 · Glicogênio do fígado × do músculo e as hexocinases',slides:'Aulas 7 e 12',
 liga:[['a7','Glicogênio, glicose-6-fosfatase, HK I × IV, GLUT4'],['a12','Regulação da hexocinase IV e da glicose-6-fosfatase']],
-resumo:'Glicogênio endógeno fica no <b>fígado</b> e nos músculos, em menor quantidade (a7 s40). A glicogênio-fosforilase faz fosforólise → glicose-1-P → glicose-6-P (a7 s42). No fígado, a <b>glicose-6-fosfatase</b> libera glicose para o sangue (a7 s44), regulada por transcrição: glicose baixa e glucagon a aumentam (a12 s19). HK I (músculo, cérebro) tem menor Km; HK IV (fígado, pâncreas) — sua transcrição aumenta com ↓ATP, ↑AMP e contração vigorosa (a7 s14; a12 s19). 🟡 "Glicogênio muscular fica preso no músculo": '+CONF+'.',
+resumo:'Glicogênio endógeno fica no <b>fígado</b> e nos músculos, em menor quantidade (a7 s40). A glicogênio-fosforilase faz fosforólise → glicose-1-P → glicose-6-P (a7 s42). No fígado, a <b>glicose-6-fosfatase</b> libera glicose para o sangue (a7 s44), regulada por transcrição: glicose baixa e glucagon a aumentam (a12 s19). HK I (músculo, cérebro) tem menor Km; HK IV (fígado, pâncreas) — sua transcrição aumenta com ↓ATP, ↑AMP e contração vigorosa (a7 s14; a12 s19). 🟡 A frase "glicogênio muscular fica preso no músculo" é a explicação clássica, fora do slide.',
 mapa:{c:'Glicogênio',r:[['Onde',['Fígado (mais)','Músculo (menor quantidade)']],['Degradação',['Fosforólise → glicose-1-P','Fosfoglicomutase → G6P']],['Fígado',['Glicose-6-fosfatase → sangue','↑ por glucagon']],['Hexocinases',['HK I: músculo/cérebro, menor Km','HK IV: fígado/pâncreas']]]},
 cenas:[
 {card:{tag:'Vida real 3 · EFI',t:'Dois estoques de glicogênio, dois destinos',cols:[['🟤 Fígado',[['Guarda glicogênio',0],['Libera glicose para o sangue',1]]],['💪 Músculo',[['Guarda menos glicogênio',2],['Usa a glicose-6-P na própria glicólise',3]]]]},
@@ -264,9 +263,9 @@ R('a7v6#1'),R('a7v6#2'),
 R('a7v6#4',{add:[T('Essa é a chave: a glicose-6-fosfatase do fígado é quem entrega glicose livre ao sangue.',-1)]}),
 R('a7v2#5'),
 R('a12v5#3'),
-{card:{tag:'🟡 Confirmar com o professor ou com o slide',tone:'warn',t:'O glicogênio muscular fica "preso" no músculo?',bul:[['O slide a7 s44 mostra a glicose-6-fosfatase no fígado.',0],['Explicação clássica: o músculo não libera glicose livre e usa o próprio glicogênio.',1],['Antes de afirmar isso na prova: '+CONF+'.',2]]},
- pts:['a7 s44: fígado','Explicação clássica','Confirmar'],
- f:[T('Atenção a um ponto que precisa de confirmação.',-1),T('O slide mostra a glicose-6-fosfatase no fígado.',0),T('A explicação clássica é que o músculo não libera glicose livre e usa o próprio glicogênio.',1),T('Antes de escrever isso na prova, confirme com o professor ou com o slide.',2)]},
+{card:{tag:EXTRA,tone:'warn',t:'O glicogênio muscular fica "preso" no músculo?',bul:[['O slide a7 s44 mostra a glicose-6-fosfatase no fígado.',0],['Explicação clássica: o músculo não libera glicose livre e usa o próprio glicogênio.',1],['Na prova, responda a partir do slide: a enzima mostrada é a do fígado.',2]]},
+ pts:['a7 s44: fígado','Explicação clássica','Na prova'],
+ f:[T('Atenção a um ponto que fica fora do slide.',-1),T('O slide mostra a glicose-6-fosfatase no fígado.',0),T('A explicação clássica é que o músculo não libera glicose livre e usa o próprio glicogênio.',1),T('Na prova, responda a partir do slide: a enzima mostrada é a do fígado.',2)]},
 R('a12v4#1',{pre:[T('Depois do treino, o ciclo de Cori também ajuda a repor o glicogênio muscular.',-1)]}),
 R('a7v7#4',{pre:[T('E depois da refeição, a insulina abre a porta do músculo.',-1)]}),
 {card:{tag:'Resumo · vida real 3',t:'Fígado × músculo',bul:[['Glicogênio: fígado e músculo (menor quantidade) — a7 s40',0],['Fosforólise → glicose-1-P → glicose-6-P — a7 s42',1],['Fígado: glicose-6-fosfatase → glicose no sangue — a7 s44',2],['HK I (músculo, cérebro) menor Km; HK IV (fígado, pâncreas) — a7 s14',3],['↓ATP, ↑AMP, contração → ↑ HK IV; glucagon → ↑ glicose-6-fosfatase — a12 s19',4]]},
@@ -307,9 +306,9 @@ R('a10v2#4',{pre:[T('E os famosos BCAA da academia? O slide diz onde eles são m
 {card:{tag:'Caso · dieta hiperproteica',t:'Muita proteína, pouco carboidrato',bul:[['Aminoácidos em excesso não são armazenados — a10 s2',0],['Esqueletos de carbono → combustível; N → ureia',1],['Dieta proteica ↑ as enzimas do ciclo da ureia e a CPS I — a10 s24',2],['BCAA: sem aminotransferases no fígado → músculo, rins, cérebro — a10 s11',3]],foot:'🟡 Recomendações de dieta: fora da matéria.'},
  pts:['Não armazena','Esqueleto × N','↑ enzimas da ureia','BCAA'],
  f:[T('Um caso de academia: dieta com muita proteína e pouco carboidrato.',-1),T('Aminoácidos em excesso não são armazenados.',0),T('Os esqueletos de carbono viram combustível e o nitrogênio vira ureia.',1),T('Por isso dietas basicamente proteicas aumentam a síntese das enzimas do ciclo da ureia.',2),T('E os BCAA são metabolizados no músculo, rins e cérebro, porque o fígado não tem as aminotransferases deles.',3)]},
-{card:{tag:'Resumo · vida real 5',t:'Jejum prolongado',bul:[['Cérebro: 120 g de glicose/dia — a12 s2',0],['Gliconeogênese: principalmente aminoácidos — a12 s26; a10 s2',1],['OAA desviado → acetil-CoA → corpos cetônicos — a11 s22',2],['↑ enzimas do ciclo da ureia — a10 s24',3],['Cérebro usando corpos cetônicos: '+CONF,4]]},
- pts:['Cérebro','Aminoácidos','Corpos cetônicos','Ureia','Confirmar'],
- f:[T('Resumo. O cérebro consome cento e vinte gramas de glicose por dia.',0),T('No jejum prolongado, a gliconeogênese usa principalmente aminoácidos.',1),T('O oxaloacetato é desviado e o acetil-CoA vira corpos cetônicos.',2),T('As enzimas do ciclo da ureia aumentam.',3),T('O uso de corpos cetônicos pelo cérebro deve ser confirmado com o professor ou com o slide.',4)]}
+{card:{tag:'Resumo · vida real 5',t:'Jejum prolongado',bul:[['Cérebro: 120 g de glicose/dia — a12 s2',0],['Gliconeogênese: principalmente aminoácidos — a12 s26; a10 s2',1],['OAA desviado → acetil-CoA → corpos cetônicos — a11 s22',2],['↑ enzimas do ciclo da ureia — a10 s24',3],['Corpos cetônicos exportados pelo fígado — a11 s20–22',4]]},
+ pts:['Cérebro','Aminoácidos','Corpos cetônicos','Ureia','Exportação'],
+ f:[T('Resumo. O cérebro consome cento e vinte gramas de glicose por dia.',0),T('No jejum prolongado, a gliconeogênese usa principalmente aminoácidos.',1),T('O oxaloacetato é desviado e o acetil-CoA vira corpos cetônicos.',2),T('As enzimas do ciclo da ureia aumentam.',3),T('E os corpos cetônicos são exportados pelo fígado para os tecidos.',4)]}
 ]});
 
 V.push({id:'vrv6',provas:[2,3],titulo:'💉 Vida real 6 · Diabetes tipo 1 e exercício',slides:'Aulas 7, 10, 11 e 12',
@@ -382,7 +381,7 @@ var Q=[
 {id:'vq12',v:'vrv3',t:'mc',q:'Qual hexocinase tem menor Km (maior afinidade pela glicose) e onde está?',a:['Hexocinase I — músculos e cérebro','Hexocinase IV — fígado e pâncreas','Hexocinase IV — músculos','Hexocinase I — fígado'],r:0,e:'Aula 7, slide 14.'},
 {id:'vq13',v:'vrv3',t:'vf',q:'Baixa [ATP], alta [AMP] e contração muscular vigorosa aumentam a transcrição do gene da hexocinase IV.',r:true,e:'Aula 12, slide 19.'},
 {id:'vq14',v:'vrv3',t:'mc',q:'Na mobilização do glicogênio, a glicogênio-fosforilase libera:',a:['Glicose-1-fosfato, por fosforólise na extremidade não redutora','Glicose livre, por hidrólise','Glicose-6-fosfato diretamente','Frutose-6-fosfato'],r:0,e:'Aula 7, slide 42.'},
-{id:'vq15',v:'vrv4',t:'mc',q:'Após uma refeição rica em carboidrato, o que a insulina faz no músculo esquelético?',a:['Desencadeia a inserção de GLUT4 na membrana','Ativa a glicose-6-fosfatase','Ativa as lipases do adiposo','Aumenta a transcrição da PEP-carboxicinase'],r:0,e:'Aula 7, slide 52.'},
+{id:'vq15',v:'vrv4',t:'mc',q:'Após uma refeição rica em carboidrato, o que a insulina faz no músculo esquelético?',a:['Desencadeia a inserção de GLUT4 na membrana','Ativa a glicose-6-fosfatase','Ativa as lipases do tecido adiposo','Aumenta a transcrição da PEP-carboxicinase'],r:0,e:'Aula 7, slide 52.'},
 {id:'vq16',v:'vrv4',t:'mc',q:'No jejum, como o glucagon afeta a PEP-carboxicinase?',a:['Aumenta a taxa de transcrição','Inibe por fosforilação','Não tem efeito','Diminui a transcrição'],r:0,e:'Aula 12, slide 25.'},
 {id:'vq17',v:'vrv4',t:'vf',q:'O glucagon ativa a PKA, que abre a gotícula de lipídeo para três lipases no tecido adiposo.',r:true,e:'Aula 11, slide 7.'},
 {id:'vq18',v:'vrv4',t:'mc',q:'Insulina e glucagon agem sobre a F2,6BP no fígado. Qual alternativa está correta?',a:['Insulina → PFK-2 ativa → F2,6BP ↑ → glicólise','Glucagon → PFK-2 ativa → F2,6BP ↑','Insulina → FBPase-2 ativa → F2,6BP ↓','F2,6BP é intermediário da glicólise'],r:0,e:'Aula 12, slides 22–23.'},

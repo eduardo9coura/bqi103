@@ -1,7 +1,7 @@
 /* =========================================================================
    Parte 2-B · CENTRAL DAS MOLÉCULAS — fichas, comparador, 10 dossiês.
-   Conteúdo tirado dos slides; pontos duvidosos marcados
-   "confirmar com o professor ou com o slide".
+   Conteúdo tirado dos slides; pontos fora do slide
+   reformulados de forma neutra.
    ========================================================================= */
 (function(){
 var B=window.BQI;B.modulos=B.modulos||[];
@@ -110,7 +110,7 @@ M('biotina','Biotina','vitamina carboxilase','energia',['coenz'],['cit'],
 M('plp','PLP (piridoxal-fosfato)','piridoxal fosfato vitamina b6','energia',['coenz','nitro'],['cit','mat'],
  'Coenzima das aminotransferases; transportadora transitória de grupos amino.',
  'A mão que passa o grupo amino de um aminoácido para um α-cetoácido.',
- 'Derivada de vitamina do complexo B (piridoxina) — confirmar com o professor ou com o slide.',
+ 'Derivada da vitamina B6 (piridoxina).',
  'Aminotransferases: aminoácido + α-cetoglutarato → glutamato + α-cetoácido; AST/TGO e ALT/TGP.',
  [['Citosol','transaminação'],['Matriz','glutamato → NH₄⁺']],
  'As transaminases são marcadores clínicos (TGO, TGP).',
@@ -137,7 +137,7 @@ M('citc','Citocromo c','citocromo heme ferro','energia',['el'],['mem'],
 M('bh4','Tetra-hidrobiopterina','biopterina cofator','energia',['coenz'],['cit'],
  'Cofator da fenilalanina-hidroxilase (oxidase de função mista): um O do O₂ vai para o substrato e o outro forma água.',
  'O ajudante sem o qual a fenilalanina não vira tirosina.',
- 'Volta à forma reduzida depois da hidroxilação — confirmar com o professor ou com o slide.',
+ 'Participa da hidroxilação da fenilalanina (fenilalanina → tirosina).',
  'Fenilalanina → tirosina.',
  [['Célula','Phe + O₂ → Tyr + H₂O']],
  'Faz parte da via de degradação da fenilalanina.',
@@ -583,7 +583,7 @@ M('camp','AMP cíclico (AMPc)','ampc camp segundo mensageiro','sinal',['reg'],['
 M('ca','Ca²⁺ (cálcio)','calcio','sinal',['reg'],['cit','mat'],
  'Íon modulador do metabolismo energético no músculo.',
  'O sinal de "estou contraindo, preciso de energia".',
- 'Liberado na contração muscular — confirmar com o professor ou com o slide.',
+ 'Sinal associado à contração muscular.',
  'Modula a PDH e aparece como ativador das enzimas reguladas do ciclo no músculo dos vertebrados.',
  [['Músculo','contração → Ca²⁺ → PDH e ciclo']],
  'Ativadores do ciclo no esquema: ADP e Ca²⁺.',
@@ -746,12 +746,12 @@ var Q=[
 {id:'mq27',v:'dmv7',t:'vf',q:'Histidina e glutamina são convertidas em glutamato, que vira α-cetoglutarato.',r:true,e:'Aula 10, slide 29.'},
 {id:'mq28',v:'dmv7',t:'mc',q:'O N-acetilglutamato é formado de:',a:['Acetil-CoA + glutamato','Ornitina + carbamoil-fosfato','Aspartato + citrulina','Glutamina + NH₄⁺'],r:0,e:'Aula 10, slide 25.'},
 {id:'mq29',v:'dmv8',t:'mc',q:'Citrato alto no citosol:',a:['Inibe a PFK-1 e ativa a acetil-CoA-carboxilase','Ativa a PFK-1','Inibe a acetil-CoA-carboxilase','Ativa a PDH'],r:0,e:'Aula 7, slide 20; Aula 11, slide 37.'},
-{id:'mq30',v:'dmv8',t:'vf',q:'A citrato-sintase forma citrato a partir de acetil-CoA e oxaloacetato, com ΔG′° = −32,2 kJ/mol.',r:true,e:'Aula 8, slide 16.'},
+{id:'mq30',v:'dmv8',t:'vf',q:'A citrato-sintase forma citrato a partir de acetil-CoA e oxaloacetato, com ΔG′° = +32,2 kJ/mol.',r:false,e:'Falso: o ΔG′° é −32,2 kJ/mol (Aula 8, slide 16); a reação é fortemente exergônica.'},
 {id:'mq31',v:'dmv8',t:'mc',q:'Qual enzima quebra o citrato no citosol para a síntese de ácidos graxos?',a:['Citrato-liase','Aconitase','Citrato-sintase','Isocitrato-desidrogenase'],r:0,e:'Aula 11, slide 26.'},
 {id:'mq32',v:'dmv8',t:'vf',q:'A aconitase tem ΔG′° muito negativo.',r:false,e:'Falso: +13,3 kJ/mol; anda porque o produto é consumido (Aula 8, slide 17).'},
 {id:'mq33',v:'dmv9',t:'mc',q:'Ácidos graxos de quantos carbonos precisam da carnitina para entrar na mitocôndria?',a:['Mais de 12 C','Até 12 C','Só os de 4 C','Todos'],r:0,e:'Aula 11, slide 8.'},
 {id:'mq34',v:'dmv9',t:'mc',q:'O malonil-CoA inibe:',a:['A carnitina-aciltransferase I','A carnitina-aciltransferase II','A acetil-CoA-carboxilase','A tiolase'],r:0,e:'Aula 11, slide 38.'},
-{id:'mq35',v:'dmv9',t:'vf',q:'A acetil-CoA-carboxilase usa biotina e ATP para formar malonil-CoA.',r:true,e:'Aula 11, slides 24–25.'},
+{id:'mq35',v:'dmv9',t:'vf',q:'A acetil-CoA-carboxilase usa TPP e ATP para formar malonil-CoA.',r:false,e:'Falso: a acetil-CoA-carboxilase usa biotina e ATP para formar malonil-CoA (Aula 11, slides 24–25).'},
 {id:'mq36',v:'dmv9',t:'mc',q:'Na ácido graxo sintase, cada malonil-CoA acrescenta à cadeia:',a:['2 carbonos (1 C sai como CO₂)','3 carbonos','1 carbono','4 carbonos'],r:0,e:'Aula 11, slide 28.'},
 {id:'mq37',v:'dmv10',t:'mc',q:'Quais são os corpos cetônicos?',a:['Acetoacetato, D-β-hidroxibutirato e acetona','Piruvato, lactato e alanina','Citrato, isocitrato e α-cetoglutarato','Glicerol, DHAP e G3P'],r:0,e:'Aula 11, slide 20.'},
 {id:'mq38',v:'dmv10',t:'mc',q:'Qual é o intermediário da formação dos corpos cetônicos?',a:['HMG-CoA','Malonil-CoA','Succinil-CoA','Carbamoil-fosfato'],r:0,e:'Aula 11, slide 21; Aula 10, slide 27.'},

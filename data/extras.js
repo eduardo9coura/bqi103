@@ -14,13 +14,13 @@ BQI.extras = {
     {t:'Fosforilação Oxidativa', prova:2, aula:'a9'},
     {t:'GD2 – Estudo dirigido (Q1 a Q5)', prova:2, obs:'Resolução em vídeo e prática com correção.', link:'#/gds', linkT:'📚 Abrir o GD2'},
     {t:'2ª PROVA – Princípios de Bioenergética a Fosforilação Oxidativa', prova:2, obs:'Matéria: Aulas 6 a 9 + GD2.', link:'#/quiz/sim', linkT:'⏱️ Fazer o simulado'},
-    {t:'Oxidação de Ácidos Graxos', prova:3, aula:'a11'},
     {t:'Oxidação de Aminoácidos e Ciclo da Ureia', prova:3, aula:'a10'},
+    {t:'Oxidação de Ácidos Graxos', prova:3, aula:'a11'},
     {t:'Gliconeogênese, Biossíntese do Glicogênio. Regulação', prova:3, aula:'a12'},
     {t:'Fotossíntese', prova:3, obs:'Os slides desta aula não foram enviados.'},
     {t:'GD3 – Estudo dirigido (Q1 a Q6)', prova:3, obs:'Resolução em vídeo e prática com correção.', link:'#/gds', linkT:'📚 Abrir o GD3'},
     {t:'Relações entre as vias metabólicas', prova:3, obs:'O que o professor mais cobra: como cada via se liga às outras (P2 e P3).', link:'#/relacoes', linkT:'🔗 Abrir as relações'},
-    {t:'3ª PROVA – Oxidação de Ácidos Graxos a Fotossíntese', prova:3, obs:'Matéria: Aulas 10 a 12 + GD3.', link:'#/quiz/sim', linkT:'⏱️ Fazer o simulado'}
+    {t:'3ª PROVA – Oxidação de Aminoácidos a Fotossíntese', prova:3, obs:'Matéria: Aulas 10 a 12 + GD3.', link:'#/quiz/sim', linkT:'⏱️ Fazer o simulado'}
   ],
   formulas: [
     {t:'Nº de estereoisômeros', f:'Nº = 2<sup>n</sup>', d:'n = nº de carbonos quirais. Ex.: gliceraldeído 2¹ = 2; aldo-hexose (4 C quirais) 2⁴ = 16.'},
