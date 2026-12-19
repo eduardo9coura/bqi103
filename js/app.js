@@ -27,12 +27,119 @@ function beep(){try{var C=window.AudioContext||window.webkitAudioContext;var c=n
 /* ----------------------------- armazenamento ----------------------------- */
 var DEF = {v:1,theme:null,modo:'normal',watched:{},phase:{},notes:{},q:{},errs:{},flash:{},streak:{last:'',n:0},pomo:{phase:'foco',endAt:0,remaining:1500,running:false,count:0},sim:null,simF:'tudo',idModo:'mc',voice:'',vpos:{},prova:'all'};
 var S, storageOK = true;
+function isObj(x){return !!x&&typeof x==='object'&&!Array.isArray(x);}
+function isNum(x){return typeof x==='number'&&isFinite(x);}
+function isInt(x){return isNum(x)&&Math.floor(x)===x;}
+function cloneDef(){return JSON.parse(JSON.stringify(DEF));}
+/* Valida/limpa um estado de progresso. strict=true (importação): qualquer campo
+   presente com tipo errado invalida o arquivo inteiro (retorna null) e nada é salvo.
+   strict=false (carga): campo inválido volta ao padrão e entradas inválidas de
+   mapas são descartadas, para estado corrompido não quebrar a abertura do site. */
+function cleanState(d,strict){
+  if(!isObj(d))return null;
+  var out=cloneDef(),bad=false;
+  function fail(){bad=true;}
+  function badKey(k){return k==='__proto__'||k==='constructor'||k==='prototype';}
+  function mapOf(val,entryOk){
+    if(!isObj(val)){fail();return null;}
+    var m={};
+    for(var k in val){
+      if(badKey(k)||!entryOk(val[k])){if(strict)fail();continue;}
+      m[k]=val[k];
+    }
+    return m;
+  }
+  function oneOf(val,list){return list.indexOf(val)>=0;}
+  for(var key in d){
+    if(!(key in DEF)&&key!=='mmScale'){if(strict)fail();continue;}
+    var v=d[key];
+    switch(key){
+      case 'v': if(v!==1)fail(); else out.v=1; break;
+      case 'theme': if(v===null||oneOf(v,['light','dark']))out.theme=v; else fail(); break;
+      case 'modo': if(oneOf(v,['normal','jogo']))out.modo=v; else fail(); break;
+      case 'watched': case 'errs': {
+        var mw=mapOf(v,function(x){return x===1||x===true;});
+        if(mw)out[key]=mw; break; }
+      case 'phase': {
+        var mp=mapOf(v,function(x){return isNum(x)&&x>=0&&x<=100;});
+        if(mp)out.phase=mp; break; }
+      case 'notes': {
+        var mn=mapOf(v,function(x){return typeof x==='string';});
+        if(mn)out.notes=mn; break; }
+      case 'vpos': {
+        var mv=mapOf(v,function(x){return isInt(x)&&x>=0;});
+        if(mv)out.vpos=mv; break; }
+      case 'q': {
+        var mq=mapOf(v,function(x){
+          if(!isObj(x)||!isNum(x.n)||!isNum(x.ok)||x.n<0||x.ok<0||x.ok>x.n)return false;
+          if(x.last!==undefined&&x.last!==0&&x.last!==1)return false;
+          if(x.ts!==undefined&&(!isNum(x.ts)||x.ts<0))return false;
+          return true;});
+        if(mq)out.q=mq; break; }
+      case 'flash': {
+        var mf=mapOf(v,function(x){
+          return isObj(x)&&isNum(x.due)&&x.due>=0&&isNum(x.ivl)&&x.ivl>=0&&
+            isNum(x.ef)&&x.ef>0&&isInt(x.reps)&&x.reps>=0&&
+            (x.isNew===undefined||typeof x.isNew==='boolean');});
+        if(mf)out.flash=mf; break; }
+      case 'streak': {
+        if(!isObj(v)){fail();break;}
+        var st={last:'',n:0},stOk=true;
+        if(v.last!==undefined){if(typeof v.last==='string')st.last=v.last;else stOk=false;}
+        if(v.n!==undefined){if(isInt(v.n)&&v.n>=0)st.n=v.n;else stOk=false;}
+        if(stOk)out.streak=st;else fail();
+        break; }
+      case 'pomo': {
+        if(!isObj(v)){fail();break;}
+        var po=JSON.parse(JSON.stringify(DEF.pomo)),poOk=true;
+        if(v.phase!==undefined){if(oneOf(v.phase,['foco','pausa']))po.phase=v.phase;else poOk=false;}
+        if(v.endAt!==undefined){if(isNum(v.endAt)&&v.endAt>=0)po.endAt=v.endAt;else poOk=false;}
+        if(v.remaining!==undefined){if(isNum(v.remaining)&&v.remaining>=0&&v.remaining<=86400)po.remaining=v.remaining;else poOk=false;}
+        if(v.running!==undefined){if(typeof v.running==='boolean')po.running=v.running;else poOk=false;}
+        if(v.count!==undefined){if(isInt(v.count)&&v.count>=0)po.count=v.count;else poOk=false;}
+        if(poOk)out.pomo=po;else fail();
+        break; }
+      case 'sim': {
+        if(v===null){out.sim=null;break;}
+        var simOk=isObj(v)&&isNum(v.start)&&v.start>0&&isNum(v.dur)&&v.dur>0&&
+          Array.isArray(v.qids)&&v.qids.length>0&&
+          v.qids.every(function(id){return typeof id==='string'&&id.length>0;})&&
+          isInt(v.idx)&&v.idx>=0&&v.idx<v.qids.length&&
+          typeof v.done==='boolean'&&
+          (v.recorded===undefined||typeof v.recorded==='boolean');
+        var ans=null,chosen=null;
+        if(simOk){
+          ans=mapOf(v.ans,function(x){return x===0||x===1;});
+          if(!ans)simOk=false;
+          if(v.chosen!==undefined){
+            chosen=mapOf(v.chosen,function(x){return typeof x==='string';});
+            if(!chosen)simOk=false;
+          }
+        }
+        if(simOk){
+          out.sim={start:v.start,dur:v.dur,qids:v.qids.slice(),ans:ans,idx:v.idx,done:v.done};
+          if(chosen)out.sim.chosen=chosen;
+          if(v.recorded!==undefined)out.sim.recorded=v.recorded;
+        }else fail();
+        break; }
+      case 'simF': if(oneOf(v,['tudo','con','vida','mol','pep']))out.simF=v; else fail(); break;
+      case 'idModo': if(oneOf(v,['mc','digitar']))out.idModo=v; else fail(); break;
+      case 'voice': if(typeof v==='string')out.voice=v; else fail(); break;
+      case 'prova': {
+        var pv=(v===1||v===2||v===3)?String(v):v;
+        if(oneOf(pv,['all','1','2','3']))out.prova=pv; else fail();
+        break; }
+      case 'mmScale': if(isNum(v)&&v>=70&&v<=170)out.mmScale=v; else if(strict)fail(); break;
+    }
+    if(strict&&bad)return null;
+  }
+  return out;
+}
 function load(){
   var raw=null;
   try{raw=localStorage.getItem(STORE_KEY);localStorage.setItem(STORE_KEY+'::t','1');localStorage.removeItem(STORE_KEY+'::t');}catch(e){storageOK=false;}
-  S = JSON.parse(JSON.stringify(DEF));
-  if(raw){try{var o=JSON.parse(raw);for(var k in o)S[k]=o[k];}catch(e){}}
-  for(var k2 in DEF) if(S[k2]===undefined) S[k2]=JSON.parse(JSON.stringify(DEF[k2]));
+  S = cloneDef();
+  if(raw){try{var o=JSON.parse(raw);var c=cleanState(o,false);if(c)S=c;}catch(e){}}
 }
 var saveT;
 function save(now){clearTimeout(saveT);var f=function(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S));}catch(e){storageOK=false;$('#storageWarn').classList.remove('hidden');}};if(now)f();else saveT=setTimeout(f,250);}
@@ -49,11 +156,16 @@ function prepVideo(v,aula,kind){
   v.total=t; VID[v.id]=v;
   // áudio gravado (data/audio.js): os tempos reais de cada frase substituem a estimativa
   var A=(window.BQI.audio||{})[v.id];
-  if(A&&A.t&&A.t.length===v.sents.length){var N=v.sents.length;
+  v.audioFallback=null;
+  if(A&&Array.isArray(A.t)&&A.t.length===v.sents.length&&A.t.every(function(x){return Array.isArray(x)&&isNum(x[0]);})&&typeof A.src==='string'&&A.src&&isNum(A.dur)&&A.dur>0){var N=v.sents.length;
     v.sents.forEach(function(s,i){s.t0=i?A.t[i][0]:0;s.d=(i<N-1?A.t[i+1][0]:A.dur)-s.t0;});
     (v.cenas||[]).forEach(function(c,ci){var f=v.sents.filter(function(s){return s.scene===ci;});if(f.length){c.t0=f[0].t0;c.t1=f[f.length-1].t0+f[f.length-1].d;}});
     v.total=A.dur;v.audio=A.src;}
-  else if(A){try{console.warn('áudio ignorado (nº de frases diferente):',v.id,A.t&&A.t.length,v.sents.length);}catch(e){}}
+  else if(A){
+    /* áudio gravado existe mas não bate com as frases: o player avisa na tela
+       (badge) em vez de cair para a voz do navegador em silêncio */
+    v.audioFallback={tempos:(A.t&&A.t.length!=null?A.t.length:0),frases:v.sents.length};
+    try{console.warn('áudio ignorado (nº de frases diferente):',v.id,A.t&&A.t.length,v.sents.length);}catch(e){}}
 }
 /* cenas de módulos: {r:'a7v2#3'} reaproveita uma cena verificada (imagem, pontos e fala); {sa,s} usa um slide; {card} é um quadro desenhado */
 function resolveScene(c){
@@ -229,12 +341,14 @@ TTS.speak=function(text,rate,onend){
 
 /* ----------------------------- figura (zoom/recorte) ----------------------------- */
 function imgSrc(aula,s){return 'img/'+aula+'/s-'+(s<10?'0':'')+s+'.jpg';}
+var IMG_PH='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="800" height="450" fill="#e2e8f0"/><text x="400" y="215" font-family="sans-serif" font-size="34" font-weight="bold" fill="#475569" text-anchor="middle">Imagem indisponível</text><text x="400" y="260" font-family="sans-serif" font-size="22" fill="#64748b" text-anchor="middle">o slide não carregou; a narração continua</text></svg>');
+var IMG_ONERR=' onerror="this.onerror=null;this.src=\''+IMG_PH+'\'"';
 function zoomTransform(box){if(!box)return 'none';var x=box[0],y=box[1],w=box[2],h=box[3];var s=Math.min(100/w,100/h)*0.8;s=Math.max(1,Math.min(s,2.2));var cx=x+w/2,cy=y+h/2,tx=50-s*cx,ty=50-s*cy;tx=Math.min(0,Math.max(100-100*s,tx));ty=Math.min(0,Math.max(100-100*s,ty));return 'translate('+tx+'%,'+ty+'%) scale('+s+')';}
 function figHTML(q,opt){
   opt=opt||{};var full=opt.reveal;var vw=full?[0,0,100,100]:(q.view||[0,0,100,100]);
   var src=q.img||imgSrc(q.aula,q.s);
   var ratio=(vw[2]*16)/(vw[3]*9);
-  var h='<div class="fig" style="aspect-ratio:'+ratio.toFixed(4)+';max-width:calc(68vh * '+ratio.toFixed(4)+');margin:0 auto"><div class="figInner" style="width:'+(10000/vw[2])+'%;height:'+(10000/vw[3])+'%;left:'+(-vw[0]*100/vw[2])+'%;top:'+(-vw[1]*100/vw[3])+'%"><img src="'+src+'" alt="Figura do slide" draggable="false">';
+  var h='<div class="fig" style="aspect-ratio:'+ratio.toFixed(4)+';max-width:calc(68vh * '+ratio.toFixed(4)+');margin:0 auto"><div class="figInner" style="width:'+(10000/vw[2])+'%;height:'+(10000/vw[3])+'%;left:'+(-vw[0]*100/vw[2])+'%;top:'+(-vw[1]*100/vw[3])+'%"><img src="'+src+'" alt="Figura do slide" draggable="false"'+IMG_ONERR+'>';
   if(!full)(q.masks||[]).forEach(function(m){h+='<div class="mask" style="left:'+m[0]+'%;top:'+m[1]+'%;width:'+m[2]+'%;height:'+m[3]+'%">?</div>';});
   if(q.t==='match'){(q.pts||[]).forEach(function(p,i){h+='<div class="mk target" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%"><div class="dot">'+(i+1)+'</div>'+(full?'<div class="lab">'+p.r+'</div>':'<div class="lab hidden"></div>')+'</div>';});}
   else if(q.box){var b=q.box;h+='<div class="tbox" style="left:'+b[0]+'%;top:'+b[1]+'%;width:'+b[2]+'%;height:'+b[3]+'%"><div class="dot">'+(full?'✓':'?')+'</div>'+(full?'<div class="lab">'+q.r+'</div>':'')+'</div>';}
@@ -252,23 +366,29 @@ function renderQ(box,q,opts){
   opts=opts||{};
   var tag={vf:'Verdadeiro ou falso',mc:'Múltipla escolha',ab:'Questão aberta',calc:'Cálculo / raciocínio',id:'Identificação por imagem',match:'Associação na figura',ord:'Ordenação'}[q.t]||'';
   var h='<div class="qhead"><span class="pill">'+tag+'</span>'+(q.aula&&AULA[q.aula]?'<span class="pill pri">Aula '+AULA[q.aula].n+'</span>':'')+(q.confirmar?'<span class="confirmar">confirmar com o professor ou com o slide</span>':'')+'</div>';
-  var answered=false;
-  function finish(ok,fbHTML,neutral){
-    if(answered)return;answered=true;
+  var answered=false,fbEl=null;
+  function finish(ok,fbHTML,neutral,choice){
+    if(answered&&!opts.sim)return;
+    var trocar=answered;answered=true;
     if(!opts.sim){record(q,ok);}
-    var fb=document.createElement('div');
-    if(opts.sim){fb.className='fb neu';fb.innerHTML='<b>Resposta registrada.</b> A correção aparece no fim do simulado.';}
-    else{fb.className='fb '+(neutral?'neu':(ok?'ok':'bad'));fb.innerHTML='<h4>'+(ok?'✅ Correto!':'❌ Não foi dessa vez')+'</h4>'+(fbHTML||'')+refInfo(q)+(!ok?'<div class="row" style="margin-top:10px">'+videoBtnHTML(q)+'<button class="btn sec sm" data-act="redo">↻ Refazer a questão</button></div>':'');}
-    box.appendChild(fb);
-    var rb=fb.querySelector('[data-act=reforco]');if(rb)rb.onclick=function(){openPlayer(q.v,{scene:q.c||0,reforco:true,onClose:function(){toast('Agora refaça a questão como reforço 💪');}, afterReforco:function(){renderQ(box,q,opts);}});};
-    var rd=fb.querySelector('[data-act=redo]');if(rd)rd.onclick=function(){renderQ(box,q,opts);};
-    opts.onAnswered&&opts.onAnswered(ok);
+    if(opts.sim){
+      if(!fbEl){fbEl=document.createElement('div');fbEl.className='fb neu';box.appendChild(fbEl);}
+      fbEl.innerHTML='<b>Resposta '+(trocar?'atualizada':'registrada')+'.</b> Você pode trocar a alternativa até entregar; a correção aparece no fim do simulado.';
+    }else{
+      var fb=document.createElement('div');
+      fb.className='fb '+(neutral?'neu':(ok?'ok':'bad'));fb.innerHTML='<h4>'+(ok?'✅ Correto!':'❌ Não foi dessa vez')+'</h4>'+(fbHTML||'')+refInfo(q)+(!ok?'<div class="row" style="margin-top:10px">'+videoBtnHTML(q)+'<button class="btn sec sm" data-act="redo">↻ Refazer a questão</button></div>':'');
+      box.appendChild(fb);
+      var rb=fb.querySelector('[data-act=reforco]');if(rb)rb.onclick=function(){openPlayer(q.v,{scene:q.c||0,reforco:true,onClose:function(){toast('Agora refaça a questão como reforço 💪');}, afterReforco:function(){renderQ(box,q,opts);}});};
+      var rd=fb.querySelector('[data-act=redo]');if(rd)rd.onclick=function(){renderQ(box,q,opts);};
+    }
+    opts.onAnswered&&opts.onAnswered(ok,choice);
   }
   var expl=function(){return '<div>'+(q.e||'')+'</div>';};
   if(q.t==='vf'){
     h+='<div class="qtext">'+q.q+'</div><div class="vfRow"><button class="opt" data-v="1"><span class="lt">V</span>Verdadeiro</button><button class="opt" data-v="0"><span class="lt">F</span>Falso</button></div>';
     box.innerHTML=h;
-    $$('.opt',box).forEach(function(b){b.onclick=function(){if(answered)return;var v=b.dataset.v==='1';var ok=(v===!!q.r);$$('.opt',box).forEach(function(x){x.disabled=true;});if(!opts.sim){b.classList.add(ok?'right':'wrong');if(!ok)$('.opt[data-v="'+(q.r?1:0)+'"]',box).classList.add('right');}else b.classList.add('right');finish(ok,'<b>Gabarito: '+(q.r?'Verdadeiro':'Falso')+'.</b> '+expl());};});
+    if(opts.sim&&(opts.choice==='Verdadeiro'||opts.choice==='Falso')){var prev=$('.opt[data-v="'+(opts.choice==='Verdadeiro'?1:0)+'"]',box);if(prev)prev.classList.add('sel');answered=true;}
+    $$('.opt',box).forEach(function(b){b.onclick=function(){if(answered&&!opts.sim)return;var v=b.dataset.v==='1';var ok=(v===!!q.r);if(!opts.sim){$$('.opt',box).forEach(function(x){x.disabled=true;});b.classList.add(ok?'right':'wrong');if(!ok)$('.opt[data-v="'+(q.r?1:0)+'"]',box).classList.add('right');}else{$$('.opt',box).forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');}finish(ok,'<b>Gabarito: '+(q.r?'Verdadeiro':'Falso')+'.</b> '+expl(),false,v?'Verdadeiro':'Falso');};});
   }
   else if(q.t==='mc'||(q.t==='id'&&(opts.idModo||S.idModo)!=='digitar')){
     var alts;
@@ -278,9 +398,10 @@ function renderQ(box,q,opts){
     h+=(q.t==='id'?'<div class="qtext">'+(q.q||'Identifique a estrutura indicada pelo marcador <b style="color:#e11d48">?</b>')+'</div><div class="figWrap">'+figHTML(q)+'</div><div style="height:12px"></div>':'<div class="qtext">'+q.q+'</div>');
     h+='<div class="opts">'+alts.map(function(t,i){return '<button class="opt" data-i="'+i+'"><span class="lt">'+LT[i]+'</span><span>'+t+'</span></button>';}).join('')+'</div>';
     box.innerHTML=h;
-    $$('.opt',box).forEach(function(b){b.onclick=function(){if(answered)return;var t=alts[+b.dataset.i];var ok=t===right;$$('.opt',box).forEach(function(x){x.disabled=true;});
-      if(!opts.sim){b.classList.add(ok?'right':'wrong');$$('.opt',box).forEach(function(x){if(alts[+x.dataset.i]===right)x.classList.add('right');});if(q.t==='id'){$('.figWrap',box).innerHTML=figHTML(q,{reveal:true});}}else b.classList.add('right');
-      finish(ok,'<b>Resposta: '+right+'.</b> '+expl());};});
+    if(opts.sim&&opts.choice!=null){$$('.opt',box).forEach(function(x){if(alts[+x.dataset.i]===opts.choice)x.classList.add('sel');});answered=true;}
+    $$('.opt',box).forEach(function(b){b.onclick=function(){if(answered&&!opts.sim)return;var t=alts[+b.dataset.i];var ok=t===right;
+      if(!opts.sim){$$('.opt',box).forEach(function(x){x.disabled=true;});b.classList.add(ok?'right':'wrong');$$('.opt',box).forEach(function(x){if(alts[+x.dataset.i]===right)x.classList.add('right');});if(q.t==='id'){$('.figWrap',box).innerHTML=figHTML(q,{reveal:true});}}else{$$('.opt',box).forEach(function(x){x.classList.remove('sel');});b.classList.add('sel');}
+      finish(ok,'<b>Resposta: '+right+'.</b> '+expl(),false,t);};});
   }
   else if(q.t==='id'){ // digitar
     h+='<div class="qtext">'+(q.q||'Digite o nome da estrutura indicada pelo marcador <b style="color:#e11d48">?</b>')+'</div><div class="figWrap">'+figHTML(q)+'</div><div class="row" style="margin-top:12px"><input class="sp" id="idIn" placeholder="Digite o nome…" autocomplete="off" autocapitalize="off"><button class="btn" id="idGo">Responder</button></div><div class="small mute">Pequenos erros de grafia e acentos são tolerados.</div>';
@@ -348,9 +469,10 @@ function runSession(box,list,o){
     $('#qSkip',box).onclick=function(){i++;show();};
   }
   function end(){
-    var n=answers.filter(function(x){return x!=null;}).length;var p=pct(score,n);
+    /* questão pulada conta no denominador: pular não infla a % (Modo Jogo) */
+    var n=list.length,resp=answers.filter(function(x){return x!=null;}).length,puladas=n-resp;var p=pct(score,n);
     o.onDone&&o.onDone(p,score,n);
-    box.innerHTML='<div class="qbox card" style="text-align:center"><h2>'+(p>=70?'🎉':'💪')+' Resultado: '+score+' de '+n+' ('+p+'%)</h2><p class="mute">'+(p>=70?'Mandou bem!':'As erradas foram para a área "Revisar erros".')+'</p>'+(o.endExtra||'')+'<div class="row" style="justify-content:center"><button class="btn" id="again">↻ Refazer</button>'+(wrong.length?'<button class="btn sec" id="redoWrong">Refazer só as erradas ('+wrong.length+')</button>':'')+'</div></div>';
+    box.innerHTML='<div class="qbox card" style="text-align:center"><h2>'+(p>=70?'🎉':'💪')+' Resultado: '+score+' de '+n+' ('+p+'%)</h2><p class="mute">'+(puladas?puladas+' pulada(s) contaram no total. ':'')+(p>=70?'Mandou bem!':'As erradas foram para a área "Revisar erros".')+'</p>'+(o.endExtra||'')+'<div class="row" style="justify-content:center"><button class="btn" id="again">↻ Refazer</button>'+(wrong.length?'<button class="btn sec" id="redoWrong">Refazer só as erradas ('+wrong.length+')</button>':'')+'</div></div>';
     $('#again',box).onclick=function(){runSession(box,o.reshuffle===false?list:shuffle(list),o);};
     var rw=$('#redoWrong',box);if(rw)rw.onclick=function(){runSession(box,wrong,o);};
     o.afterEnd&&o.afterEnd(box,p);
@@ -378,13 +500,16 @@ function openPlayer(vid,o){
   var root=el('<div id="player" role="dialog" aria-label="Videoaula">'+
     '<div class="phead"><button class="iconbtn" data-a="close" title="Fechar (Esc)">✕</button><h3>'+(o.reforco?'🔁 Reforço · ':'')+v.titulo+'</h3><button class="btn sm '+(S.watched[vid]?'ok':'sec')+'" data-a="mark" title="Marcar/desmarcar como assistida">'+(S.watched[vid]?'✔ Assistida':'☐ Marcar como assistida')+'</button><span class="pill pri">'+(v.aula&&AULA[v.aula]?'Aula '+AULA[v.aula].n:(v.mod?modName(v.mod):'GD'))+'</span></div>'+
     '<div class="pbody"><div><div class="stageBox"><div class="stage"><div class="stageInner"><img alt="Slide"><div class="hl hidden"></div></div><div class="caption"></div><button class="bigPlay" data-a="play" aria-label="Reproduzir">▶</button></div>'+
-    '<div class="ctrls"><button data-a="play" title="Play/Pausa (espaço)" class="pp">▶</button><button data-a="back" title="Voltar 10 s (←)">−10s</button><button data-a="fwd" title="Avançar 10 s (→)">+10s</button><span class="time">0:00 / '+fmt(v.total)+'</span><div class="seek" title="Clique para ir a um ponto"><i></i><b></b></div><span class="cbrk"></span><button data-a="rate" data-r="1" class="on">1x</button><button data-a="rate" data-r="1.2">1,2x</button><button data-a="rate" data-r="1.5">1,5x</button><button data-a="rate" data-r="2">2x</button><button data-a="focus" title="Tela cheia / Modo foco (F)">⛶</button></div></div>'+
+    '<div class="ctrls"><button data-a="play" title="Play/Pausa (espaço)" class="pp">▶</button><button data-a="back" title="Voltar 10 s (←)">−10s</button><button data-a="fwd" title="Avançar 10 s (→)">+10s</button><span class="time">0:00 / '+fmt(v.total)+'</span><div class="seek" title="Clique para ir a um ponto" role="slider" tabindex="0" aria-label="Posição no vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><span class="cbrk"></span><button data-a="rate" data-r="1" class="on">1x</button><button data-a="rate" data-r="1.2">1,2x</button><button data-a="rate" data-r="1.5">1,5x</button><button data-a="rate" data-r="2">2x</button><button data-a="focus" title="Tela cheia / Modo foco (F)">⛶</button></div></div>'+
+    (v.audioFallback?'<div class="lockBanner" role="status">⚠️ Áudio gravado em revisão neste vídeo (tempos: '+v.audioFallback.tempos+' · frases: '+v.audioFallback.frases+'): usando a voz do navegador/legenda até os tempos serem atualizados.</div>':'')+
     (o.reforco?'<div class="lockBanner">🔁 Trecho de reforço: assista à explicação e depois refaça a questão.</div>':'')+
     '<div class="sceneNav"></div>'+conBlockHTML(v,true)+'</div>'+
     '<div class="side"><div class="card"><h4 style="margin-top:0">📌 Pontos do slide</h4><ul class="points"></ul><div class="small mute" style="margin-top:8px">Atalhos: <span class="kbd">espaço</span> ou toque na tela: play/pausa ·<span class="kbd">←</span>/<span class="kbd">→</span> ±10 s · <span class="kbd">F</span> tela cheia</div>'+(TTS.ok||v.audio?'':'<div class="lockBanner">🔇 Este navegador não tem voz sintetizada: a fala aparece como texto na tela, no ritmo da aula.</div>')+'</div></div></div>'+
     '<div class="ptabs"><div class="tabs"><button class="on" data-t="tr">📝 Transcrição</button><button data-t="rs">📄 Resumo</button><button data-t="nt">✍️ Minhas anotações</button><button data-t="mm">🧠 Mapa mental</button><button data-t="qz">❓ Quiz de fixação</button></div><div class="card" id="ptab"></div></div></div>');
   document.body.appendChild(root);document.body.style.overflow='hidden';
   P.root=root;
+  var stageImg=$('.stageInner img',root);
+  stageImg.onerror=function(){if(stageImg.src!==IMG_PH)stageImg.src=IMG_PH;};
   root.addEventListener('click',function(e){var b=e.target.closest('[data-a]');if(!b)return;var a=b.dataset.a;
     if(a==='mark'){var w=!!S.watched[vid];if(confirm(w?'Desmarcar esta videoaula como assistida?':'Marcar esta videoaula como assistida?')){if(w)delete S.watched[vid];else{S.watched[vid]=1;touchStreak();toast('✔ Videoaula marcada como vista!'+(v.kind==='aula'?' 💪 O bonequinho ficou mais forte.':''),3000);}save(true);b.className='btn sm '+(S.watched[vid]?'ok':'sec');b.textContent=S.watched[vid]?'✔ Assistida':'☐ Marcar como assistida';var wc=$('#wConf',root);if(wc&&S.watched[vid])wc.innerHTML='<span>✔ Marcado como assistido.</span>';}return;}
     if(a==='close')closePlayer();else if(a==='play')togglePlay();else if(a==='back')seekTo(curTime()-10);else if(a==='fwd')seekTo(curTime()+10);
@@ -403,7 +528,7 @@ function openPlayer(vid,o){
   if(o.autoplay)togglePlay();
 }
 function ptab(t){if(!P)return;var v=P.v,box=$('#ptab',P.root);
-  if(t==='tr'){box.innerHTML='<div class="transcript">'+v.sents.map(function(s,i){return '<p data-i="'+i+'">'+s.text+'</p>';}).join('')+'</div>';$$('.transcript p',box).forEach(function(p){p.onclick=function(){seekTo(v.sents[+p.dataset.i].t0+0.01);};});markTranscript();}
+  if(t==='tr'){box.innerHTML='<div class="transcript">'+v.sents.map(function(s,i){return '<p data-i="'+i+'">'+s.text+'</p>';}).join('')+'</div>';$$('.transcript p',box).forEach(function(p){p.onclick=function(){seekTo(v.sents[+p.dataset.i].t0+0.01);};});markTranscript(true);}
   else if(t==='rs'){box.innerHTML='<h3 style="margin-top:0">Resumo em texto corrido</h3><div style="font-size:16px">'+(v.resumo||'<span class="mute">Sem resumo.</span>')+'</div>';}
   else if(t==='nt'){box.innerHTML='<h3 style="margin-top:0">✍️ Meus macetes desta aula</h3><textarea id="noteIn" placeholder="Digite seus macetes… (salvo automaticamente no navegador)">'+esc(S.notes[v.id]||'')+'</textarea><div class="small mute" id="noteSt">Salvo automaticamente.</div>';var ta=$('#noteIn',box);ta.oninput=function(){S.notes[v.id]=ta.value;save();$('#noteSt',box).textContent='✔ Salvo agora';};}
   else if(t==='mm'){box.innerHTML=v.mapa?mapHTML(v.mapa):'<div class="empty">Sem mapa mental para este vídeo.</div>';}
@@ -425,9 +550,15 @@ function showSent(i){
   markTranscript();
   S.vpos[v.id]=i;save();
 }
-function markTranscript(){if(!P)return;$$('.transcript p',P.root).forEach(function(p){var on=+p.dataset.i===P.idx;p.classList.toggle('on',on);});}
+function markTranscript(fromTab){if(!P)return;var cur=null;$$('.transcript p',P.root).forEach(function(p){var on=+p.dataset.i===P.idx;p.classList.toggle('on',on);if(on)cur=p;});
+  /* rola até a frase atual só se a transcrição já está (em parte) na vista:
+     não puxa a tela ao abrir o player nem tira o palco da vista de quem assiste */
+  if(cur&&(P.playing||fromTab)&&P._trIdx!==P.idx){P._trIdx=P.idx;var r=cur.getBoundingClientRect(),pr=P.root.getBoundingClientRect(),br=cur.parentNode.getBoundingClientRect();
+    var trVisivel=br.bottom>pr.top+70&&br.top<pr.bottom-20;
+    if(trVisivel&&(r.top<pr.top+70||r.bottom>pr.bottom-20)){var suave=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+      try{cur.scrollIntoView({block:'nearest',behavior:suave?'smooth':'auto'});}catch(e){cur.scrollIntoView();}}}}
 function curTime(){if(!P)return 0;if(P.au)return Math.min(P.v.total,P.au.currentTime||0);var s=P.v.sents[P.idx];if(!s)return P.v.total;var e=P.playing?Math.min(s.d,(performance.now()-P.t0)/1000*P.rate):0;return s.t0+e;}
-function paintTime(){if(!P)return;var t=curTime(),v=P.v;$('.time',P.root).textContent=fmt(t)+' / '+fmt(v.total);var p=Math.min(100,100*t/v.total);$('.seek i',P.root).style.width=p+'%';$('.seek b',P.root).style.left=p+'%';}
+function paintTime(){if(!P)return;var t=curTime(),v=P.v;$('.time',P.root).textContent=fmt(t)+' / '+fmt(v.total);var p=Math.min(100,100*t/v.total);$('.seek i',P.root).style.width=p+'%';$('.seek b',P.root).style.left=p+'%';$('.seek',P.root).setAttribute('aria-valuenow',Math.round(p));}
 function voxStop(){TTS.cancel();if(P&&P.au){try{P.au.pause();}catch(e){}}if(P&&P.sync){clearInterval(P.sync);P.sync=null;}}
 function auSync(){if(!P||!P.au||!P.playing)return;var v=P.v,t=P.au.currentTime,nx=v.sents[P.idx+1];
   if(nx&&t>=nx.t0){if(P.o.reforco&&nx.scene!==v.sents[P.idx].scene){endReforco();return;}
@@ -528,7 +659,7 @@ function semMapSVG(){
 }
 function setaInfoHTML(i){var e=(D.conexoes.setas||[])[i];if(!e)return '';var A=AULA[e.de],B=AULA[e.para];
   return '<div class="row"><span class="smBadge">'+(i+1)+'</span><b>'+(A?'Aula '+A.n:'')+' '+(e.dupla?'⇄':'→')+' '+(B?'Aula '+B.n:'')+' · '+e.t+'</b></div><p style="margin:8px 0">'+e.d+'</p><div class="row">'+(e.v||[]).filter(function(v){return VID[v];}).map(function(v){return '<button class="btn sm" data-cv="'+v+'">▶ '+VID[v].titulo+'</button>';}).join('')+'</div>';}
-var MMC=['#0d9488','#7c3aed','#db2777','#ea580c','#2563eb','#16a34a'];
+var MMC=['#0f766e','#7c3aed','#be185d','#c2410c','#2563eb','#15803d'];
 function mapHTML(m){return '<div class="mm" style="font-size:'+(S.mmScale||100)+'%"><div class="row noprint" style="justify-content:flex-end"><button class="btn sec sm" data-mm="-">A−</button><button class="btn sec sm" data-mm="+">A+</button></div><div style="text-align:center"><span class="mmCenter">'+m.c+'</span></div><div class="mmBranches">'+m.r.map(function(b,i){return '<div class="mmB" style="border-color:'+MMC[i%6]+'"><h4 style="background:'+MMC[i%6]+'">'+b[0]+'</h4><ul>'+(b[1]||[]).map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul></div>';}).join('')+'</div></div>';}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-mm]');if(!b)return;S.mmScale=Math.max(70,Math.min(170,(S.mmScale||100)+(b.dataset.mm==='+'?15:-15)));save();var mm=b.closest('.mm');if(mm)mm.style.fontSize=S.mmScale+'%';});
 
@@ -536,9 +667,12 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-mm]'
 var NAV=[['inicio','🏠 Início'],['videos','🎬 Videoaulas'],['relacoes','🔗 Conexões'],['moleculas','🧪 Moléculas'],['vida','🏃 Vida Real'],['peptideo','⛓️ Peptídeo'],['cronograma','🗓️ Cronograma'],['gds','📚 GDs'],['quiz','❓ Quiz'],['ident','🔬 Identificação'],['flash','🃏 Flashcards'],['erros','🔁 Revisar erros'],['vespera','⚡ Véspera'],['pega','🪤 Pega-ratão'],['resumos','📄 Resumos'],['mapas','🧠 Mapas mentais'],['desempenho','📊 Desempenho'],['ajustes','⚙️ Ajustes']];
 var curRoute='inicio';
 function paintNav(){var n=errCount();$('#nav').innerHTML=NAV.map(function(x){return '<a href="#/'+x[0]+'" class="'+(curRoute===x[0]?'on':'')+'">'+x[1]+(x[0]==='erros'&&n?'<span class="badge">'+n+'</span>':'')+'</a>';}).join('');var on=$('#nav a.on');if(on&&on.scrollIntoView)try{on.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}}
-function route(){var h=location.hash.replace(/^#\/?/,'');var parts=h.split('/');return {r:parts[0]||'inicio',p:parts.slice(1).map(decodeURIComponent)};}
+function route(){var h=location.hash.replace(/^#\/?/,'');var parts=h.split('/');return {r:parts[0]||'inicio',p:parts.slice(1).map(function(x){try{return decodeURIComponent(x);}catch(e){return x;}})};}
+var keepScroll=null; /* {y,focus} ao navegar pela busca digitando */
 function render(){var rt=route();curRoute=rt.r;paintNav();var app=$('#app');var f=VIEWS[rt.r]||VIEWS.inicio;app.innerHTML='';f(app,rt.p);pomoPaint();paintFooter();}
-window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);});
+window.addEventListener('hashchange',function(){var ks=keepScroll;keepScroll=null;render();
+  if(ks){window.scrollTo(0,ks.y);if(ks.focus){var q=$('#q');if(q&&document.activeElement!==q){try{q.focus({preventScroll:true});}catch(e){q.focus();}}}}
+  else window.scrollTo(0,0);});
 
 /* ----------------------------- componentes de lista ----------------------------- */
 function vcardHTML(v){
@@ -614,10 +748,10 @@ VIEWS.aula=function(app,p){var a=AULA[p[0]];if(!a){app.innerHTML='<div class="em
   app.innerHTML=h;bindVcards(app);};
 VIEWS.cronograma=function(app){
   var rows=(D.extras.cronograma||[]);
-  var h='<div class="sectionTitle"><h2>🗓️ Cronograma do professor'+(provaTag()?' ('+provaTag()+')':' (todas as provas)')+'</h2></div><div class="card"><table class="cr"><thead><tr><th>Conteúdo no cronograma</th><th>No site</th></tr></thead><tbody>';
+  var h='<div class="sectionTitle"><h2>🗓️ Cronograma do professor'+(provaTag()?' ('+provaTag()+')':' (todas as provas)')+'</h2></div><div class="card"><div class="crWrap"><table class="cr"><thead><tr><th>Conteúdo no cronograma</th><th>No site</th></tr></thead><tbody>';
   rows.forEach(function(r){var a=r.aula?AULA[r.aula]:null;h+='<tr><td><b>'+r.t+'</b>'+(r.obs?'<div class="small mute">'+r.obs+'</div>':'')+'</td><td>'+(a?'<div class="row"><a class="btn sm" href="#/aula/'+a.id+'">🎬 Vídeos da Aula '+a.n+'</a><a class="btn sec sm" href="#/quiz/aula/'+a.id+'">❓ Questões</a><a class="btn sec sm" href="#/resumos/'+a.id+'">📄 Resumo</a></div>':(r.link?'<a class="btn acc sm" href="'+r.link+'">'+r.linkT+'</a>':'<span class="mute small">—</span>'))+'</td></tr>';});
   if(!rows.length)h+='<tr><td colspan="2" class="mute">Cronograma não carregado.</td></tr>';
-  app.innerHTML=h+'</tbody></table></div>';};
+  app.innerHTML=h+'</tbody></table></div></div>';};
 VIEWS.gds=function(app,p){
   var tab=p[0]||'video';var h='<div class="sectionTitle"><h2>📚 GDs (Estudos Dirigidos)</h2></div><div class="tabs"><button data-tab="video" class="'+(tab==='video'?'on':'')+'">🎬 Aba 1 — Resolução em videoaula</button><button data-tab="pratica" class="'+(tab==='pratica'?'on':'')+'">✍️ Aba 2 — Responder por conta própria</button></div><div id="gdBody"></div>';
   app.innerHTML=h;$$('[data-tab]',app).forEach(function(b){b.onclick=function(){location.hash='#/gds/'+b.dataset.tab;};});
@@ -627,7 +761,7 @@ VIEWS.gds=function(app,p){
   D.gds.forEach(function(g){
     out+='<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">'+g.titulo+'</h3>'+(g.nota?'<p class="small mute">'+g.nota+'</p>':'');
     if(tab==='video'){out+='<div class="grid g3">'+g.questoes.map(function(q){return q.video?vcardHTML(q.video):'<div class="card mute">Questão '+q.n+': sem vídeo</div>';}).join('')+'</div>';}
-    else{out+=g.questoes.map(function(q){return '<div class="card" style="margin:12px 0"><h4 style="margin-top:0">Questão '+q.n+(q.titulo?' — '+q.titulo:'')+'</h4><div>'+q.enun+'</div>'+(q.img?'<img src="'+q.img+'" alt="Figura do GD" style="max-width:100%;border-radius:10px;margin:8px 0;filter:var(--imgf)">':'')+(q.partes||[]).map(function(pt){return '<div class="gdPart" data-pid="'+pt.id+'" style="margin-top:12px"></div>';}).join('')+'</div>';}).join('');}
+    else{out+=g.questoes.map(function(q){return '<div class="card" style="margin:12px 0"><h4 style="margin-top:0">Questão '+q.n+(q.titulo?' — '+q.titulo:'')+'</h4><div>'+q.enun+'</div>'+(q.img?'<img src="'+q.img+'" alt="Figura do GD" style="max-width:100%;border-radius:10px;margin:8px 0;filter:var(--imgf)"'+IMG_ONERR+'>':'')+(q.partes||[]).map(function(pt){return '<div class="gdPart" data-pid="'+pt.id+'" style="margin-top:12px"></div>';}).join('')+'</div>';}).join('');}
     out+='</div>';});
   body.innerHTML=out;bindVcards(body);
   $$('.gdPart',body).forEach(function(d){var q=QID[d.dataset.pid];renderQ(d,q,{});});
@@ -683,7 +817,7 @@ VIEWS.flash=function(app,p){
   function show(){
     if(!queue.length){box.innerHTML='<div class="empty">🎉 Nada para revisar agora! '+(all.length?'Volte mais tarde: os cartões reaparecem conforme sua avaliação.':'Nenhum flashcard carregado ainda.')+'<br><br>'+(done?'Você revisou '+done+' cartão(ões) nesta sessão.':'')+'</div>';return;}
     var f=queue[0],st=fstate(f);
-    box.innerHTML='<div class="flash"><div class="small mute" style="text-align:center;margin-bottom:6px">'+aulaName(f.aula)+(f.v&&VID[f.v]?' · '+VID[f.v].titulo:'')+' · restam '+queue.length+'</div><div class="fcard" id="fc"><div class="fface ffront"><div>'+f.f+'<div class="small mute" style="margin-top:14px">(toque para virar)</div></div></div><div class="fface fback"><div>'+f.b+'</div></div></div><div class="srs hidden" id="srs">'+[['Errei','#dc2626'],['Difícil','#d97706'],['Bom','#0d9488'],['Fácil','#2563eb']].map(function(x,g){return '<button style="background:'+x[1]+'" data-g="'+g+'">'+x[0]+'<small>'+ivlLabel(nextIvl(st,g)[0])+'</small></button>';}).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sec" id="flipB">Virar cartão</button></div></div>';
+    box.innerHTML='<div class="flash"><div class="small mute" style="text-align:center;margin-bottom:6px">'+aulaName(f.aula)+(f.v&&VID[f.v]?' · '+VID[f.v].titulo:'')+' · restam '+queue.length+'</div><div class="fcard" id="fc"><div class="fface ffront"><div>'+f.f+'<div class="small mute" style="margin-top:14px">(toque para virar)</div></div></div><div class="fface fback"><div>'+f.b+'</div></div></div><div class="srs hidden" id="srs">'+[['Errei','#b91c1c'],['Difícil','#a34d08'],['Bom','#0f766e'],['Fácil','#2563eb']].map(function(x,g){return '<button style="background:'+x[1]+'" data-g="'+g+'">'+x[0]+'<small>'+ivlLabel(nextIvl(st,g)[0])+'</small></button>';}).join('')+'</div><div class="row" style="justify-content:center;margin-top:10px"><button class="btn sec" id="flipB">Virar cartão</button></div></div>';
     var fc=$('#fc',box);function flip(){fc.classList.add('flip');$('#srs',box).classList.remove('hidden');$('#flipB',box).classList.add('hidden');}
     fc.onclick=flip;$('#flipB',box).onclick=flip;
     $$('[data-g]',box).forEach(function(b){b.onclick=function(e){e.stopPropagation();var g=+b.dataset.g;var r=nextIvl(st,g);var ns={ivl:r[0],ef:r[1],reps:(st.reps||0)+1,due:Date.now()+(r[0]===0?60000:r[0]*86400000)};S.flash[f.id]=ns;touchStreak();save();queue.shift();done++;if(g===0)queue.splice(Math.min(queue.length,3),0,f);show();};});
@@ -999,7 +1133,7 @@ function molFicha(app,m){var C=D.molCats||{};var qs=molQs(m);var fl=FL.filter(fu
     '<div class="card" style="margin-top:12px"><h3>🚚 Trânsito</h3><div class="molTrBox">'+transitSVG(m.tr)+'</div></div>'+
     '<div class="card pega" style="margin-top:12px"><h4>🪤 Pega-ratão</h4><div>'+m.pg+'</div></div>'+
     '<div class="card" style="margin-top:12px"><h3>🧭 Atalhos</h3>'+
-    '<h4>🖼️ Slides onde aparece</h4><div class="molSl">'+(m.sl||[]).map(function(x){var a=AULA[x[0]];return '<button class="molThumb" data-sa="'+x[0]+'" data-ss="'+x[1]+'" title="Aula '+(a?a.n:'')+', slide '+x[1]+'"><img loading="lazy" src="'+imgSrc(x[0],x[1])+'" alt="Slide"><span>'+(a?'A'+a.n:'')+' · s'+x[1]+'</span></button>';}).join('')+'</div>'+
+    '<h4>🖼️ Slides onde aparece</h4><div class="molSl">'+(m.sl||[]).map(function(x){var a=AULA[x[0]];return '<button class="molThumb" data-sa="'+x[0]+'" data-ss="'+x[1]+'" title="Aula '+(a?a.n:'')+', slide '+x[1]+'"><img loading="lazy" src="'+imgSrc(x[0],x[1])+'" alt="Slide"'+IMG_ONERR+'><span>'+(a?'A'+a.n:'')+' · s'+x[1]+'</span></button>';}).join('')+'</div>'+
     '<h4>🎬 Vídeos</h4><div class="row">'+vids.map(function(v){return '<button class="btn sm'+(v.mod?'':' sec')+'" data-cv="'+v.id+'">▶ '+v.titulo+'</button>';}).join('')+'</div>'+
     '<h4>❓ Questões</h4><div class="row"><button class="btn acc sm" id="molTq"'+(qs.length?'':' disabled')+'>Treinar questões que citam esta molécula ('+qs.length+')</button></div><div id="molQB"></div>'+
     '<h4>🃏 Cartões</h4>'+fl.map(function(f){return '<details class="card" style="margin:6px 0"><summary>'+f.f+'</summary><div class="small" style="margin-top:6px">'+f.b+'</div></details>';}).join('')+'</div>';
@@ -1042,31 +1176,32 @@ VIEWS.desempenho=function(app){
 };
 /* busca */
 VIEWS.busca=function(app,p){
-  var term=p[0]||'';var nt=norm(term);$('#q').value=term;
+  var term=p[0]||'';var nt=norm(term);var qEl=$('#q');if(qEl&&document.activeElement!==qEl)qEl.value=term;
   var h='<div class="sectionTitle"><h2>🔎 Busca: “'+esc(term)+'”</h2></div>';
   if(nt.length<2){app.innerHTML=h+'<div class="empty">Digite pelo menos 2 letras na barra de busca.</div>';return;}
   var words=nt.split(' ');function hit(s){var n=norm(s);return words.every(function(w){return n.indexOf(w)>=0;});}
-  var vres=[];VIDEOS.concat(D.gds.reduce(function(acc,g){return acc.concat(g.questoes.map(function(q){return q.video;}).filter(Boolean));},[])).forEach(function(v){var sc=null;(v.cenas||[]).forEach(function(c,ci){if(sc!=null)return;if((c.pts||[]).some(hit)||(c.f||[]).some(function(f){return hit(f[0]);}))sc=ci;});if(hit(v.titulo)&&sc==null)sc=0;if(sc!=null)vres.push({v:v,c:sc});});
-  var qres=Object.keys(QID).map(function(k){return QID[k];}).filter(function(q){return hit((q.q||'')+' '+(q.e||'')+' '+(q.r&&typeof q.r==='string'?q.r:'')+' '+(q.a||[]).join(' ')+' '+(q.g||''));});
-  var fres=FL.filter(function(f){return hit(f.f+' '+f.b);});
+  var vres=[];VIDEOS.concat(D.gds.reduce(function(acc,g){return acc.concat(g.questoes.map(function(q){return q.video;}).filter(Boolean));},[])).forEach(function(v){if(v.kind==='aula'&&!unlocked(v.id))return;var sc=null;(v.cenas||[]).forEach(function(c,ci){if(sc!=null)return;if((c.pts||[]).some(hit)||(c.f||[]).some(function(f){return hit(f[0]);}))sc=ci;});if(hit(v.titulo)&&sc==null)sc=0;if(sc!=null)vres.push({v:v,c:sc});});
+  var gdQs=[];(D.gds||[]).forEach(function(g){(g.questoes||[]).forEach(function(gq){(gq.partes||[]).forEach(function(pt){gdQs.push(pt);});});});
+  var qres=filterUnlocked(QS.concat(gdQs)).filter(function(q){return hit((q.q||'')+' '+(q.e||'')+' '+(q.r&&typeof q.r==='string'?q.r:'')+' '+(q.a||[]).join(' ')+' '+(q.g||''));});
+  var fres=FL.filter(function(f){return (!f.v||!VID[f.v]||unlocked(f.v))&&hit(f.f+' '+f.b);});
   var mres=(D.moleculas||[]).filter(function(m){return hit(m.n+' '+(m.al||'')+' '+m.o);});
   if(mres.length)h+='<div class="card srch" style="margin-bottom:12px"><h3 style="margin-top:0">🧪 Moléculas ('+mres.length+')</h3><div class="row">'+mres.slice(0,20).map(function(m){return '<a class="btn sec sm" href="#/moleculas/m/'+m.id+'">'+m.n+'</a>';}).join('')+'</div></div>';
-  h+='<div class="card srch"><h3 style="margin-top:0">🎬 Vídeos ('+vres.length+')</h3>'+(vres.length?vres.map(function(r){return '<div class="row" style="margin:6px 0"><button class="btn sm" data-sv="'+r.v.id+'" data-sc="'+r.c+'">▶ '+r.v.titulo+'</button><span class="small mute">'+aulaName(r.v.aula)+(r.v.cenas[r.c]&&r.v.cenas[r.c].s?' · slide '+r.v.cenas[r.c].s:'')+'</span></div>';}).join(''):'<span class="mute">Nada encontrado.</span>')+'</div>';
+  h+='<div class="card srch"><h3 style="margin-top:0">🎬 Vídeos ('+vres.length+')</h3>'+(vres.length>30?'<p class="small mute">Mostrando os 30 primeiros — refine a busca para ver os demais.</p>':'')+(vres.length?vres.slice(0,30).map(function(r){return '<div class="row" style="margin:6px 0"><button class="btn sm" data-sv="'+r.v.id+'" data-sc="'+r.c+'">▶ '+r.v.titulo+'</button><span class="small mute">'+aulaName(r.v.aula)+(r.v.cenas[r.c]&&r.v.cenas[r.c].s?' · slide '+r.v.cenas[r.c].s:'')+'</span></div>';}).join(''):'<span class="mute">Nada encontrado.</span>')+'</div>';
   h+='<div class="card srch" style="margin-top:12px"><h3 style="margin-top:0">❓ Questões ('+qres.length+')</h3>'+(qres.length?'<button class="btn acc sm" id="sQ">Treinar estas questões</button><ul>'+qres.slice(0,30).map(function(q){return '<li>'+strip(q.q||('Identificação: '+(q.r||'figura'))).slice(0,140)+' <span class="small mute">('+aulaName(q.aula)+')</span></li>';}).join('')+'</ul>':'<span class="mute">Nada encontrado.</span>')+'<div id="sQBox"></div></div>';
   h+='<div class="card srch" style="margin-top:12px"><h3 style="margin-top:0">🃏 Flashcards ('+fres.length+')</h3>'+(fres.length?fres.slice(0,30).map(function(f){return '<details style="margin:6px 0"><summary>'+f.f+'</summary><div class="small">'+f.b+'</div></details>';}).join(''):'<span class="mute">Nada encontrado.</span>')+'</div>';
   app.innerHTML=h;
   $$('[data-sv]',app).forEach(function(b){b.onclick=function(){openPlayer(b.dataset.sv,{scene:+b.dataset.sc});};});
-  var sq=$('#sQ',app);if(sq)sq.onclick=function(){runSession($('#sQBox',app),shuffle(qres),{title:'Busca: '+term});};
+  var sq=$('#sQ',app);if(sq){if(qres.length>30)sq.textContent='Treinar 30 destas questões (de '+qres.length+' encontradas)';sq.onclick=function(){runSession($('#sQBox',app),shuffle(qres).slice(0,30),{title:'Busca: '+term});};}
 };
 /* simulado */
 function simulado(box){
   var sim=S.sim;
   if(sim&&!sim.done){var left=sim.start+sim.dur*1000-Date.now();if(left<=0){sim.done=true;save(true);return simResult(box);}return simRun(box);}
   var SF=simFiltros(),fk=SF[S.simF]?S.simF:'tudo';
-  var pool=QS.filter(function(q){return (q.t==='vf'||q.t==='mc'||q.t==='id')&&SF[fk][1](q);});
-  box.innerHTML='<div class="card"><h3 style="margin-top:0">Simulado sem consulta</h3><div class="tabs" style="margin-bottom:10px">'+Object.keys(SF).map(function(k){var n=QS.filter(function(q){return (q.t==='vf'||q.t==='mc'||q.t==='id')&&SF[k][1](q);}).length;return n||k==='tudo'?'<button data-sf="'+k+'" class="'+(k===fk?'on':'')+'">'+SF[k][0]+' ('+n+')</button>':'';}).join('')+'</div><p>Mistura de <b>verdadeiro ou falso</b>, <b>múltipla escolha</b> e <b>identificação por imagem</b> de todas as aulas. O tempo continua correndo mesmo se você recarregar a página; ao acabar, o simulado termina sozinho e mostra o resultado com as explicações.</p>'+(pool.length?'<div class="row">'+[[20,30],[30,45],[40,60]].map(function(c){return '<button class="btn'+(c[0]===30?'':' sec')+'" data-c="'+c[0]+'" data-t="'+c[1]+'">'+c[0]+' questões · '+c[1]+' min</button>';}).join('')+'</div>':'<div class="empty">Ainda não há questões no banco.</div>')+(sim&&sim.done?'<p><button class="btn sec sm" id="lastRes">Ver resultado do último simulado</button></p>':'')+'</div>';
+  var pool=filterUnlocked(QS.filter(function(q){return (q.t==='vf'||q.t==='mc'||q.t==='id')&&SF[fk][1](q);}));
+  box.innerHTML='<div class="card"><h3 style="margin-top:0">Simulado sem consulta</h3><div class="tabs" style="margin-bottom:10px">'+Object.keys(SF).map(function(k){var n=filterUnlocked(QS.filter(function(q){return (q.t==='vf'||q.t==='mc'||q.t==='id')&&SF[k][1](q);})).length;return n||k==='tudo'?'<button data-sf="'+k+'" class="'+(k===fk?'on':'')+'">'+SF[k][0]+' ('+n+')</button>':'';}).join('')+'</div><p>Mistura de <b>verdadeiro ou falso</b>, <b>múltipla escolha</b> e <b>identificação por imagem</b> de todas as aulas. O tempo continua correndo mesmo se você recarregar a página; ao acabar, o simulado termina sozinho e mostra o resultado com as explicações.</p>'+(pool.length?'<div class="row">'+[[20,30],[30,45],[40,60]].map(function(c){return '<button class="btn'+(c[0]===30?'':' sec')+'" data-c="'+c[0]+'" data-t="'+c[1]+'">'+c[0]+' questões · '+c[1]+' min</button>';}).join('')+'</div>':'<div class="empty">Ainda não há questões no banco.</div>')+(sim&&sim.done?'<p><button class="btn sec sm" id="lastRes">Ver resultado do último simulado</button></p>':'')+'</div>';
   $$('[data-c]',box).forEach(function(b){b.onclick=function(){var n=+b.dataset.c;var pick=[];var by={};shuffle(pool).forEach(function(q){by[q.aula]=by[q.aula]||[];by[q.aula].push(q);});var ks=Object.keys(by);var k=0;while(pick.length<Math.min(n,pool.length)){var arr=by[ks[k%ks.length]];if(arr.length)pick.push(arr.shift());k++;}
-    S.sim={start:Date.now(),dur:(+b.dataset.t)*60,qids:shuffle(pick).map(function(q){return q.id;}),ans:{},idx:0,done:false};save(true);simRun(box);};});
+    S.sim={start:Date.now(),dur:(+b.dataset.t)*60,qids:shuffle(pick).map(function(q){return q.id;}),ans:{},chosen:{},idx:0,done:false};save(true);simRun(box);};});
   var lr=$('#lastRes',box);if(lr)lr.onclick=function(){simResult(box);};
   $$('[data-sf]',box).forEach(function(b){b.onclick=function(){S.simF=b.dataset.sf;save();simulado(box);};});
 }
@@ -1078,8 +1213,12 @@ function simRun(box){
   simRun.t=setInterval(function(){var e=$('#simT');if(!e||!S.sim||S.sim!==sim){clearInterval(simRun.t);return;}var l=left();e.textContent=fmt(l);if(l<=0){clearInterval(simRun.t);sim.done=true;save(true);toast('⏱️ Tempo esgotado! Simulado entregue automaticamente.');simResult(box);}},1000);
   function show(){var q=QID[sim.qids[sim.idx]];$('#simN',box).textContent='Questão '+(sim.idx+1)+' de '+sim.qids.length+' · respondidas '+Object.keys(sim.ans).length;
     var qb=$('#simQ',box);
-    if(sim.ans[q.id]!=null){qb.innerHTML='<div class="qhead"><span class="pill">Já respondida</span></div><div class="qtext">'+(q.q||'Identificação por imagem')+'</div><p class="mute">Sua resposta foi registrada. A correção aparece no fim.</p>';}
-    else renderQ(qb,q,{sim:true,idModo:'mc',onAnswered:function(ok){sim.ans[q.id]=ok?1:0;save(true);$('#simN',box).textContent='Questão '+(sim.idx+1)+' de '+sim.qids.length+' · respondidas '+Object.keys(sim.ans).length;}});}
+    if(!q){qb.innerHTML='<div class="empty">Questão não encontrada neste banco.</div>';return;}
+    /* voltar a uma questão já respondida mostra a marcação e permite trocar
+       (simulado antigo, sem chosen, abre sem marcação e pode ser refeito) */
+    renderQ(qb,q,{sim:true,idModo:'mc',choice:(sim.chosen?sim.chosen[q.id]:undefined),
+      onAnswered:function(ok,choice){sim.ans[q.id]=ok?1:0;if(choice!=null){sim.chosen=sim.chosen||{};sim.chosen[q.id]=String(choice);}save(true);
+        $('#simN',box).textContent='Questão '+(sim.idx+1)+' de '+sim.qids.length+' · respondidas '+Object.keys(sim.ans).length;}});}
   $('#simPrev',box).onclick=function(){if(sim.idx>0){sim.idx--;save();show();}};
   $('#simNext',box).onclick=function(){if(sim.idx<sim.qids.length-1){sim.idx++;save();show();}else toast('Última questão. Clique em “Entregar simulado”.');};
   $('#simEnd',box).onclick=function(){if(confirm('Entregar o simulado agora?')){clearInterval(simRun.t);sim.done=true;save(true);simResult(box);}};
@@ -1093,7 +1232,8 @@ function simResult(box){
   box.innerHTML='<div class="card" style="text-align:center"><h2>📋 Resultado do simulado: '+ok+' de '+n+' ('+pct(ok,n)+'%)</h2><p class="mute">'+ans+' respondidas · '+(n-ans)+' em branco (contam como erro)</p><div class="row" style="justify-content:center">'+Object.keys(byA).map(function(k){return '<span class="pill pri">'+aulaName(k)+': '+byA[k].ok+'/'+byA[k].n+'</span>';}).join('')+'</div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="simNew">↻ Fazer outro simulado</button></div></div><h3>Correção comentada</h3><div id="simRev"></div>';
   var rev=$('#simRev',box);
   sim.qids.forEach(function(id,i){var q=QID[id];if(!q)return;var a=sim.ans[id];var right=q.t==='vf'?(q.r?'Verdadeiro':'Falso'):q.t==='mc'?q.a[q.r]:q.r;
-    var d=el('<div class="card" style="margin-bottom:10px"><div class="row"><b>'+(i+1)+'.</b><span class="pill '+(a===1?'ok':'bad')+'">'+(a===1?'Acertou':a===0?'Errou':'Em branco')+'</span><span class="small mute">'+aulaName(q.aula)+'</span></div>'+(q.isId?figHTML(q,{reveal:true}):'')+'<div class="qtext">'+(q.q||'Identifique a estrutura indicada')+'</div><div><b>Resposta:</b> '+right+'</div><div class="small" style="margin-top:6px">'+(q.e||'')+'</div>'+(a!==1&&q.v?'<button class="btn acc sm" style="margin-top:8px">▶ Assistir o trecho da videoaula</button>':'')+'</div>');
+    var marcada=(sim.chosen&&sim.chosen[id]!=null)?sim.chosen[id]:null;
+    var d=el('<div class="card" style="margin-bottom:10px"><div class="row"><b>'+(i+1)+'.</b><span class="pill '+(a===1?'ok':'bad')+'">'+(a===1?'Acertou':a===0?'Errou':'Em branco')+'</span><span class="small mute">'+aulaName(q.aula)+'</span></div>'+(q.isId?figHTML(q,{reveal:true}):'')+'<div class="qtext">'+(q.q||'Identifique a estrutura indicada')+'</div>'+(marcada!=null?'<div><b>Você marcou:</b> '+marcada+'</div>':(a!=null?'':'<div><b>Você marcou:</b> — em branco</div>'))+'<div><b>Resposta:</b> '+right+'</div><div class="small" style="margin-top:6px">'+(q.e||'')+'</div>'+(a!==1&&q.v?'<button class="btn acc sm" style="margin-top:8px">▶ Assistir o trecho da videoaula</button>':'')+'</div>');
     var b=d.querySelector('button');if(b)b.onclick=function(){openPlayer(q.v,{scene:q.c||0,reforco:true});};rev.appendChild(d);});
   $('#simNew',box).onclick=function(){S.sim=null;save(true);simulado(box);};
 }
@@ -1101,12 +1241,32 @@ VIEWS.ajustes=function(app){
   var vo=TTS.voices.map(function(v){return '<option '+(TTS.voice&&TTS.voice.name===v.name?'selected':'')+'>'+esc(v.name)+'</option>';}).join('');
   app.innerHTML='<div class="sectionTitle"><h2>⚙️ Ajustes, progresso e publicação</h2></div><div class="grid g2">'+
   '<div class="card"><h3 style="margin-top:0">💾 Meu progresso</h3><p class="small mute">Tudo fica salvo no navegador com a chave <code>'+STORE_KEY+'</code> (exclusiva desta disciplina). Para trocar de aparelho, exporte e importe o arquivo.</p><div class="row"><button class="btn" id="exp">⬇️ Exportar progresso</button><label class="btn sec">⬆️ Importar progresso<input type="file" id="imp" accept=".json,application/json" class="hidden"></label></div><hr style="border:none;border-top:1px solid var(--line);margin:16px 0"><button class="btn bad sm" id="rst">Apagar todo o progresso</button></div>'+
-  '<div class="card"><h3 style="margin-top:0">🔊 Voz da narração</h3>'+(TTS.ok?(TTS.voices.length?'<select id="voiceSel" style="width:100%">'+vo+'</select><button class="btn sec sm" id="vTest" style="margin-top:10px">Testar voz</button>':'<p class="mute">Nenhuma voz em português encontrada neste aparelho. A narração usará a voz padrão ou mostrará o texto na tela.</p>'):'<p class="mute">Este navegador não suporta voz sintetizada. As falas aparecem como texto na tela.</p>')+'</div>'+
-  '<div class="card"><h3 style="margin-top:0">🌐 Como publicar e compartilhar o link</h3><ol class="small"><li><b>Netlify (mais fácil):</b> acesse app.netlify.com/drop e arraste a pasta <code>bqi103-p1</code> inteira. Pronto: o link aparece na hora.</li><li><b>GitHub Pages:</b> crie um repositório, envie todos os arquivos da pasta (index.html, js/, data/, img/), vá em Settings → Pages → Branch <i>main</i> / root → Save. O link fica <code>https://seu-usuario.github.io/nome-do-repo/</code>.</li><li><b>No tablet/celular sem internet:</b> extraia o .zip e abra o <code>index.html</code> no navegador (no iPad, use o app Arquivos → tocar no index.html, ou um app leitor de HTML).</li></ol><p class="small mute">O progresso fica salvo em cada aparelho/navegador separadamente.</p></div>'+
-  (D.criador?'<div class="card crAj"><h3 style="margin-top:0">👤 Sobre o Criador</h3>'+criadorHTML()+'</div>':'')+'<div class="card"><h3 style="margin-top:0">ℹ️ Sobre o site</h3><p class="small">Conteúdo baseado só nos slides, no cronograma e no GD1 enviados. As videoaulas são apresentações animadas com narração por voz do navegador (Web Speech API, frase por frase), com zoom e destaque no trecho explicado.</p></div></div>';
-  $('#exp',app).onclick=function(){var b=new Blob([JSON.stringify({key:STORE_KEY,exportado:new Date().toISOString(),dados:S},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='progresso-BQI103-P1.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);};
-  $('#imp',app).onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var o=JSON.parse(r.result);var d=o.dados||o;for(var k in DEF)if(d[k]!==undefined)S[k]=d[k];save(true);toast('✔ Progresso importado!');render();}catch(err){toast('❌ Arquivo inválido.');}};r.readAsText(f);};
-  $('#rst',app).onclick=function(){if(confirm('Apagar TODO o progresso desta disciplina? Isso não pode ser desfeito.')){S=JSON.parse(JSON.stringify(DEF));save(true);applyTheme();render();toast('Progresso apagado.');}};
+  '<div class="card"><h3 style="margin-top:0">🔊 Voz reserva do navegador</h3><p class="small mute">As videoaulas usam os <b>áudios gravados</b>. A voz do navegador só entra como reserva, se o áudio de um vídeo estiver indisponível ou em revisão.</p>'+(TTS.ok?(TTS.voices.length?'<select id="voiceSel" style="width:100%">'+vo+'</select><button class="btn sec sm" id="vTest" style="margin-top:10px">Testar voz reserva</button>':'<p class="mute">Nenhuma voz em português encontrada neste aparelho. Na reserva, a narração usará a voz padrão ou mostrará o texto na tela.</p>'):'<p class="mute">Este navegador não suporta voz sintetizada. Na reserva, as falas aparecem como texto na tela.</p>')+'</div>'+
+  '<div class="card"><h3 style="margin-top:0">🌐 Como publicar e compartilhar o link</h3><ol class="small"><li><b>Netlify (mais fácil):</b> acesse app.netlify.com/drop e arraste a pasta do site inteira (a que contém o <code>index.html</code> e as pastas <code>data/</code>, <code>js/</code>, <code>img/</code> e <code>audio/</code>). Pronto: o link aparece na hora.</li><li><b>GitHub Pages:</b> crie um repositório, envie todos os arquivos da pasta (index.html, js/, data/, img/, audio/), vá em Settings → Pages → Branch <i>main</i> / root → Save. O link fica <code>https://seu-usuario.github.io/nome-do-repo/</code>.</li><li><b>No tablet/celular:</b> use o link publicado. Abrir só o <code>index.html</code> solto (ex.: de dentro do zip) não carrega as pastas do site.</li></ol><p class="small mute">O progresso fica salvo em cada aparelho/navegador separadamente.</p></div>'+
+  (D.criador?'<div class="card crAj"><h3 style="margin-top:0">👤 Sobre o Criador</h3>'+criadorHTML()+'</div>':'')+'<div class="card"><h3 style="margin-top:0">ℹ️ Sobre o site</h3><p class="small">Conteúdo baseado nos slides, no cronograma e nos GDs (estudos dirigidos) enviados. As videoaulas são apresentações animadas com áudios gravados frase por frase (a voz do navegador é só reserva), com zoom e destaque no trecho explicado.</p></div></div>';
+  $('#exp',app).onclick=function(){var b=new Blob([JSON.stringify({key:STORE_KEY,exportado:new Date().toISOString(),dados:S},null,1)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='progresso-BQI103.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);};
+  $('#imp',app).onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var r=new FileReader();
+    r.onload=function(){
+      var cand=null;
+      try{
+        var o=JSON.parse(r.result);
+        if(isObj(o)&&('dados' in o||'key' in o||'exportado' in o)){
+          /* envelope: chave, se presente, tem de ser a desta disciplina */
+          if(o.key!==undefined&&o.key!==STORE_KEY)throw new Error('chave');
+          if(o.exportado!==undefined&&typeof o.exportado!=='string')throw new Error('exportado');
+          cand=cleanState(o.dados,true);
+        }else cand=cleanState(o,true); /* arquivo antigo/sem envelope */
+        /* precisa parecer progresso: ao menos um campo conhecido */
+        var src=isObj(o)&&isObj(o.dados)?o.dados:o;
+        if(cand&&!Object.keys(src).some(function(k){return k in DEF;}))cand=null;
+      }catch(err){cand=null;}
+      if(!cand){toast('❌ Arquivo inválido: nada foi importado e seu progresso atual foi mantido.',4500);return;}
+      if(!confirm('Importar este progresso e SUBSTITUIR o progresso atual deste aparelho? Isso não pode ser desfeito (exporte o atual antes, se quiser guardar uma cópia).'))return;
+      S=cand;save(true);applyProva();applyTheme();if(TTS.ok)TTS.load();render();toast('✔ Progresso importado!');
+    };
+    r.onerror=function(){toast('❌ Não consegui ler o arquivo.');};
+    r.readAsText(f);};
+  $('#rst',app).onclick=function(){if(confirm('Apagar TODO o progresso desta disciplina? Isso não pode ser desfeito.')){S=cloneDef();save(true);applyProva();applyTheme();if(TTS.ok)TTS.load();render();toast('Progresso apagado.');}};
   var vs=$('#voiceSel',app);if(vs)vs.onchange=function(){S.voice=vs.value;save();TTS.load();};
   var vt=$('#vTest',app);if(vt)vt.onclick=function(){TTS.speak('Olá! Esta é a voz da narração das videoaulas de Bioquímica.',1,function(){});};
 };
@@ -1120,8 +1280,18 @@ function applyTheme(){var t=S.theme||((window.matchMedia&&matchMedia('(prefers-c
 $('#themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('data-theme');S.theme=cur==='dark'?'light':'dark';save();applyTheme();};
 
 /* ----------------------------- busca na barra ----------------------------- */
-var qT;$('#q').addEventListener('input',function(e){clearTimeout(qT);var v=e.target.value;qT=setTimeout(function(){if(v.trim().length>=2)location.hash='#/busca/'+encodeURIComponent(v.trim());},350);});
-$('#q').addEventListener('keydown',function(e){if(e.key==='Enter'){var v=e.target.value.trim();if(v)location.hash='#/busca/'+encodeURIComponent(v);}});
+var qT;
+function goBusca(v){
+  var alvo='#/busca/'+encodeURIComponent(v);
+  keepScroll={y:window.scrollY,focus:document.activeElement===$('#q')};
+  if(location.hash===alvo){var ks=keepScroll;keepScroll=null;render();window.scrollTo(0,ks.y);}
+  else location.hash=alvo;
+}
+$('#q').addEventListener('input',function(e){clearTimeout(qT);var v=e.target.value;qT=setTimeout(function(){
+  if(v.trim().length>=2)goBusca(v.trim());
+  else if(curRoute==='busca')goBusca(''); /* apagou: limpa os resultados */
+},350);});
+$('#q').addEventListener('keydown',function(e){if(e.key==='Enter'){var v=e.target.value.trim();goBusca(v);}});
 
 /* ----------------------------- início ----------------------------- */
 load();buildIndex();applyProva();applyTheme();
